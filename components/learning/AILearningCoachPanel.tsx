@@ -24,10 +24,11 @@ interface LearningPlan {
 
 function AILearningCoachBox() {
   const { state } = useCareerOS();
-  const [loading, setLoading] = React.useState(false);
+  const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
   const [plan, setPlan] = React.useState<LearningPlan | null>(null);
   const [source, setSource] = React.useState<"gemini" | "deterministic">("deterministic");
+  const [refreshTick, setRefreshTick] = React.useState(0);
 
   const activeRole = React.useMemo(
     () => findRoleByIdOrTitle(state.profile.targetRoleId),
@@ -42,38 +43,49 @@ function AILearningCoachBox() {
     [state.profile, state.skills, activeRole]
   );
 
-  const generatePlan = React.useCallback(async () => {
+  const generatePlan = React.useCallback(() => {
     setLoading(true);
     setError(null);
-    try {
-      const res = await fetch("/api/ai/learning", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          studentName: state.profile.name,
-          targetRoleTitle: activeRole.title,
-          topGaps: gaps.slice(0, 6),
-          upcomingCompanies: state.profile.targetCompanies,
-          weeklyHours: 8,
-        }),
-      });
-      if (!res.ok) throw new Error("Failed");
-      const json = (await res.json()) as {
-        plan: LearningPlan;
-        source: "gemini" | "deterministic";
-      };
-      setPlan(json.plan);
-      setSource(json.source);
-    } catch {
-      setError("Could not generate personalized study plan.");
-    } finally {
-      setLoading(false);
-    }
-  }, [state.profile.name, state.profile.targetCompanies, activeRole.title, gaps]);
+    setRefreshTick((t) => t + 1);
+  }, []);
 
   React.useEffect(() => {
-    void generatePlan();
-  }, [generatePlan]);
+    let active = true;
+    fetch("/api/ai/learning", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        studentName: state.profile.name,
+        targetRoleTitle: activeRole.title,
+        topGaps: gaps.slice(0, 6),
+        upcomingCompanies: state.profile.targetCompanies,
+        weeklyHours: 8,
+      }),
+    })
+      .then(async (res) => {
+        if (!res.ok) throw new Error("Failed");
+        return (await res.json()) as {
+          plan: LearningPlan;
+          source: "gemini" | "deterministic";
+        };
+      })
+      .then((json) => {
+        if (!active) return;
+        setPlan(json.plan);
+        setSource(json.source);
+        setError(null);
+      })
+      .catch(() => {
+        if (!active) return;
+        setError("Could not generate personalized study plan.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [state.profile.name, state.profile.targetCompanies, activeRole.title, gaps, refreshTick]);
 
   if (loading) {
     return (

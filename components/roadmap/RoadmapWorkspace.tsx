@@ -41,15 +41,6 @@ export function RoadmapWorkspace({
     state.roadmapNodes[0]?.id ?? ""
   );
 
-  React.useEffect(() => {
-    if (
-      state.roadmapNodes.length > 0 &&
-      !state.roadmapNodes.some((n) => n.id === selectedNodeId)
-    ) {
-      setSelectedNodeId(state.roadmapNodes[0].id);
-    }
-  }, [state.roadmapNodes, selectedNodeId]);
-
   const selectedNode: RoadmapNode | undefined =
     state.roadmapNodes.find((n) => n.id === selectedNodeId) ??
     state.roadmapNodes[0];

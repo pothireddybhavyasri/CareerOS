@@ -44,21 +44,15 @@ export function DiscoverWorkspace({
     Record<string, "why" | "missing" | "how">
   >({});
 
-  const [interestsInput, setInterestsInput] = React.useState(
+  const [interestsInput, setInterestsInput] = React.useState(() =>
     state.profile.interests.join(", ")
   );
-  const [strengthsInput, setStrengthsInput] = React.useState(
+  const [strengthsInput, setStrengthsInput] = React.useState(() =>
     state.profile.strengths.join(", ")
   );
-  const [subjectsInput, setSubjectsInput] = React.useState(
+  const [subjectsInput, setSubjectsInput] = React.useState(() =>
     state.profile.preferredSubjects.join(", ")
   );
-
-  React.useEffect(() => {
-    setInterestsInput(state.profile.interests.join(", "));
-    setStrengthsInput(state.profile.strengths.join(", "));
-    setSubjectsInput(state.profile.preferredSubjects.join(", "));
-  }, [state.profile.interests, state.profile.strengths, state.profile.preferredSubjects]);
 
   const matches = React.useMemo(
     () => computeAllCareerMatches(state.profile, state.skills),

@@ -23,48 +23,58 @@ function AICareerRecommendationBox({
   selectedRole: CareerMatchResult;
 }) {
   const { state } = useCareerOS();
-  const [loading, setLoading] = React.useState(false);
+  const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
   const [insight, setInsight] = React.useState<DiscoverInsight | null>(null);
   const [source, setSource] = React.useState<"gemini" | "deterministic">("deterministic");
+  const [refreshTick, setRefreshTick] = React.useState(0);
 
-  const runAnalysis = React.useCallback(async () => {
+  const runAnalysis = React.useCallback(() => {
     setLoading(true);
     setError(null);
-    try {
-      const res = await fetch("/api/ai/discover", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          studentName: state.profile.name,
-          degree: state.profile.degree,
-          targetRoleTitle: selectedRole.role.title,
-          matchPercentage: selectedRole.matchPercentage,
-          interests: state.profile.interests,
-          matchingSkills: selectedRole.matchingSkills,
-          missingSkills: selectedRole.missingSkills,
-          goals: state.profile.goals,
-        }),
-      });
-      if (!res.ok) {
-        throw new Error("Request failed");
-      }
-      const json = (await res.json()) as {
-        insight: DiscoverInsight;
-        source: "gemini" | "deterministic";
-      };
-      setInsight(json.insight);
-      setSource(json.source);
-    } catch {
-      setError("Could not reach the AI recommendation service.");
-    } finally {
-      setLoading(false);
-    }
-  }, [selectedRole, state.profile]);
+    setRefreshTick((t) => t + 1);
+  }, []);
 
   React.useEffect(() => {
-    void runAnalysis();
-  }, [runAnalysis]);
+    let active = true;
+    fetch("/api/ai/discover", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        studentName: state.profile.name,
+        degree: state.profile.degree,
+        targetRoleTitle: selectedRole.role.title,
+        matchPercentage: selectedRole.matchPercentage,
+        interests: state.profile.interests,
+        matchingSkills: selectedRole.matchingSkills,
+        missingSkills: selectedRole.missingSkills,
+        goals: state.profile.goals,
+      }),
+    })
+      .then(async (res) => {
+        if (!res.ok) throw new Error("Request failed");
+        return (await res.json()) as {
+          insight: DiscoverInsight;
+          source: "gemini" | "deterministic";
+        };
+      })
+      .then((json) => {
+        if (!active) return;
+        setInsight(json.insight);
+        setSource(json.source);
+        setError(null);
+      })
+      .catch(() => {
+        if (!active) return;
+        setError("Could not reach the AI recommendation service.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [selectedRole, state.profile, refreshTick]);
 
   if (loading) {
     return (

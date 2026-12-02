@@ -51,15 +51,24 @@ export function AppShell({
   summary?: AppShellContextSummary;
 }) {
   const pathname = usePathname();
-  const [mobileOpen, setMobileOpen] = React.useState(false);
-  const [roleMenuOpen, setRoleMenuOpen] = React.useState(false);
-  const [notifOpen, setNotifOpen] = React.useState(false);
+  const [mobileOpenPath, setMobileOpenPath] = React.useState<string | null>(null);
+  const [roleMenuOpenPath, setRoleMenuOpenPath] = React.useState<string | null>(null);
+  const [notifOpenPath, setNotifOpenPath] = React.useState<string | null>(null);
 
-  React.useEffect(() => {
-    setMobileOpen(false);
-    setRoleMenuOpen(false);
-    setNotifOpen(false);
-  }, [pathname]);
+  const mobileOpen = mobileOpenPath === pathname;
+  const roleMenuOpen = roleMenuOpenPath === pathname;
+  const notifOpen = notifOpenPath === pathname;
+
+  const setMobileOpen = (open: boolean) =>
+    setMobileOpenPath(open ? pathname : null);
+  const setRoleMenuOpen = (updater: boolean | ((prev: boolean) => boolean)) => {
+    const next = typeof updater === "function" ? updater(roleMenuOpen) : updater;
+    setRoleMenuOpenPath(next ? pathname : null);
+  };
+  const setNotifOpen = (updater: boolean | ((prev: boolean) => boolean)) => {
+    const next = typeof updater === "function" ? updater(notifOpen) : updater;
+    setNotifOpenPath(next ? pathname : null);
+  };
 
   const groups: Array<"Core" | "Growth" | "Career Execution" | "System"> = [
     "Core",

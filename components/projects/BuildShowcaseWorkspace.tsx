@@ -21,6 +21,7 @@ import { ModuleEmptyState } from "@/components/ui/state-views";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { PROJECT_BLUEPRINTS_CATALOG } from "@/data/projects";
 import { useCareerOS } from "@/lib/context/CareerOSContext";
+import { createClientId } from "@/lib/utils/id";
 import { cn } from "@/lib/utils/cn";
 import type { StudentProject } from "@/types/career";
 
@@ -59,15 +60,6 @@ export function BuildShowcaseWorkspace({
   const [modalOpen, setModalOpen] = React.useState(false);
   const [activeTab, setActiveTab] = React.useState<"portfolio" | "blueprints">("portfolio");
 
-  React.useEffect(() => {
-    if (
-      state.projects.length > 0 &&
-      !state.projects.some((p) => p.id === selectedId)
-    ) {
-      setSelectedId(state.projects[0].id);
-    }
-  }, [state.projects, selectedId]);
-
   const selectedProject =
     state.projects.find((p) => p.id === selectedId) ?? state.projects[0];
 
@@ -89,7 +81,7 @@ export function BuildShowcaseWorkspace({
 
   const handleCreateProject = (values: ProjectFormValues) => {
     const newProj: StudentProject = {
-      id: `proj-${Date.now()}`,
+      id: createClientId("proj"),
       name: values.name,
       description: values.description,
       technologies: values.technologiesText
@@ -126,7 +118,7 @@ export function BuildShowcaseWorkspace({
     const bp = PROJECT_BLUEPRINTS_CATALOG.find((b) => b.id === bpId);
     if (!bp) return;
     const adopted: StudentProject = {
-      id: `proj-${Date.now()}`,
+      id: createClientId("proj"),
       name: bp.title,
       description: bp.summary,
       technologies: bp.skillsPracticed,

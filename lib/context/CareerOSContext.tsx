@@ -357,11 +357,14 @@ export function CareerOSProvider({ children }: { children: React.ReactNode }) {
         window.localStorage.removeItem("careeros_profile_override");
       }
 
-      setState(nextState);
+      queueMicrotask(() => {
+        setState(nextState);
+        setHydrated(true);
+      });
     } catch {
-      // Keep clean demo state if localStorage fails
-    } finally {
-      setHydrated(true);
+      queueMicrotask(() => {
+        setHydrated(true);
+      });
     }
   }, []);
 

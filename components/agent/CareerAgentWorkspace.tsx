@@ -10,6 +10,7 @@ import { AIAnalysisState, ModuleErrorState } from "@/components/ui/state-views";
 import { useCareerOS } from "@/lib/context/CareerOSContext";
 import { matchAllOpportunities } from "@/lib/engine/opportunity-matcher";
 import { evaluateRoleMatch, findRoleByIdOrTitle } from "@/lib/engine/skill-matching";
+import { createClientId } from "@/lib/utils/id";
 import { cn } from "@/lib/utils/cn";
 import type { AgentActionCard, CareerAgentMessage } from "@/types/career";
 
@@ -77,7 +78,7 @@ export function CareerAgentWorkspace({
     setInput("");
 
     const userMsg: CareerAgentMessage = {
-      id: `u-${Date.now()}`,
+      id: createClientId("u"),
       role: "user",
       content: clean,
       createdAt: new Date().toISOString(),
@@ -151,7 +152,7 @@ export function CareerAgentWorkspace({
       };
 
       const assistantMsg: CareerAgentMessage = {
-        id: `a-${Date.now() + 1}`,
+        id: createClientId("a"),
         role: "assistant",
         content: json.reply,
         contextUsed: json.contextUsed,

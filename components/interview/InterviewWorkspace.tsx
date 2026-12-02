@@ -33,7 +33,9 @@ export function InterviewWorkspace() {
     [state.profile.targetRoleId]
   );
 
-  const [roleSlug, setRoleSlug] = React.useState(activeRole.slug);
+  const [roleSlugOverride, setRoleSlugOverride] = React.useState<string | null>(null);
+  const roleSlug = roleSlugOverride ?? activeRole.slug;
+  const setRoleSlug = (next: string) => setRoleSlugOverride(next);
   const [company, setCompany] = React.useState("All");
   const [difficulty, setDifficulty] = React.useState<"All" | SkillLevel>("All");
   const [kind, setKind] = React.useState<"All" | InterviewQuestion["kind"]>("All");
@@ -44,11 +46,6 @@ export function InterviewWorkspace() {
   const [apiError, setApiError] = React.useState<string | null>(null);
   const [latestEvaluation, setLatestEvaluation] =
     React.useState<InterviewEvaluation | null>(null);
-
-  React.useEffect(() => {
-    setRoleSlug(activeRole.slug);
-    setQuestionIndex(0);
-  }, [activeRole.slug]);
 
   const filteredQuestions = React.useMemo(() => {
     const exact = INTERVIEW_QUESTIONS_CATALOG.filter((q) => {

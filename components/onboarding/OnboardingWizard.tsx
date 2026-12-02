@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useForm, useFieldArray } from "react-hook-form";
+import { useForm, useFieldArray, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -122,7 +122,7 @@ export function OnboardingWizard() {
     name: "skills",
   });
 
-  const watchedValues = form.watch();
+  const watchedValues = useWatch({ control: form.control });
 
   // Compute live preview insights for Step 5
   const previewMetrics = React.useMemo(() => {
@@ -132,7 +132,8 @@ export function OnboardingWizard() {
     const intCount =
       watchedValues.skills?.filter((s) => s.level === "Intermediate").length ?? 0;
     const readiness = Math.min(88, Math.max(42, 34 + skillCount * 3 + advCount * 5 + intCount * 2));
-    const isAi = watchedValues.targetRoleTitle.toLowerCase().includes("ai");
+    const targetTitle = watchedValues.targetRoleTitle ?? "Software Engineer";
+    const isAi = targetTitle.toLowerCase().includes("ai");
     return {
       readiness,
       topMatches: isAi
@@ -142,7 +143,7 @@ export function OnboardingWizard() {
             { role: "ML Engineer", match: 78 },
           ]
         : [
-            { role: watchedValues.targetRoleTitle || "Software Engineer", match: 92 },
+            { role: targetTitle, match: 92 },
             { role: "Full Stack Developer", match: 88 },
             { role: "AI Engineer", match: 81 },
           ],
@@ -166,10 +167,14 @@ export function OnboardingWizard() {
     };
   }, [watchedValues.skills, watchedValues.targetRoleTitle]);
 
-  React.useEffect(() => {
-    if (step !== 5) return;
+  const goToStep5 = () => {
     setAnalysisDone(false);
     setAnalysisPhase(0);
+    setStep(5);
+  };
+
+  React.useEffect(() => {
+    if (step !== 5) return;
     const timers = [
       setTimeout(() => setAnalysisPhase(1), 550),
       setTimeout(() => setAnalysisPhase(2), 1150),
@@ -203,7 +208,9 @@ export function OnboardingWizard() {
   const handleNext = async () => {
     const valid = await validateCurrentStep();
     if (!valid) return;
-    if (step < 5) {
+    if (step === 4) {
+      goToStep5();
+    } else if (step < 4) {
       setStep((s) => (s + 1) as 1 | 2 | 3 | 4 | 5);
     }
   };
@@ -275,7 +282,7 @@ export function OnboardingWizard() {
               size="sm"
               onClick={() => {
                 form.reset(DEFAULT_VALUES);
-                setStep(5);
+                goToStep5();
               }}
             >
               <Sparkles className="h-3.5 w-3.5 text-cyan-300" />

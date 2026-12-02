@@ -18,44 +18,55 @@ function ProjectIntelligenceBox({ project }: { project: StudentProject }) {
   const [error, setError] = React.useState<string | null>(null);
   const [tab, setTab] = React.useState<"improvements" | "bullets" | "readme" | "interview">("improvements");
   const [copiedKey, setCopiedKey] = React.useState<string | null>(null);
+  const [refreshTick, setRefreshTick] = React.useState(0);
 
-  const runProjectAnalysis = React.useCallback(async () => {
+  const runProjectAnalysis = React.useCallback(() => {
     setLoading(true);
     setError(null);
-    try {
-      const res = await fetch("/api/ai/projects", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          projectName: project.name,
-          description: project.description,
-          technologies: project.technologies,
-          role: project.role,
-          features: project.features,
-          challenges: project.challenges,
-          outcomes: project.outcomes,
-          targetRoleTitle: state.profile.targetRoleTitle,
-        }),
-      });
-      if (!res.ok) throw new Error("Failed");
-      const json = (await res.json()) as { analysis: ProjectAnalysis };
-      addOrUpdateProject({
-        ...project,
-        analysis: json.analysis,
-        updatedAt: new Date().toISOString(),
-      });
-    } catch {
-      setError("Could not run AI Project Intelligence right now.");
-    } finally {
-      setLoading(false);
-    }
-  }, [project, state.profile.targetRoleTitle, addOrUpdateProject]);
+    setRefreshTick((t) => t + 1);
+  }, []);
 
   React.useEffect(() => {
-    if (!project.analysis) {
-      void runProjectAnalysis();
-    }
-  }, [project.id, project.analysis, runProjectAnalysis]);
+    if (project.analysis && refreshTick === 0) return;
+    let active = true;
+    fetch("/api/ai/projects", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        projectName: project.name,
+        description: project.description,
+        technologies: project.technologies,
+        role: project.role,
+        features: project.features,
+        challenges: project.challenges,
+        outcomes: project.outcomes,
+        targetRoleTitle: state.profile.targetRoleTitle,
+      }),
+    })
+      .then(async (res) => {
+        if (!res.ok) throw new Error("Failed");
+        return (await res.json()) as { analysis: ProjectAnalysis };
+      })
+      .then((json) => {
+        if (!active) return;
+        addOrUpdateProject({
+          ...project,
+          analysis: json.analysis,
+          updatedAt: new Date().toISOString(),
+        });
+        setError(null);
+      })
+      .catch(() => {
+        if (!active) return;
+        setError("Could not run AI Project Intelligence right now.");
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [project, state.profile.targetRoleTitle, addOrUpdateProject, refreshTick]);
 
   const copyText = (key: string, text: string) => {
     navigator.clipboard?.writeText(text).catch(() => {});
