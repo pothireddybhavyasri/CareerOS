@@ -20,14 +20,14 @@ export function Progress({
       aria-valuemin={0}
       aria-valuemax={100}
       className={cn(
-        "relative h-2 w-full overflow-hidden rounded-full bg-slate-800/90",
+        "relative h-2 w-full overflow-hidden rounded-full bg-white/[0.08]",
         className
       )}
       {...props}
     >
       <div
         className={cn(
-          "h-full rounded-full bg-gradient-to-r from-indigo-500 via-violet-500 to-cyan-400 transition-all duration-500 ease-out",
+          "h-full rounded-full bg-gradient-to-r from-[#007BA7] to-[#00A6D6] transition-all duration-500 ease-out",
           indicatorClassName
         )}
         style={{ width: `${clamped}%` }}
@@ -43,7 +43,7 @@ export function Skeleton({
   return (
     <div
       className={cn(
-        "animate-pulse rounded-xl bg-slate-800/60",
+        "animate-pulse rounded-xl bg-white/[0.06]",
         className
       )}
       {...props}

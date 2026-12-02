@@ -32,7 +32,7 @@ export function ModalDialog({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="careeros-dialog-title"
@@ -44,27 +44,27 @@ export function ModalDialog({
       />
       <div
         className={cn(
-          "relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0b1020] p-6 shadow-2xl",
+          "relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-white/15 bg-[#0A0A0A] p-6 shadow-2xl",
           className
         )}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
+        <div className="flex items-start justify-between gap-4 border-b border-white/[0.08] pb-4">
           <div>
             <h2
               id="careeros-dialog-title"
-              className="text-lg font-semibold text-white"
+              className="text-lg font-semibold text-[#F8FAFC]"
             >
               {title}
             </h2>
             {description && (
-              <p className="mt-1 text-sm text-slate-400">{description}</p>
+              <p className="mt-1 text-sm text-[#A7B0BE]">{description}</p>
             )}
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 cursor-pointer"
+            className="rounded-lg p-1.5 text-[#A7B0BE] hover:bg-[#111111] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A6D6] cursor-pointer"
           >
             <X className="h-4 w-4" />
           </button>

@@ -1,30 +1,48 @@
 "use client";
 
 import * as React from "react";
-import { Sparkles, AlertTriangle, RefreshCw, Inbox } from "lucide-react";
+import { Sparkles, AlertTriangle, RefreshCw, Inbox, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/progress";
 import { cn } from "@/lib/utils/cn";
 
 export function AIAnalysisState({
-  message = "Analyzing your career profile...",
-  subtext = "Inspecting skills, roadmap progress, projects, and active targets.",
+  message = "Analyzing your CareerOS...",
+  subtext = "Connecting your roadmap, skills and opportunities...",
+  stage = "thinking",
   className,
 }: {
   message?: string;
   subtext?: string;
+  stage?: "thinking" | "processing" | "completed";
   className?: string;
 }) {
   return (
-    <Card className={cn("border-indigo-500/30 bg-[#0d142b]/90", className)}>
+    <Card
+      className={cn(
+        "border-[#007BA7]/45 bg-[#0A0A0A]",
+        className
+      )}
+    >
       <CardContent className="flex items-center gap-4 p-5">
-        <div className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-500/15 text-cyan-300">
-          <Sparkles className="h-5 w-5 animate-pulse" aria-hidden="true" />
+        <div
+          className={cn(
+            "relative flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border",
+            stage === "completed"
+              ? "border-[#00A6D6]/50 bg-[#007BA7]/20 text-[#00A6D6]"
+              : "border-[#FF2D75]/40 bg-[#FF2D75]/10 text-[#FF4F8B]"
+          )}
+        >
+          {stage === "completed" ? (
+            <CheckCircle2 className="h-5 w-5" aria-hidden="true" />
+          ) : (
+            <Sparkles className="h-5 w-5 animate-pulse" aria-hidden="true" />
+          )}
         </div>
         <div className="min-w-0 flex-1 space-y-1">
-          <p className="text-sm font-medium text-slate-100">{message}</p>
-          <p className="text-xs text-slate-400">{subtext}</p>
+          <p className="text-sm font-medium text-[#F8FAFC]">{message}</p>
+          <p className="text-xs text-[#A7B0BE]">{subtext}</p>
         </div>
       </CardContent>
     </Card>
@@ -45,13 +63,13 @@ export function ModuleEmptyState({
   icon?: React.ReactNode;
 }) {
   return (
-    <Card className="border-dashed border-slate-700/80 bg-[#080d1c]/70">
+    <Card className="border-dashed border-white/15 bg-[#0A0A0A]">
       <CardContent className="flex flex-col items-center justify-center py-12 px-6 text-center">
-        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-slate-800 bg-[#0f162d] text-slate-400">
+        <div className="mb-3 flex h-12 w-12 items-center justify-center rounded-2xl border border-white/10 bg-[#111111] text-[#00A6D6]">
           {icon ?? <Inbox className="h-5 w-5" aria-hidden="true" />}
         </div>
-        <h3 className="text-base font-semibold text-slate-100">{title}</h3>
-        <p className="mt-1.5 max-w-md text-sm text-slate-400">{description}</p>
+        <h3 className="text-base font-semibold text-[#F8FAFC]">{title}</h3>
+        <p className="mt-1.5 max-w-md text-sm text-[#A7B0BE]">{description}</p>
         {actionLabel && onAction && (
           <Button onClick={onAction} className="mt-5" size="sm">
             {actionLabel}
@@ -72,13 +90,13 @@ export function ModuleErrorState({
   onRetry?: () => void;
 }) {
   return (
-    <Card className="border-rose-500/30 bg-rose-950/15">
+    <Card className="border-red-500/35 bg-[#111111]">
       <CardContent className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5">
         <div className="flex items-start gap-3">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-rose-400" aria-hidden="true" />
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" aria-hidden="true" />
           <div>
-            <p className="text-sm font-semibold text-rose-200">{title}</p>
-            <p className="mt-0.5 text-xs text-rose-300/80">{message}</p>
+            <p className="text-sm font-semibold text-red-200">{title}</p>
+            <p className="mt-0.5 text-xs text-[#A7B0BE]">{message}</p>
           </div>
         </div>
         {onRetry && (
@@ -94,7 +112,11 @@ export function ModuleErrorState({
 
 export function ModuleLoadingSkeleton({ cards = 3 }: { cards?: number }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-busy="true" aria-label="Loading module">
+    <div
+      className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3"
+      aria-busy="true"
+      aria-label="Loading module"
+    >
       {Array.from({ length: cards }).map((_, i) => (
         <Card key={i} className="p-5 space-y-3">
           <Skeleton className="h-4 w-28" />

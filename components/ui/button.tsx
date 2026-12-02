@@ -3,20 +3,24 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils/cn";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/70 focus-visible:ring-offset-2 focus-visible:ring-offset-[#050814] disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-medium transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A6D6] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050505] disabled:pointer-events-none disabled:opacity-45 active:scale-[0.99] cursor-pointer",
   {
     variants: {
       variant: {
         primary:
-          "bg-gradient-to-r from-indigo-500 to-violet-500 text-white shadow-sm shadow-indigo-500/20 hover:from-indigo-400 hover:to-violet-400",
+          "bg-[#007BA7] text-white border border-[#00A6D6]/40 shadow-sm hover:bg-[#00A6D6] hover:border-[#00A6D6]",
         secondary:
-          "bg-[#131b35] text-slate-100 border border-slate-700/60 hover:bg-[#1a2444] hover:border-slate-600",
+          "bg-[#111111] text-[#F8FAFC] border border-white/10 hover:bg-[#181818] hover:border-[#007BA7]/60",
         outline:
-          "border border-slate-700/70 bg-transparent text-slate-200 hover:bg-slate-800/60 hover:text-white",
-        ghost: "text-slate-300 hover:bg-slate-800/60 hover:text-white",
-        cyan: "bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 hover:bg-cyan-500/25",
+          "border border-white/15 bg-transparent text-[#F8FAFC] hover:bg-[#111111] hover:border-[#00A6D6]/60",
+        ghost:
+          "text-[#A7B0BE] hover:bg-[#111111] hover:text-[#F8FAFC]",
+        cyan:
+          "bg-[#007BA7]/15 text-[#00A6D6] border border-[#007BA7]/45 hover:bg-[#007BA7]/25 hover:text-white",
+        rose:
+          "bg-[#FF2D75]/15 text-[#FF4F8B] border border-[#FF2D75]/45 hover:bg-[#FF2D75]/25 hover:text-white",
         danger:
-          "bg-rose-500/15 text-rose-300 border border-rose-500/30 hover:bg-rose-500/25",
+          "bg-red-500/15 text-red-300 border border-red-500/35 hover:bg-red-500/25",
       },
       size: {
         sm: "h-8 px-3 text-xs rounded-lg",

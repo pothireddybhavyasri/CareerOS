@@ -9,7 +9,7 @@ export const Input = React.forwardRef<
     ref={ref}
     type={type}
     className={cn(
-      "flex h-10 w-full rounded-xl border border-slate-800 bg-[#070b18] px-3.5 py-2 text-sm text-slate-100 placeholder:text-slate-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:border-indigo-500/60 disabled:cursor-not-allowed disabled:opacity-50",
+      "flex h-10 w-full rounded-xl border border-white/10 bg-[#050505] px-3.5 py-2 text-sm text-[#F8FAFC] placeholder:text-[#6B7280] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A6D6]/60 focus-visible:border-[#00A6D6] disabled:cursor-not-allowed disabled:opacity-50",
       className
     )}
     {...props}
@@ -24,7 +24,7 @@ export const Textarea = React.forwardRef<
   <textarea
     ref={ref}
     className={cn(
-      "flex min-h-[92px] w-full rounded-xl border border-slate-800 bg-[#070b18] px-3.5 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:border-indigo-500/60 disabled:cursor-not-allowed disabled:opacity-50",
+      "flex min-h-[92px] w-full rounded-xl border border-white/10 bg-[#050505] px-3.5 py-2.5 text-sm text-[#F8FAFC] placeholder:text-[#6B7280] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A6D6]/60 focus-visible:border-[#00A6D6] disabled:cursor-not-allowed disabled:opacity-50",
       className
     )}
     {...props}
@@ -39,7 +39,7 @@ export const Select = React.forwardRef<
   <select
     ref={ref}
     className={cn(
-      "flex h-10 w-full rounded-xl border border-slate-800 bg-[#070b18] px-3.5 py-2 text-sm text-slate-100 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500/60 focus-visible:border-indigo-500/60 disabled:cursor-not-allowed disabled:opacity-50",
+      "flex h-10 w-full rounded-xl border border-white/10 bg-[#050505] px-3.5 py-2 text-sm text-[#F8FAFC] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A6D6]/60 focus-visible:border-[#00A6D6] disabled:cursor-not-allowed disabled:opacity-50",
       className
     )}
     {...props}
@@ -55,7 +55,7 @@ export function Label({
 }: React.LabelHTMLAttributes<HTMLLabelElement>) {
   return (
     <label
-      className={cn("text-xs font-medium text-slate-300 tracking-wide", className)}
+      className={cn("text-xs font-medium text-[#A7B0BE] tracking-wide", className)}
       {...props}
     />
   );
