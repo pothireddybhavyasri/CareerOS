@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { IdentityWorkspace } from "@/components/identity/IdentityWorkspace";
+import { IdentityWithAI } from "@/components/identity/IdentityOptimizer";
 
 export const metadata: Metadata = {
   title: "Professional Identity",
   description:
-    "Manage your professional headline, resume, LinkedIn bio, links, certifications, and Identity Strength score.",
+    "Optimize your headline, resume summary, LinkedIn bio, and Identity Strength score with AI.",
 };
 
 export default function IdentityPage() {
-  return <IdentityWorkspace />;
+  return <IdentityWithAI />;
 }
