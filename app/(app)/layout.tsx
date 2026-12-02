@@ -1,69 +1,32 @@
 "use client";
 
 import * as React from "react";
-import Link from "next/link";
 import { AppShell } from "@/components/layout/AppShell";
+import { NotificationsPanel } from "@/components/layout/NotificationsPanel";
 import {
   AVAILABLE_TARGET_ROLES,
   CareerOSProvider,
   useCareerOS,
 } from "@/lib/context/CareerOSContext";
+import { deriveContextualNotifications } from "@/lib/engine/notifications";
 import { computeCareerReadiness } from "@/lib/engine/readiness";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils/cn";
 
 function ConnectedShell({ children }: { children: React.ReactNode }) {
   const { state, switchTargetRole, markNotificationRead } = useCareerOS();
 
   const quickReadiness = computeCareerReadiness(state).overall;
+  const smartNotifications = React.useMemo(
+    () => deriveContextualNotifications(state),
+    [state]
+  );
 
-  const unreadCount = state.notifications.filter((n) => !n.read).length;
+  const unreadCount = smartNotifications.filter((n) => !n.read).length;
 
   const notificationSlot = (
-    <div className="space-y-3">
-      <div className="flex items-center justify-between">
-        <p className="text-sm font-semibold text-white">Career Notifications</p>
-        <span className="text-[11px] text-slate-400">
-          {unreadCount} unread
-        </span>
-      </div>
-      {state.notifications.length === 0 ? (
-        <p className="text-xs text-slate-400">All caught up.</p>
-      ) : (
-        <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
-          {state.notifications.slice(0, 6).map((n) => (
-            <div
-              key={n.id}
-              className={cn(
-                "rounded-xl border p-3 text-xs space-y-1.5",
-                n.read
-                  ? "border-slate-800 bg-[#070b18]/60 text-slate-400"
-                  : "border-indigo-500/35 bg-[#0d142a] text-slate-200"
-              )}
-            >
-              <div className="flex items-start justify-between gap-2">
-                <p className="font-semibold text-white">{n.title}</p>
-                {!n.read && (
-                  <button
-                    type="button"
-                    onClick={() => markNotificationRead(n.id)}
-                    className="text-[10px] text-cyan-300 hover:underline shrink-0 cursor-pointer"
-                  >
-                    Mark read
-                  </button>
-                )}
-              </div>
-              <p className="text-slate-400">{n.description}</p>
-              <Link href={n.actionRoute} className="inline-block pt-1">
-                <Button size="sm" variant="cyan">
-                  {n.actionLabel}
-                </Button>
-              </Link>
-            </div>
-          ))}
-        </div>
-      )}
-    </div>
+    <NotificationsPanel
+      notifications={smartNotifications}
+      onMarkRead={markNotificationRead}
+    />
   );
 
   return (
