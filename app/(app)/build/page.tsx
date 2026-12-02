@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { BuildShowcaseWorkspace } from "@/components/projects/BuildShowcaseWorkspace";
+import { BuildWithAI } from "@/components/projects/ProjectIntelligencePanel";
 
 export const metadata: Metadata = {
   title: "Build & Showcase",
   description:
-    "Manage engineering projects, adopt role-aligned blueprints, and convert builds into portfolio proof.",
+    "Analyze engineering projects with AI, generate resume bullets and READMEs, and ship stronger builds.",
 };
 
 export default function BuildPage() {
-  return <BuildShowcaseWorkspace />;
+  return <BuildWithAI />;
 }

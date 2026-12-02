@@ -1,0 +1,239 @@
+"use client";
+
+import * as React from "react";
+import { Check, Copy, Sparkles, Wrench } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { AIAnalysisState, ModuleErrorState } from "@/components/ui/state-views";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { BuildShowcaseWorkspace } from "@/components/projects/BuildShowcaseWorkspace";
+import { useCareerOS } from "@/lib/context/CareerOSContext";
+import type { ProjectAnalysis, StudentProject } from "@/types/career";
+
+function ProjectIntelligenceBox({ project }: { project: StudentProject }) {
+  const { state, addOrUpdateProject } = useCareerOS();
+  const [loading, setLoading] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
+  const [tab, setTab] = React.useState<"improvements" | "bullets" | "readme" | "interview">("improvements");
+  const [copiedKey, setCopiedKey] = React.useState<string | null>(null);
+
+  const runProjectAnalysis = React.useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/ai/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          projectName: project.name,
+          description: project.description,
+          technologies: project.technologies,
+          role: project.role,
+          features: project.features,
+          challenges: project.challenges,
+          outcomes: project.outcomes,
+          targetRoleTitle: state.profile.targetRoleTitle,
+        }),
+      });
+      if (!res.ok) throw new Error("Failed");
+      const json = (await res.json()) as { analysis: ProjectAnalysis };
+      addOrUpdateProject({
+        ...project,
+        analysis: json.analysis,
+        updatedAt: new Date().toISOString(),
+      });
+    } catch {
+      setError("Could not run AI Project Intelligence right now.");
+    } finally {
+      setLoading(false);
+    }
+  }, [project, state.profile.targetRoleTitle, addOrUpdateProject]);
+
+  React.useEffect(() => {
+    if (!project.analysis) {
+      void runProjectAnalysis();
+    }
+  }, [project.id, project.analysis, runProjectAnalysis]);
+
+  const copyText = (key: string, text: string) => {
+    navigator.clipboard?.writeText(text).catch(() => {});
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey(null), 1600);
+  };
+
+  if (loading) {
+    return (
+      <AIAnalysisState
+        message={`Running Project Intelligence on ${project.name}...`}
+        subtext={`Scoring Technical Depth, Resume Value, Portfolio Value & Interview Value for ${state.profile.targetRoleTitle}.`}
+      />
+    );
+  }
+
+  if (error) {
+    return <ModuleErrorState message={error} onRetry={() => void runProjectAnalysis()} />;
+  }
+
+  const analysis = project.analysis;
+  if (!analysis) return null;
+
+  return (
+    <Card className="border-indigo-500/30 bg-[#0a1126]">
+      <CardHeader className="pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <CardTitle className="flex items-center gap-2 text-base">
+            <Sparkles className="h-4 w-4 text-cyan-300" />
+            AI Project Intelligence — {project.name}
+          </CardTitle>
+          <div className="flex items-center gap-2">
+            <Badge variant={analysis.source === "gemini" ? "cyan" : "neutral"}>
+              {analysis.source === "gemini" ? "AI-Generated (Gemini)" : "Structured Analysis"}
+            </Badge>
+            <Button size="sm" variant="secondary" onClick={() => void runProjectAnalysis()}>
+              Re-Analyze
+            </Button>
+          </div>
+        </div>
+      </CardHeader>
+
+      <CardContent className="space-y-5">
+        {/* 4 Score Cards */}
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { label: "Technical Depth", score: analysis.technicalDepth },
+            { label: "Resume Value", score: analysis.resumeValue },
+            { label: "Portfolio Value", score: analysis.portfolioValue },
+            { label: "Interview Value", score: analysis.interviewValue },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="rounded-xl border border-slate-800 bg-[#070b18] p-3 space-y-2"
+            >
+              <div className="flex items-center justify-between text-xs">
+                <span className="text-slate-400">{item.label}</span>
+                <span className="font-bold text-white">{item.score}/100</span>
+              </div>
+              <Progress value={item.score} />
+            </div>
+          ))}
+        </div>
+
+        {/* Sub-tabs */}
+        <Tabs value={tab} onValueChange={(v) => setTab(v as typeof tab)}>
+          <TabsList>
+            <TabsTrigger value="improvements">How to Make It Stronger</TabsTrigger>
+            <TabsTrigger value="bullets">Resume &amp; Portfolio</TabsTrigger>
+            <TabsTrigger value="readme">GitHub README</TabsTrigger>
+            <TabsTrigger value="interview">Interview Defense</TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="improvements" className="space-y-3 text-xs">
+            <p className="font-semibold text-white flex items-center gap-1.5">
+              <Wrench className="h-3.5 w-3.5 text-cyan-300" />
+              High-Impact Upgrade Recommendations
+            </p>
+            <div className="grid gap-2.5">
+              {analysis.improvements.map((imp, idx) => (
+                <div
+                  key={`${imp.area}-${idx}`}
+                  className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 flex flex-wrap items-start justify-between gap-2"
+                >
+                  <div className="space-y-1">
+                    <div className="flex items-center gap-2">
+                      <Badge variant="violet" className="uppercase text-[10px]">
+                        {imp.area}
+                      </Badge>
+                      <Badge
+                        variant={
+                          imp.priority === "High"
+                            ? "danger"
+                            : imp.priority === "Medium"
+                            ? "warning"
+                            : "neutral"
+                        }
+                        className="text-[10px]"
+                      >
+                        {imp.priority} Priority
+                      </Badge>
+                    </div>
+                    <p className="text-slate-200">{imp.recommendation}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </TabsContent>
+
+          <TabsContent value="bullets" className="space-y-4 text-xs">
+            <div className="rounded-xl border border-slate-800 bg-[#070b18] p-4 space-y-2">
+              <div className="flex items-center justify-between">
+                <p className="font-semibold text-white">Generated Resume Bullets</p>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  onClick={() => copyText("bullets", analysis.resumeBullets.join("\n"))}
+                >
+                  {copiedKey === "bullets" ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copiedKey === "bullets" ? "Copied" : "Copy Bullets"}
+                </Button>
+              </div>
+              <ul className="space-y-1.5 text-slate-300">
+                {analysis.resumeBullets.map((b) => (
+                  <li key={b}>• {b}</li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="rounded-xl border border-slate-800 bg-[#070b18] p-4 space-y-1.5">
+              <p className="font-semibold text-white">Portfolio Description</p>
+              <p className="text-slate-300 leading-relaxed">{analysis.portfolioDescription}</p>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="readme" className="space-y-2 text-xs">
+            <div className="flex items-center justify-between">
+              <p className="font-semibold text-white">Generated README.md Draft</p>
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => copyText("readme", analysis.githubReadmeDraft)}
+              >
+                {copiedKey === "readme" ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedKey === "readme" ? "Copied" : "Copy README"}
+              </Button>
+            </div>
+            <pre className="whitespace-pre-wrap rounded-xl border border-slate-800 bg-[#050814] p-4 font-mono text-[11px] text-slate-300">
+              {analysis.githubReadmeDraft}
+            </pre>
+          </TabsContent>
+
+          <TabsContent value="interview" className="space-y-3 text-xs">
+            <div className="rounded-xl border border-slate-800 bg-[#070b18] p-4 space-y-2">
+              <p className="font-semibold text-white">2-Sentence Project Explanation</p>
+              <p className="text-slate-300">{analysis.projectExplanation}</p>
+              <p className="font-semibold text-cyan-300 pt-2">Technology Rationale</p>
+              <p className="text-slate-300">{analysis.technologyExplanation}</p>
+            </div>
+            <div className="rounded-xl border border-slate-800 bg-[#070b18] p-4 space-y-2">
+              <p className="font-semibold text-white">Likely Project Interview Questions</p>
+              <ul className="space-y-1.5 text-slate-300">
+                {analysis.interviewQuestions.map((q) => (
+                  <li key={q}>• {q}</li>
+                ))}
+              </ul>
+            </div>
+          </TabsContent>
+        </Tabs>
+      </CardContent>
+    </Card>
+  );
+}
+
+export function BuildWithAI() {
+  return (
+    <BuildShowcaseWorkspace
+      analysisPanelSlot={(project) => <ProjectIntelligenceBox project={project} />}
+    />
+  );
+}
