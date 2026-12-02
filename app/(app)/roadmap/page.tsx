@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { RoadmapWorkspace } from "@/components/roadmap/RoadmapWorkspace";
+import { RoadmapWithGraph } from "@/components/roadmap/RoadmapWithGraph";
 
 export const metadata: Metadata = {
-  title: "Career Roadmap",
+  title: "Career Roadmap & Graph",
   description:
-    "Interactive milestone career roadmap connected to your skills, learning resources, projects, and interviews.",
+    "Interactive milestone career roadmap and live Career Graph connected to your skills, learning resources, projects, and interviews.",
 };
 
 export default function RoadmapPage() {
-  return <RoadmapWorkspace />;
+  return <RoadmapWithGraph />;
 }
