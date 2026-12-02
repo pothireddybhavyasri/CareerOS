@@ -1,0 +1,138 @@
+"use client";
+
+import * as React from "react";
+import { Clock, Sparkles } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { AIAnalysisState, ModuleErrorState } from "@/components/ui/state-views";
+import { LearningWorkspace } from "@/components/learning/LearningWorkspace";
+import { useCareerOS } from "@/lib/context/CareerOSContext";
+import { evaluateRoleMatch, findRoleByIdOrTitle } from "@/lib/engine/skill-matching";
+
+interface LearningPlan {
+  focusHeadline: string;
+  whyThisSequence: string;
+  sessions: Array<{
+    title: string;
+    skill: string;
+    durationMinutes: number;
+    reason: string;
+    deliverable: string;
+  }>;
+}
+
+function AILearningCoachBox() {
+  const { state } = useCareerOS();
+  const [loading, setLoading] = React.useState(false);
+  const [error, setError] = React.useState<string | null>(null);
+  const [plan, setPlan] = React.useState<LearningPlan | null>(null);
+  const [source, setSource] = React.useState<"gemini" | "deterministic">("deterministic");
+
+  const activeRole = React.useMemo(
+    () => findRoleByIdOrTitle(state.profile.targetRoleId),
+    [state.profile.targetRoleId]
+  );
+
+  const gaps = React.useMemo(
+    () =>
+      evaluateRoleMatch(state.profile, state.skills, activeRole)
+        .gaps.filter((g) => g.status !== "met")
+        .map((g) => `${g.skillName} (${g.currentLevel} -> ${g.requiredLevel})`),
+    [state.profile, state.skills, activeRole]
+  );
+
+  const generatePlan = React.useCallback(async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/ai/learning", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          studentName: state.profile.name,
+          targetRoleTitle: activeRole.title,
+          topGaps: gaps.slice(0, 6),
+          upcomingCompanies: state.profile.targetCompanies,
+          weeklyHours: 8,
+        }),
+      });
+      if (!res.ok) throw new Error("Failed");
+      const json = (await res.json()) as {
+        plan: LearningPlan;
+        source: "gemini" | "deterministic";
+      };
+      setPlan(json.plan);
+      setSource(json.source);
+    } catch {
+      setError("Could not generate personalized study plan.");
+    } finally {
+      setLoading(false);
+    }
+  }, [state.profile.name, state.profile.targetCompanies, activeRole.title, gaps]);
+
+  React.useEffect(() => {
+    void generatePlan();
+  }, [generatePlan]);
+
+  if (loading) {
+    return (
+      <AIAnalysisState
+        message="Finding your highest-impact skill gaps..."
+        subtext={`Sequencing personalized study blocks for ${activeRole.title}.`}
+      />
+    );
+  }
+
+  if (error) {
+    return <ModuleErrorState message={error} onRetry={() => void generatePlan()} />;
+  }
+
+  if (!plan) return null;
+
+  return (
+    <Card className="border-indigo-500/30 bg-[#0b1228]">
+      <CardHeader className="pb-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <CardTitle className="flex items-center gap-2 text-base">
+            <Sparkles className="h-4 w-4 text-cyan-300" />
+            {plan.focusHeadline}
+          </CardTitle>
+          <div className="flex items-center gap-2">
+            <Badge variant={source === "gemini" ? "cyan" : "neutral"}>
+              {source === "gemini" ? "AI-Generated (Gemini)" : "Adaptive Plan Fallback"}
+            </Badge>
+            <Button size="sm" variant="ghost" onClick={() => void generatePlan()}>
+              Regenerate
+            </Button>
+          </div>
+        </div>
+        <p className="text-xs text-slate-300">{plan.whyThisSequence}</p>
+      </CardHeader>
+      <CardContent className="grid gap-3 md:grid-cols-3">
+        {plan.sessions.map((s, idx) => (
+          <div
+            key={`${s.title}-${idx}`}
+            className="rounded-xl border border-slate-800 bg-[#070b18] p-4 space-y-2 text-xs"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <Badge variant="violet">{s.skill}</Badge>
+              <span className="inline-flex items-center gap-1 text-slate-400">
+                <Clock className="h-3 w-3" /> {s.durationMinutes}m
+              </span>
+            </div>
+            <p className="text-sm font-semibold text-white">{s.title}</p>
+            <p className="text-slate-300">{s.reason}</p>
+            <p className="text-[11px] text-cyan-300 pt-1">
+              Deliverable: {s.deliverable}
+            </p>
+          </div>
+        ))}
+      </CardContent>
+    </Card>
+  );
+}
+
+export function LearnWithAI() {
+  return <LearningWorkspace aiLearningSlot={<AILearningCoachBox />} />;
+}

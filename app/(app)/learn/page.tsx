@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { LearningWorkspace } from "@/components/learning/LearningWorkspace";
+import { LearnWithAI } from "@/components/learning/AILearningCoachPanel";
 
 export const metadata: Metadata = {
   title: "Learn & Upskill",
   description:
-    "Bridge skill gaps with targeted learning paths and track completed resources.",
+    "Bridge skill gaps with personalized AI study plans and targeted learning paths.",
 };
 
 export default function LearnPage() {
-  return <LearningWorkspace />;
+  return <LearnWithAI />;
 }
