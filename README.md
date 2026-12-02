@@ -139,8 +139,7 @@ CareerOS helps connect projects, skills, achievements and experience into a stro
 \</td>
 \</tr>
 
-\<tr>
-\<td valign="top">
+\<tr> \<td valign="top">
 
 **Applications**
 
@@ -366,3 +365,4 @@ CareerOS is built around one simple idea:
 > **Students do not need another place to collect career resources. They need one system that understands their journey and helps them decide what to do next.**
 
 **One profile. One roadmap. One connected career system.**
+
