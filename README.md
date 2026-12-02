@@ -1,43 +1,22 @@
 <p align="center">
-  <h1 align="center">CareerOS</h1>
-  <p align="center">
-    <b>AI-Powered Career Operating System</b>
-  </p>
-  <p align="center">
-    From career confusion to career clarity.
-  </p>
+  <img src="assets/readme/careeros-logo.gif" alt="CareerOS - AI-Powered Career Operating System" width="420">
 </p>
 
 <p align="center">
-  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-TypeScript-111111?style=flat-square&logo=next.js&logoColor=white">
-  <img alt="Gemini" src="https://img.shields.io/badge/AI-Gemini-4285F4?style=flat-square&logo=google&logoColor=white">
-  <img alt="Supabase" src="https://img.shields.io/badge/database-Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white">
-  <img alt="Vercel" src="https://img.shields.io/badge/deployed-Vercel-111111?style=flat-square&logo=vercel&logoColor=white">
-  <a href="https://career-os-theta-rust.vercel.app/">
-    <img alt="Website" src="https://img.shields.io/badge/website-Live-007BA7?style=flat-square">
-  </a>
-</p>
-
-<p align="center">
-  <a href="https://career-os-theta-rust.vercel.app/">career-os-theta-rust.vercel.app</a>
+  <a href="https://career-os-theta-rust.vercel.app/"><b>Live Product</b></a>
   &nbsp;·&nbsp;
-  the live product
+  <a href="https://github.com/pothireddybhavyasri/CareerOS"><b>GitHub</b></a>
 </p>
 
 <p align="center">
-  <a href="#-the-problem">The problem</a> ·
-  <a href="#-the-solution">The solution</a> ·
-  <a href="#-how-it-works">How it works</a> ·
-  <a href="#-ai-career-agent">AI Career Agent</a> ·
-  <a href="#-demo">Demo</a> ·
-  <a href="https://career-os-theta-rust.vercel.app/">Website</a>
+  <b>From career confusion to career clarity.</b>
 </p>
 
 ---
 
 ## ◆ The problem
 
-Students have access to thousands of courses, projects, jobs, internships and career resources, but these are spread across different platforms.
+Students have access to courses, projects, internships, jobs and career resources, but the journey is fragmented across different platforms.
 
 The real problem is not finding information.
 
@@ -45,90 +24,88 @@ It is knowing:
 
 **Where am I? What am I missing? What should I do next?**
 
-Career decisions often become a collection of disconnected activities rather than one clear journey.
-
 ---
 
 ## ◆ The solution
 
-CareerOS connects the complete student career journey into one intelligent system.
+CareerOS is an AI-powered career operating system that connects the complete student career journey around one central profile.
 
-A student's profile becomes the central source of truth for their:
+It brings together:
 
-- Career goals
-- Skills
-- Skill gaps
-- Learning progress
-- Projects
-- Professional identity
-- Opportunities
-- Applications
-- Interview preparation
+**Career Discovery → Skill Gaps → Roadmap → Learning → Projects → Opportunities → Applications → Interviews**
 
-CareerOS continuously uses this information to determine the student's **next best action**.
+Instead of treating these as separate activities, CareerOS continuously connects them and recommends the **next best action** based on the student's current career state.
 
 ```text
 Student Profile
-       ↓
+      ↓
 Career Goal
-       ↓
-Skill Gap
-       ↓
+      ↓
+Skill Gap Analysis
+      ↓
 Personalized Roadmap
-       ↓
-Learning
-       ↓
-Projects
-       ↓
+      ↓
+Learn & Upskill
+      ↓
+Build & Showcase
+      ↓
 Opportunities
-       ↓
+      ↓
 Applications
-       ↓
+      ↓
 Interview Preparation
-       ↓
+      ↓
 Career Readiness
-       ↓
+      ↓
 Next Best Action
-       ↺
+      ↺
 ```
 
-The important difference is that these are not independent modules.
+---
 
-A change in one part of the system can influence the rest of the career journey.
+## ◆ What makes CareerOS different
+
+**One connected career system**
+
+A student's skills, learning, projects, applications and interview preparation are not isolated.
+
+**Context-aware recommendations**
+
+CareerOS uses the student's target role, current skills, gaps and progress to recommend what matters next.
+
+**Action instead of information**
+
+The system does not simply tell students what they can learn or apply for. It helps decide what they should do next.
+
+**Continuous feedback**
+
+Completing a skill, improving a project or changing a career goal can influence the roadmap, recommendations, opportunities and readiness.
 
 ---
 
 ## ◆ How it works
 
-<p align="center">
-
-<b>Discover → Plan → Learn → Build → Apply → Prepare → Improve</b>
-
-</p>
-
 <table>
 <tr>
 <td width="33%" valign="top">
 
-**Career Discovery**
+**Discover**
 
-CareerOS analyzes interests, skills and goals to identify suitable career directions and explains why they fit.
-
-</td>
-
-<td width="33%" valign="top">
-
-**Personalized Roadmap**
-
-The system identifies skill gaps and creates a structured path from the student's current level to the target role.
+Understand interests, strengths, skills and career goals to identify suitable career directions.
 
 </td>
-
 <td width="33%" valign="top">
 
-**Learning**
+**Plan**
 
-Learning recommendations are connected to actual skill gaps instead of generic course lists.
+Build a personalized roadmap from the student's current level to the target role.
+
+</td>
+<td width="33%" valign="top">
+
+**Learn**
+
+Recommend learning based on actual skill gaps instead of generic course lists.
 
 </td>
 </tr>
@@ -136,51 +113,23 @@ Learning recommendations are connected to actual skill gaps instead of generic c
 <tr>
 <td valign="top">
 
-**Build & Showcase**
+**Build**
 
-Projects are analyzed for technical depth, resume value and interview value, with suggestions for improvement.
-
-</td>
-
-<td valign="top">
-
-**Opportunities**
-
-Students can understand how well an opportunity matches their current profile and what they should improve before applying.
+Analyze projects and identify improvements in technical depth, resume value and interview value.
 
 </td>
-
 <td valign="top">
 
-**Professional Identity**
+**Apply**
 
-CareerOS helps connect projects, skills, achievements and experience into a stronger professional profile.
+Match relevant opportunities and track applications throughout the hiring process.
 
 </td>
-</tr>
-
-<tr>
 <td valign="top">
 
-**Applications**
+**Prepare**
 
-Applications can be tracked from saving an opportunity through assessments, interviews and final outcomes.
-
-</td>
-
-<td valign="top">
-
-**Interview Preparation**
-
-Interview preparation is personalized around the student's target role, skills, projects and career profile.
-
-</td>
-
-<td valign="top">
-
-**Career Readiness**
-
-Progress across skills, learning, projects, applications and interviews contributes to an overall readiness view.
+Generate personalized interview preparation based on the student's role, skills and projects.
 
 </td>
 </tr>
@@ -190,201 +139,14 @@ Progress across skills, learning, projects, applications and interviews contribu
 
 ## ◆ AI Career Agent
 
-The AI Career Agent is the intelligence layer connecting CareerOS.
+The AI Career Agent is the intelligence layer of CareerOS.
 
-It does not operate as a standalone chatbot.
-
-It understands the student's current career context and can reason across the different parts of the system.
+It understands the student's career context and can reason across the profile, roadmap, skills, projects, opportunities, applications and interview preparation.
 
 A student can ask:
 
 > "What should I do this week to become more job-ready?"
 
-CareerOS can consider the student's:
-
-- Target role
-- Current skills
-- Skill gaps
-- Roadmap
-- Learning progress
-- Projects
-- Opportunities
-- Applications
-- Interview preparation
-
-and turn that context into prioritized actions.
-
-Example:
+CareerOS turns that context into prioritized actions rather than a generic chatbot response.
 
 ```text
-NEXT BEST ACTION
-
-Complete Binary Trees
-
-Priority: High
-Estimated time: 75 minutes
-
-Reason:
-Binary Trees are currently a skill gap
-for your Software Engineer roadmap.
-
-Impact:
-Improves DSA readiness and interview preparation.
-```
-
-The goal is not to give students more information.
-
-The goal is to help them make better career decisions.
-
----
-
-## ◆ The CareerOS loop
-
-```text
-          ┌───────────────┐
-          │    STUDENT    │
-          └───────┬───────┘
-                  ↓
-           ┌─────────────┐
-           │ CAREER GOAL │
-           └──────┬──────┘
-                  ↓
-            ┌───────────┐
-            │ SKILL GAP │
-            └─────┬─────┘
-                  ↓
-             ROADMAP
-                  ↓
-             LEARNING
-                  ↓
-              PROJECTS
-                  ↓
-           OPPORTUNITIES
-                  ↓
-            APPLICATIONS
-                  ↓
-             INTERVIEWS
-                  ↓
-          CAREER READINESS
-                  ↓
-           NEXT BEST ACTION
-                  │
-                  └──────────→
-```
-
-This feedback loop is the core of CareerOS.
-
----
-
-## ◆ Why CareerOS
-
-Most career platforms solve one problem.
-
-A learning platform helps you learn.
-
-A job platform helps you find jobs.
-
-A resume builder helps you create a resume.
-
-An interview platform helps you practice.
-
-CareerOS connects these activities around one student profile.
-
-**The system does not just ask "What can you do?"**
-
-**It asks "What should you do next, based on where you are trying to go?"**
-
----
-
-## ◆ Product
-
-### Dashboard
-
-A single view of the student's current career state, readiness, roadmap progress and next best actions.
-
-### Career Roadmap
-
-An interactive path showing what skills need to be learned, why they matter and how they connect to the target role.
-
-### Career Graph
-
-A connected view of the relationship between the student, skills, projects, learning, opportunities, applications and interviews.
-
-### Project Intelligence
-
-AI-assisted analysis of projects with recommendations for improving technical depth and professional value.
-
-### Opportunity Matching
-
-Matches opportunities against the student's current skills and career goals.
-
-### Application Tracker
-
-Tracks applications and their current stage with relevant next actions.
-
-### Interview Preparation
-
-Generates personalized interview preparation based on the student's career profile.
-
-### Career Readiness
-
-Provides a unified view of progress across the complete career journey.
-
----
-
-## ◆ Technology
-
-| Layer | Technology |
-|---|---|
-| Frontend | Next.js, TypeScript, Tailwind CSS |
-| UI | shadcn/ui, Framer Motion, Lucide |
-| AI | Google Gemini |
-| Database | Supabase PostgreSQL |
-| Authentication | Supabase Auth |
-| Charts | Recharts |
-| Deployment | Vercel |
-
----
-
-## ◆ Demo
-
-The intended demonstration follows one continuous student journey:
-
-| Action | CareerOS shows |
-|---|---|
-| Create profile | Student career context |
-| Select Software Engineer | Target career |
-| Analyze profile | Career matches and skill gaps |
-| Open roadmap | Personalized learning path |
-| Select a skill gap | Why the skill matters |
-| Open learning | Relevant learning recommendation |
-| Open a project | AI project analysis |
-| View opportunity | Profile-to-opportunity match |
-| Open applications | Application progress |
-| Start interview | Personalized interview preparation |
-| Ask the AI Agent | Context-aware next actions |
-| Complete an action | Updated career progress |
-
-The demo ends where the product begins its next cycle:
-
-**Next Best Action.**
-
----
-
-## ◆ Live product
-
-**https://career-os-theta-rust.vercel.app/**
-
-## ◆ Source
-
-**https://github.com/pothireddybhavyasri/CareerOS**
-
----
-
-## ◆ Built for the challenge
-
-CareerOS is built around one simple idea:
-
-> **Students do not need another place to collect career resources. They need one system that understands their journey and helps them decide what to do next.**
-
-**One profile. One roadmap. One connected career system.**
