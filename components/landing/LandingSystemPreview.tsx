@@ -12,7 +12,6 @@ import {
   FolderGit2,
   GitBranch,
   GraduationCap,
-  Layers,
   MessageSquareCode,
   Sparkles,
   Target,
@@ -27,20 +26,20 @@ import { cn } from "@/lib/utils/cn";
 const ROLE_PREVIEW_DATA = {
   swe: {
     label: "Software Engineer",
-    readiness: 68,
+    readiness: 82,
     match: 92,
-    gap: "System Design & Binary Trees",
+    gap: "Binary Trees & System Design",
     nextAction: "Complete Binary Trees — 75 min",
     projectHint: "Add Redis caching & tests to CloudCost Guardian",
     opportunity: "Software Engineer Intern (87% match)",
   },
   ai: {
     label: "AI Engineer",
-    readiness: 61,
+    readiness: 71,
     match: 84,
     gap: "PyTorch, Vector DBs & LLM Evals",
     nextAction: "Build RAG Evaluation Pipeline — 90 min",
-    projectHint: "Add LLM cost-anomaly detection to CloudCost Guardian",
+    projectHint: "Add LLM cost-anomaly explainer to CloudCost Guardian",
     opportunity: "Applied AI Engineering Intern (82% match)",
   },
 } as const;
@@ -49,28 +48,34 @@ export function HeroSystemPreview() {
   const [selectedRole, setSelectedRole] = React.useState<"swe" | "ai">("swe");
   const data = ROLE_PREVIEW_DATA[selectedRole];
 
+  const middleNodes = [
+    { label: "Skills", important: false },
+    { label: "Learning", important: false },
+    { label: "Projects", important: true },
+    { label: "Opportunities", important: false },
+    { label: "Applications", important: false },
+    { label: "Interviews", important: true },
+  ];
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 18 }}
+      initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.45 }}
-      className="relative rounded-3xl border border-slate-800/90 bg-[#090e1f]/95 p-5 sm:p-6 shadow-2xl shadow-indigo-950/30"
+      transition={{ duration: 0.4 }}
+      className="relative rounded-3xl border border-white/10 bg-[#0A0A0A] p-5 sm:p-6 shadow-2xl"
     >
       {/* Top command bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 pb-4">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/20 text-cyan-300">
-            <Layers className="h-4 w-4" aria-hidden="true" />
-          </div>
-          <div>
-            <p className="text-xs font-semibold text-white">Connected Career State</p>
-            <p className="text-[11px] text-slate-400">
-              Switch target role to see the entire OS adapt
-            </p>
-          </div>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+        <div>
+          <p className="text-xs font-semibold text-[#F8FAFC]">
+            Connected Career Intelligence
+          </p>
+          <p className="text-[11px] text-[#A7B0BE]">
+            Switch target role to watch every layer adapt
+          </p>
         </div>
         <div
-          className="inline-flex rounded-xl border border-slate-800 bg-[#050814] p-1"
+          className="inline-flex rounded-xl border border-white/10 bg-[#050505] p-1"
           role="group"
           aria-label="Target role preview toggle"
         >
@@ -80,8 +85,8 @@ export function HeroSystemPreview() {
             className={cn(
               "rounded-lg px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
               selectedRole === "swe"
-                ? "bg-indigo-500/25 text-white border border-indigo-500/40"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-[#007BA7] text-white"
+                : "text-[#A7B0BE] hover:text-white"
             )}
           >
             Software Engineer
@@ -92,8 +97,8 @@ export function HeroSystemPreview() {
             className={cn(
               "rounded-lg px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer",
               selectedRole === "ai"
-                ? "bg-violet-500/25 text-white border border-violet-500/40"
-                : "text-slate-400 hover:text-slate-200"
+                ? "bg-[#007BA7] text-white"
+                : "text-[#A7B0BE] hover:text-white"
             )}
           >
             AI Engineer
@@ -101,63 +106,73 @@ export function HeroSystemPreview() {
         </div>
       </div>
 
-      {/* Connected node visualization */}
-      <div className="mt-5 grid gap-4 sm:grid-cols-2">
-        <div className="rounded-2xl border border-slate-800/80 bg-[#060a17] p-4 space-y-3">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium text-slate-400">CAREEROS READINESS</span>
-            <Badge variant="cyan" className="text-[10px]">
-              AI-assisted progress indicator
-            </Badge>
+      {/* Abstract Hero Career Flow: YOU -> 6 Modules -> TARGET CAREER */}
+      <div className="mt-5 rounded-2xl border border-white/[0.08] bg-[#050505] p-4 space-y-3">
+        <div className="flex items-center justify-between">
+          <div className="inline-flex items-center gap-2 rounded-full border border-[#007BA7]/60 bg-[#007BA7]/15 px-3 py-1 text-xs font-semibold text-white">
+            <span className="h-2 w-2 rounded-full bg-[#00A6D6]" />
+            YOU • Student Profile
           </div>
-          <div className="flex items-baseline gap-2">
-            <span className="text-3xl font-bold tracking-tight text-white">
-              {data.readiness}%
-            </span>
-            <span className="text-xs text-slate-400">for {data.label}</span>
-          </div>
-          <Progress value={data.readiness} />
-          <p className="text-xs text-slate-400">
-            Role match: <span className="text-cyan-300 font-medium">{data.match}%</span> • Priority gap:{" "}
-            <span className="text-slate-200">{data.gap}</span>
-          </p>
+          <span className="text-[11px] text-[#A7B0BE]">Everything connected</span>
         </div>
 
-        <div className="rounded-2xl border border-indigo-500/25 bg-[#0b1228] p-4 space-y-2.5">
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-semibold text-indigo-300">NEXT BEST ACTION</span>
-            <Sparkles className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
-          </div>
-          <p className="text-sm font-semibold text-white">{data.nextAction}</p>
-          <p className="text-xs text-slate-400">{data.projectHint}</p>
-          <div className="pt-1 flex items-center justify-between text-xs">
-            <span className="text-emerald-300 font-medium">{data.opportunity}</span>
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center gap-1 text-cyan-300 hover:text-cyan-200 font-medium"
+        <div className="flex justify-center">
+          <div className="h-4 w-px bg-[#007BA7]/60" />
+        </div>
+
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          {middleNodes.map((n) => (
+            <div
+              key={n.label}
+              className={cn(
+                "rounded-xl border px-2.5 py-2 text-center text-xs font-medium",
+                n.important
+                  ? "border-[#FF2D75]/45 bg-[#FF2D75]/10 text-[#F8FAFC]"
+                  : "border-[#007BA7]/35 bg-[#0A0A0A] text-[#A7B0BE]"
+              )}
             >
-              Open OS <ArrowRight className="h-3 w-3" />
-            </Link>
-          </div>
+              {n.label}
+            </div>
+          ))}
+        </div>
+
+        <div className="flex justify-center">
+          <div className="h-4 w-px bg-[#007BA7]/60" />
+        </div>
+
+        <div className="flex items-center justify-between rounded-xl border border-[#FF2D75]/45 bg-[#111111] px-3.5 py-2.5">
+          <span className="text-xs font-bold tracking-wide text-white uppercase">
+            TARGET CAREER: {data.label}
+          </span>
+          <Badge variant="rose" className="text-[10px]">
+            {data.match}% match
+          </Badge>
         </div>
       </div>
 
-      {/* Connected module strip */}
-      <div className="mt-4 grid grid-cols-4 gap-2 text-center">
-        {[
-          { label: "Profile", icon: UserCheck },
-          { label: "Roadmap", icon: GitBranch },
-          { label: "Projects", icon: FolderGit2 },
-          { label: "Agent", icon: Bot },
-        ].map((item) => (
-          <div
-            key={item.label}
-            className="flex flex-col items-center gap-1 rounded-xl border border-slate-800/70 bg-[#060a17]/80 py-2.5 px-2"
-          >
-            <item.icon className="h-4 w-4 text-indigo-300" aria-hidden="true" />
-            <span className="text-[11px] font-medium text-slate-300">{item.label}</span>
+      {/* Live Output Strip */}
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-2">
+          <div className="flex items-center justify-between text-[11px]">
+            <span className="text-[#A7B0BE] font-medium">READINESS (DEMO)</span>
+            <span className="font-bold text-[#00A6D6]">{data.readiness}/100</span>
           </div>
-        ))}
+          <Progress value={data.readiness} />
+          <p className="text-[11px] text-[#6B7280]">
+            AI-assisted readiness indicator
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-[#007BA7]/35 bg-[#111111] p-3.5 space-y-1.5">
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-semibold uppercase tracking-wider text-[#FF4F8B]">
+              Next Best Action
+            </span>
+            <Sparkles className="h-3.5 w-3.5 text-[#FF2D75]" aria-hidden="true" />
+          </div>
+          <p className="text-xs font-semibold text-white">{data.nextAction}</p>
+          <p className="text-[11px] text-[#A7B0BE] truncate">{data.projectHint}</p>
+        </div>
       </div>
     </motion.div>
   );
@@ -172,14 +187,16 @@ export function BuildingBlocksSection() {
       desc: "Analyze interests, strengths, and current skills to surface realistic role fits and exact skill gaps.",
       icon: Compass,
       href: "/discover",
+      highlight: false,
     },
     {
       num: "02",
       title: "Roadmap",
       question: "What's next?",
-      desc: "An interactive dependency roadmap that adapts automatically whenever your target role changes.",
+      desc: "An interactive strategic career path that adapts automatically whenever your target role changes.",
       icon: GitBranch,
       href: "/roadmap",
+      highlight: false,
     },
     {
       num: "03",
@@ -188,6 +205,7 @@ export function BuildingBlocksSection() {
       desc: "Targeted learning paths where every resource answers why you are learning it right now.",
       icon: GraduationCap,
       href: "/learn",
+      highlight: false,
     },
     {
       num: "04",
@@ -196,6 +214,7 @@ export function BuildingBlocksSection() {
       desc: "Project intelligence that scores technical depth, suggests high-impact upgrades, and writes READMEs.",
       icon: FolderGit2,
       href: "/build",
+      highlight: false,
     },
     {
       num: "05",
@@ -204,6 +223,7 @@ export function BuildingBlocksSection() {
       desc: "Internships, hackathons, and roles matched transparently by skill overlap with prep checklists.",
       icon: Target,
       href: "/opportunities",
+      highlight: false,
     },
     {
       num: "06",
@@ -212,6 +232,7 @@ export function BuildingBlocksSection() {
       desc: "Unified resume, LinkedIn, GitHub, and portfolio narrative scored for Identity Strength.",
       icon: UserCheck,
       href: "/identity",
+      highlight: false,
     },
     {
       num: "07",
@@ -220,6 +241,7 @@ export function BuildingBlocksSection() {
       desc: "Kanban application tracker connected to tailored interview practice and project deep-dives.",
       icon: Briefcase,
       href: "/applications",
+      highlight: false,
     },
     {
       num: "08",
@@ -228,6 +250,7 @@ export function BuildingBlocksSection() {
       desc: "Reads your entire live career context and returns executable action cards — not generic chat.",
       icon: Bot,
       href: "/career-agent",
+      highlight: true,
     },
   ];
 
@@ -235,23 +258,40 @@ export function BuildingBlocksSection() {
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {blocks.map((block) => (
         <Link key={block.num} href={block.href} className="group block">
-          <Card className="h-full transition-all duration-200 hover:border-indigo-500/50 hover:bg-[#0f1630]">
+          <Card
+            className={cn(
+              "h-full transition-all duration-200 hover:border-[#007BA7]/70 hover:bg-[#111111]",
+              block.highlight && "border-[#FF2D75]/35"
+            )}
+          >
             <CardContent className="p-5 flex flex-col h-full">
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs font-semibold text-cyan-400">
+                <span
+                  className={cn(
+                    "font-mono text-xs font-semibold",
+                    block.highlight ? "text-[#FF4F8B]" : "text-[#00A6D6]"
+                  )}
+                >
                   {block.num}
                 </span>
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-300 group-hover:text-cyan-300 transition-colors">
+                <div
+                  className={cn(
+                    "flex h-8 w-8 items-center justify-center rounded-lg border",
+                    block.highlight
+                      ? "border-[#FF2D75]/40 bg-[#FF2D75]/12 text-[#FF4F8B]"
+                      : "border-white/10 bg-[#111111] text-[#00A6D6]"
+                  )}
+                >
                   <block.icon className="h-4 w-4" aria-hidden="true" />
                 </div>
               </div>
-              <h3 className="mt-4 text-base font-semibold text-white">
+              <h3 className="mt-4 text-base font-semibold text-[#F8FAFC]">
                 {block.title}
               </h3>
-              <p className="mt-0.5 text-xs font-medium text-indigo-300">
+              <p className="mt-0.5 text-xs font-medium text-[#00A6D6]">
                 {block.question}
               </p>
-              <p className="mt-2.5 text-xs leading-relaxed text-slate-400 flex-1">
+              <p className="mt-2.5 text-xs leading-relaxed text-[#A7B0BE] flex-1">
                 {block.desc}
               </p>
             </CardContent>
@@ -264,18 +304,18 @@ export function BuildingBlocksSection() {
 
 export function LandingInteractiveGraph() {
   const nodes = [
-    { label: "Skills", angle: -90, detail: "9 verified skills" },
-    { label: "Roadmap", angle: -45, detail: "7 milestone stages" },
-    { label: "Learning", angle: 0, detail: "Gap-linked paths" },
-    { label: "Projects", angle: 45, detail: "3 flagship builds" },
-    { label: "Opportunities", angle: 90, detail: "Skill-matched roles" },
-    { label: "Applications", angle: 135, detail: "Pipeline & deadlines" },
-    { label: "Interviews", angle: 180, detail: "Role & project prep" },
-    { label: "Target Career", angle: -135, detail: "Software Engineer" },
+    { label: "Skills", angle: -90, highlight: false },
+    { label: "Roadmap", angle: -45, highlight: false },
+    { label: "Learning", angle: 0, highlight: false },
+    { label: "Projects", angle: 45, highlight: false },
+    { label: "Opportunities", angle: 90, highlight: false },
+    { label: "Applications", angle: 135, highlight: false },
+    { label: "Interviews", angle: 180, highlight: true },
+    { label: "Target Career", angle: -135, highlight: true },
   ];
 
   return (
-    <div className="relative mx-auto flex h-[340px] w-full max-w-[460px] items-center justify-center rounded-3xl border border-slate-800/80 bg-[#070b18] p-4">
+    <div className="relative mx-auto flex h-[340px] w-full max-w-[460px] items-center justify-center rounded-3xl border border-white/[0.08] bg-[#050505] p-4">
       <svg
         viewBox="0 0 400 320"
         className="h-full w-full"
@@ -293,25 +333,24 @@ export function LandingInteractiveGraph() {
                 y1={160}
                 x2={x}
                 y2={y}
-                stroke="rgba(99, 102, 241, 0.35)"
+                stroke={node.highlight ? "rgba(255, 45, 117, 0.55)" : "rgba(0, 123, 167, 0.45)"}
                 strokeWidth="1.5"
-                strokeDasharray="4 3"
               />
-              <circle cx={x} cy={y} r="5" fill="#22d3ee" />
               <rect
                 x={x - 48}
                 y={y - 16}
                 width="96"
                 height="32"
                 rx="10"
-                fill="#0f172a"
-                stroke="rgba(148, 163, 184, 0.3)"
+                fill="#0A0A0A"
+                stroke={node.highlight ? "#FF2D75" : "#007BA7"}
+                strokeWidth="1.2"
               />
               <text
                 x={x}
                 y={y + 4}
                 textAnchor="middle"
-                fill="#e2e8f0"
+                fill="#F8FAFC"
                 fontSize="10"
                 fontWeight="600"
               >
@@ -324,15 +363,15 @@ export function LandingInteractiveGraph() {
           cx={200}
           cy={160}
           r="34"
-          fill="#1e1b4b"
-          stroke="#6366f1"
+          fill="#0A0A0A"
+          stroke="#00A6D6"
           strokeWidth="2"
         />
         <text
           x={200}
           y={157}
           textAnchor="middle"
-          fill="#ffffff"
+          fill="#F8FAFC"
           fontSize="11"
           fontWeight="700"
         >
@@ -342,7 +381,7 @@ export function LandingInteractiveGraph() {
           x={200}
           y={171}
           textAnchor="middle"
-          fill="#22d3ee"
+          fill="#FF4F8B"
           fontSize="8.5"
           fontWeight="600"
         >
@@ -355,11 +394,11 @@ export function LandingInteractiveGraph() {
 
 export function LandingAgentCardPreview() {
   return (
-    <Card className="border-indigo-500/30 bg-[#090f24]">
+    <Card className="border-white/[0.08] bg-[#0A0A0A]">
       <CardContent className="p-5 sm:p-6 space-y-4">
-        <div className="flex items-start gap-3 rounded-xl border border-slate-800 bg-[#050814] p-3.5">
-          <MessageSquareCode className="h-4 w-4 text-cyan-300 mt-0.5 shrink-0" />
-          <p className="text-sm text-slate-200">
+        <div className="flex items-start gap-3 rounded-xl border border-white/[0.08] bg-[#050505] p-3.5">
+          <MessageSquareCode className="h-4 w-4 text-[#FF4F8B] mt-0.5 shrink-0" />
+          <p className="text-sm text-[#F8FAFC]">
             &ldquo;I have three hours today. What should I do?&rdquo;
           </p>
         </div>
@@ -367,45 +406,55 @@ export function LandingAgentCardPreview() {
           {[
             {
               step: "1. Complete Binary Trees",
-              time: "75 minutes",
-              why: "High-priority DSA roadmap milestone",
-              btn: "START TASK",
+              time: "75 min",
+              why: "High-priority DSA milestone on your Software Engineer roadmap",
+              btn: "Start Task",
+              high: true,
             },
             {
               step: "2. Build REST API endpoint",
-              time: "60 minutes",
+              time: "60 min",
               why: "Strengthens backend depth on Student Task Manager",
-              btn: "BUILD PROJECT",
+              btn: "Build Project",
+              high: false,
             },
             {
               step: "3. Improve resume project bullets",
-              time: "30 minutes",
+              time: "30 min",
               why: "Boosts Identity Strength before internship applications",
-              btn: "IMPROVE",
+              btn: "Improve",
+              high: false,
             },
             {
               step: "4. Apply to two matching internships",
-              time: "15 minutes",
+              time: "15 min",
               why: "2 demo roles above 80% skill match have upcoming deadlines",
-              btn: "APPLY",
+              btn: "Apply",
+              high: false,
             },
           ].map((item) => (
             <div
               key={item.step}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800/80 bg-[#0d142a] px-4 py-3"
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#111111] px-4 py-3"
             >
               <div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-indigo-400" aria-hidden="true" />
-                  <p className="text-sm font-medium text-white">{item.step}</p>
-                  <Badge variant="neutral" className="text-[10px]">
+                  <CheckCircle2
+                    className={cn(
+                      "h-4 w-4",
+                      item.high ? "text-[#FF2D75]" : "text-[#00A6D6]"
+                    )}
+                    aria-hidden="true"
+                  />
+                  <p className="text-sm font-medium text-[#F8FAFC]">{item.step}</p>
+                  <Badge variant={item.high ? "rose" : "neutral"} className="text-[10px]">
                     {item.time}
                   </Badge>
                 </div>
-                <p className="mt-0.5 pl-6 text-xs text-slate-400">{item.why}</p>
+                <p className="mt-0.5 pl-6 text-xs text-[#A7B0BE]">{item.why}</p>
               </div>
               <Link href="/career-agent">
-                <Button size="sm" variant="cyan">
+                <Button size="sm" variant={item.high ? "primary" : "secondary"}>
                   {item.btn}
                 </Button>
               </Link>

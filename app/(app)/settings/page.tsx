@@ -150,14 +150,14 @@ export default function SettingsPage() {
       </div>
 
       {savedBanner && (
-        <div className="flex items-center gap-2 rounded-2xl border border-emerald-500/35 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-200">
+        <div className="flex items-center gap-2 rounded-2xl border border-[#007BA7]/45 bg-[#007BA7]/15 px-4 py-3 text-sm text-[#7DD3FC]">
           <CheckCircle2 className="h-4 w-4 shrink-0" />
           <span>{savedBanner}</span>
         </div>
       )}
 
       {errorBanner && (
-        <div className="rounded-2xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-sm text-rose-200">
+        <div className="rounded-2xl border border-red-500/35 bg-red-500/10 px-4 py-3 text-sm text-red-200">
           {errorBanner}
         </div>
       )}
@@ -166,7 +166,7 @@ export default function SettingsPage() {
         <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <User className="h-4 w-4 text-cyan-300" />
+              <User className="h-4 w-4 text-[#00A6D6]" />
               Editable Student Profile
             </CardTitle>
             <CardDescription>
@@ -252,20 +252,20 @@ export default function SettingsPage() {
         <Card className="h-fit">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Shield className="h-4 w-4 text-indigo-400" />
+              <Shield className="h-4 w-4 text-[#FF4F8B]" />
               Security &amp; Mode
             </CardTitle>
           </CardHeader>
-          <CardContent className="space-y-3 text-xs text-slate-300">
-            <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3 space-y-1">
+          <CardContent className="space-y-3 text-xs text-[#A7B0BE]">
+            <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3 space-y-1">
               <p className="font-semibold text-white">Row Level Security</p>
-              <p className="text-slate-400">
+              <p>
                 Supabase PostgreSQL schema enforces per-user isolation on all 23 normalized tables.
               </p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3 space-y-1">
+            <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3 space-y-1">
               <p className="font-semibold text-white">Server-Side AI Calls</p>
-              <p className="text-slate-400">
+              <p>
                 All Gemini API calls execute strictly inside Next.js API routes with structured fallback when keys are absent.
               </p>
             </div>

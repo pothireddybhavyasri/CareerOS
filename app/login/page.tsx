@@ -67,18 +67,18 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#050814] bg-careeros-radial flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#050505] bg-careeros-radial flex flex-col justify-center px-4 py-12 sm:px-6 lg:px-8">
       <div className="mx-auto w-full max-w-md space-y-6">
         <div className="flex flex-col items-center text-center space-y-2">
           <Link href="/">
             <CareerosLogo size="lg" showSubtitle />
           </Link>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-[#A7B0BE]">
             From career confusion to career clarity.
           </p>
         </div>
 
-        <Card className="border-slate-800/90">
+        <Card className="border-white/[0.08]">
           <CardHeader>
             <div className="flex items-center justify-between">
               <CardTitle>
@@ -95,7 +95,7 @@ export default function LoginPage() {
               <div className="space-y-1.5">
                 <Label htmlFor="email">Email</Label>
                 <div className="relative">
-                  <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-500" aria-hidden="true" />
+                  <Mail className="absolute left-3 top-3 h-4 w-4 text-[#6B7280]" aria-hidden="true" />
                   <Input
                     id="email"
                     type="email"
@@ -105,7 +105,7 @@ export default function LoginPage() {
                   />
                 </div>
                 {form.formState.errors.email && (
-                  <p className="text-xs text-rose-400">
+                  <p className="text-xs text-red-400">
                     {form.formState.errors.email.message}
                   </p>
                 )}
@@ -114,7 +114,7 @@ export default function LoginPage() {
               <div className="space-y-1.5">
                 <Label htmlFor="password">Password</Label>
                 <div className="relative">
-                  <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-500" aria-hidden="true" />
+                  <Lock className="absolute left-3 top-3 h-4 w-4 text-[#6B7280]" aria-hidden="true" />
                   <Input
                     id="password"
                     type="password"
@@ -124,20 +124,20 @@ export default function LoginPage() {
                   />
                 </div>
                 {form.formState.errors.password && (
-                  <p className="text-xs text-rose-400">
+                  <p className="text-xs text-red-400">
                     {form.formState.errors.password.message}
                   </p>
                 )}
               </div>
 
               {serverError && (
-                <div className="rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200">
+                <div className="rounded-xl border border-red-500/35 bg-red-500/10 p-3 text-xs text-red-200">
                   {serverError}
                 </div>
               )}
 
               {serverInfo && (
-                <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3 text-xs text-emerald-200">
+                <div className="rounded-xl border border-[#007BA7]/40 bg-[#007BA7]/15 p-3 text-xs text-[#7DD3FC]">
                   {serverInfo}
                 </div>
               )}
@@ -152,7 +152,7 @@ export default function LoginPage() {
               </Button>
             </form>
 
-            <div className="flex items-center justify-between text-xs text-slate-400">
+            <div className="flex items-center justify-between text-xs text-[#A7B0BE]">
               <span>
                 {mode === "signin" ? "New to CareerOS?" : "Already have an account?"}
               </span>
@@ -163,7 +163,7 @@ export default function LoginPage() {
                   setServerError(null);
                   setServerInfo(null);
                 }}
-                className="font-medium text-cyan-300 hover:text-cyan-200 cursor-pointer"
+                className="font-medium text-[#00A6D6] hover:text-white cursor-pointer"
               >
                 {mode === "signin" ? "Create an account" : "Sign in instead"}
               </button>
@@ -171,24 +171,24 @@ export default function LoginPage() {
 
             <div className="relative py-1">
               <div className="absolute inset-0 flex items-center">
-                <span className="w-full border-t border-slate-800" />
+                <span className="w-full border-t border-white/[0.08]" />
               </div>
               <div className="relative flex justify-center text-[10px] uppercase tracking-wider">
-                <span className="bg-[#0b1020] px-2 text-slate-500">
+                <span className="bg-[#0A0A0A] px-2 text-[#6B7280]">
                   Hackathon &amp; Demo Access
                 </span>
               </div>
             </div>
 
             <form action={enterDemoModeAction}>
-              <Button type="submit" variant="cyan" className="w-full">
+              <Button type="submit" variant="rose" className="w-full">
                 <Sparkles className="h-4 w-4" />
                 Enter Demo Mode (Bhavya Sri)
               </Button>
             </form>
 
-            <div className="flex items-center justify-center gap-2 text-[11px] text-slate-500">
-              <ShieldCheck className="h-3.5 w-3.5 text-indigo-400" aria-hidden="true" />
+            <div className="flex items-center justify-center gap-2 text-[11px] text-[#6B7280]">
+              <ShieldCheck className="h-3.5 w-3.5 text-[#007BA7]" aria-hidden="true" />
               <span>Protected with Supabase Auth &amp; Row Level Security</span>
             </div>
           </CardContent>

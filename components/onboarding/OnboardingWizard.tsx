@@ -269,7 +269,7 @@ export function OnboardingWizard() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#050814] bg-careeros-radial px-4 py-8 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-[#050505] bg-careeros-radial px-4 py-8 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-4xl space-y-6">
         {/* Header */}
         <div className="flex flex-wrap items-center justify-between gap-4">
@@ -285,7 +285,7 @@ export function OnboardingWizard() {
                 goToStep5();
               }}
             >
-              <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
+              <Sparkles className="h-3.5 w-3.5 text-[#FF4F8B]" />
               Instant Demo Build (Bhavya Sri)
             </Button>
             <Link href="/dashboard">
@@ -298,9 +298,9 @@ export function OnboardingWizard() {
 
         {/* Stepper */}
         <Card className="p-4 sm:p-5">
-          <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
+          <div className="flex items-center justify-between text-xs text-[#A7B0BE] mb-2">
             <span>Step {step} of 5</span>
-            <span className="font-medium text-cyan-300">{stepLabels[step - 1]}</span>
+            <span className="font-medium text-[#00A6D6]">{stepLabels[step - 1]}</span>
           </div>
           <Progress value={step * 20} />
           <div className="mt-3 grid grid-cols-5 gap-2">
@@ -318,10 +318,10 @@ export function OnboardingWizard() {
                   className={cn(
                     "rounded-lg py-1.5 px-2 text-center text-[11px] font-medium transition-colors cursor-pointer",
                     active
-                      ? "bg-indigo-500/20 text-white border border-indigo-500/40"
+                      ? "bg-[#007BA7]/25 text-white border border-[#007BA7]/60"
                       : done
-                      ? "bg-emerald-500/10 text-emerald-300 border border-emerald-500/25"
-                      : "bg-[#070b18] text-slate-500 border border-slate-800/70"
+                      ? "bg-[#007BA7]/10 text-[#00A6D6] border border-[#007BA7]/30"
+                      : "bg-[#050505] text-[#6B7280] border border-white/[0.08]"
                   )}
                 >
                   {label}
@@ -332,7 +332,7 @@ export function OnboardingWizard() {
         </Card>
 
         {/* Main Step Card */}
-        <Card className="overflow-hidden border-slate-800/90">
+        <Card className="overflow-hidden border-white/[0.08]">
           <CardContent className="p-6 sm:p-8">
             <AnimatePresence mode="wait">
               {step === 1 && (
@@ -442,10 +442,10 @@ export function OnboardingWizard() {
                           type="button"
                           onClick={() => toggleInterest(interest)}
                           className={cn(
-                            "flex flex-col items-start rounded-2xl border p-4 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400",
+                            "flex flex-col items-start rounded-2xl border p-4 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A6D6]",
                             selected
-                              ? "border-indigo-400 bg-indigo-500/15 shadow-md shadow-indigo-500/10"
-                              : "border-slate-800 bg-[#070b18] hover:border-slate-700"
+                              ? "border-[#00A6D6] bg-[#007BA7]/15"
+                              : "border-white/[0.08] bg-[#050505] hover:border-white/20"
                           )}
                         >
                           <div className="flex w-full items-center justify-between">
@@ -453,14 +453,14 @@ export function OnboardingWizard() {
                               className={cn(
                                 "flex h-8 w-8 items-center justify-center rounded-lg",
                                 selected
-                                  ? "bg-indigo-500/25 text-cyan-300"
-                                  : "bg-slate-800/80 text-slate-400"
+                                  ? "bg-[#007BA7]/25 text-[#00A6D6]"
+                                  : "bg-[#111111] text-[#A7B0BE]"
                               )}
                             >
                               <Icon className="h-4 w-4" aria-hidden="true" />
                             </div>
                             {selected && (
-                              <CheckCircle2 className="h-4 w-4 text-cyan-300" aria-hidden="true" />
+                              <CheckCircle2 className="h-4 w-4 text-[#00A6D6]" aria-hidden="true" />
                             )}
                           </div>
                           <p className="mt-3 text-sm font-semibold text-white">{interest}</p>
@@ -547,8 +547,8 @@ export function OnboardingWizard() {
                             className={cn(
                               "rounded-full border px-2.5 py-1 text-xs transition-colors cursor-pointer",
                               already
-                                ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300 opacity-75 cursor-default"
-                                : "border-slate-700 bg-[#070b18] text-slate-300 hover:border-indigo-400 hover:text-white"
+                                ? "border-[#007BA7]/40 bg-[#007BA7]/15 text-[#00A6D6] opacity-80 cursor-default"
+                                : "border-white/10 bg-[#050505] text-[#A7B0BE] hover:border-[#00A6D6] hover:text-white"
                             )}
                           >
                             {already ? `✓ ${skill}` : `+ ${skill}`}
@@ -563,7 +563,7 @@ export function OnboardingWizard() {
                     {fields.map((field, index) => (
                       <div
                         key={field.id}
-                        className="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#070b18] px-3.5 py-2.5"
+                        className="flex items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#050505] px-3.5 py-2.5"
                       >
                         <span className="text-sm font-medium text-white truncate">
                           {field.name}
@@ -695,16 +695,16 @@ export function OnboardingWizard() {
                 >
                   {!analysisDone ? (
                     <div className="py-8 text-center space-y-6">
-                      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-indigo-500/40 bg-indigo-500/15 text-cyan-300">
+                      <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl border border-[#FF2D75]/45 bg-[#FF2D75]/10 text-[#FF4F8B]">
                         <Sparkles className="h-8 w-8 animate-pulse" aria-hidden="true" />
                       </div>
                       <div className="space-y-2">
                         <h1 className="text-2xl font-bold text-white">
-                          CareerOS is building your career system.
+                          Analyzing your CareerOS...
                         </h1>
-                        <p className="text-sm text-slate-400">
-                          Connecting profile, skill gaps, roadmap, learning, and actions for{" "}
-                          <span className="text-cyan-300 font-medium">
+                        <p className="text-sm text-[#A7B0BE]">
+                          Connecting your roadmap, skills and opportunities for{" "}
+                          <span className="text-[#00A6D6] font-medium">
                             {watchedValues.targetRoleTitle}
                           </span>
                           .
@@ -722,14 +722,14 @@ export function OnboardingWizard() {
                             className={cn(
                               "flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs transition-all",
                               analysisPhase >= idx
-                                ? "border-indigo-500/40 bg-indigo-500/10 text-slate-100"
-                                : "border-slate-800/70 bg-[#070b18] text-slate-500"
+                                ? "border-[#007BA7]/50 bg-[#007BA7]/12 text-[#F8FAFC]"
+                                : "border-white/[0.08] bg-[#050505] text-[#6B7280]"
                             )}
                           >
                             <CheckCircle2
                               className={cn(
                                 "h-4 w-4 shrink-0",
-                                analysisPhase > idx ? "text-emerald-400" : "text-indigo-400"
+                                analysisPhase > idx ? "text-[#00A6D6]" : "text-[#FF4F8B]"
                               )}
                             />
                             <span>{label}</span>
@@ -739,62 +739,62 @@ export function OnboardingWizard() {
                     </div>
                   ) : (
                     <div className="space-y-6">
-                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
                         <div>
-                          <Badge variant="success">System Initialized</Badge>
+                          <Badge variant="cyan">System Initialized</Badge>
                           <h1 className="mt-2 text-2xl font-bold text-white">
                             Your CareerOS is ready.
                           </h1>
-                          <p className="text-sm text-slate-400">
+                          <p className="text-sm text-[#A7B0BE]">
                             Personalized for {watchedValues.name} targeting{" "}
-                            <span className="text-cyan-300 font-medium">
+                            <span className="text-[#00A6D6] font-medium">
                               {watchedValues.targetRoleTitle}
                             </span>
                             .
                           </p>
                         </div>
-                        <div className="rounded-2xl border border-indigo-500/30 bg-[#070b18] px-4 py-3 text-right">
-                          <p className="text-[10px] uppercase tracking-wider text-slate-400">
+                        <div className="rounded-2xl border border-[#007BA7]/45 bg-[#050505] px-4 py-3 text-right">
+                          <p className="text-[10px] uppercase tracking-wider text-[#A7B0BE]">
                             CareerOS Readiness
                           </p>
-                          <p className="text-2xl font-bold text-cyan-300">
-                            {previewMetrics.readiness}%
+                          <p className="text-2xl font-bold text-[#00A6D6]">
+                            {previewMetrics.readiness}/100
                           </p>
-                          <p className="text-[10px] text-slate-400">
-                            AI-assisted progress indicator
+                          <p className="text-[10px] text-[#6B7280]">
+                            AI-assisted readiness indicator
                           </p>
                         </div>
                       </div>
 
                       <div className="grid gap-4 sm:grid-cols-2">
-                        <div className="rounded-2xl border border-slate-800 bg-[#070b18] p-4 space-y-2.5">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                        <div className="rounded-2xl border border-white/[0.08] bg-[#050505] p-4 space-y-2.5">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-[#00A6D6]">
                             Top Career Matches
                           </p>
                           {previewMetrics.topMatches.map((m) => (
                             <div key={m.role} className="flex items-center justify-between text-sm">
-                              <span className="text-slate-200">{m.role}</span>
+                              <span className="text-[#F8FAFC]">{m.role}</span>
                               <Badge variant="cyan">{m.match}% match</Badge>
                             </div>
                           ))}
                         </div>
 
-                        <div className="rounded-2xl border border-slate-800 bg-[#070b18] p-4 space-y-2.5">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">
+                        <div className="rounded-2xl border border-white/[0.08] bg-[#050505] p-4 space-y-2.5">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-[#FF4F8B]">
                             Top Skill Gaps
                           </p>
-                          <ul className="space-y-1.5 text-sm text-slate-300">
+                          <ul className="space-y-1.5 text-sm text-[#A7B0BE]">
                             {previewMetrics.topGaps.map((gap) => (
                               <li key={gap} className="flex items-center gap-2">
-                                <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                                <span className="h-1.5 w-1.5 rounded-full bg-[#FF2D75]" />
                                 {gap}
                               </li>
                             ))}
                           </ul>
                         </div>
 
-                        <div className="rounded-2xl border border-slate-800 bg-[#070b18] p-4 space-y-2.5">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-violet-300 flex items-center gap-1.5">
+                        <div className="rounded-2xl border border-white/[0.08] bg-[#050505] p-4 space-y-2.5">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-[#00A6D6] flex items-center gap-1.5">
                             <GitBranch className="h-3.5 w-3.5" />
                             Initial Roadmap
                           </p>
@@ -802,7 +802,7 @@ export function OnboardingWizard() {
                             {previewMetrics.initialRoadmap.map((node, i) => (
                               <span
                                 key={node}
-                                className="rounded-lg border border-slate-700/70 bg-[#0b1020] px-2.5 py-1 text-xs text-slate-200"
+                                className="rounded-lg border border-white/10 bg-[#0A0A0A] px-2.5 py-1 text-xs text-[#F8FAFC]"
                               >
                                 {i + 1}. {node}
                               </span>
@@ -810,14 +810,14 @@ export function OnboardingWizard() {
                           </div>
                         </div>
 
-                        <div className="rounded-2xl border border-indigo-500/30 bg-[#0b1228] p-4 space-y-2.5">
-                          <p className="text-xs font-semibold uppercase tracking-wider text-cyan-300">
+                        <div className="rounded-2xl border border-[#007BA7]/40 bg-[#111111] p-4 space-y-2.5">
+                          <p className="text-xs font-semibold uppercase tracking-wider text-[#FF4F8B]">
                             First Three Actions
                           </p>
-                          <ul className="space-y-1.5 text-xs text-slate-200">
+                          <ul className="space-y-1.5 text-xs text-[#F8FAFC]">
                             {previewMetrics.firstActions.map((act) => (
                               <li key={act} className="flex items-start gap-2">
-                                <CheckCircle2 className="h-3.5 w-3.5 text-cyan-300 mt-0.5 shrink-0" />
+                                <CheckCircle2 className="h-3.5 w-3.5 text-[#00A6D6] mt-0.5 shrink-0" />
                                 <span>{act}</span>
                               </li>
                             ))}

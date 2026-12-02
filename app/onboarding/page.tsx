@@ -13,7 +13,7 @@ export default function OnboardingPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#050814] p-8 max-w-4xl mx-auto">
+        <div className="min-h-screen bg-[#050505] p-8 max-w-4xl mx-auto">
           <ModuleLoadingSkeleton cards={3} />
         </div>
       }

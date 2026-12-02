@@ -13,8 +13,8 @@ export default function GlobalError({
   reset: () => void;
 }) {
   return (
-    <div className="min-h-screen bg-[#050814] flex items-center justify-center p-4">
-      <Card className="max-w-md w-full border-rose-500/30 bg-[#0b1020]">
+    <div className="min-h-screen bg-[#050505] flex items-center justify-center p-4">
+      <Card className="max-w-md w-full border-red-500/35 bg-[#0A0A0A]">
         <CardContent className="p-6 text-center space-y-4">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-400">
             <AlertTriangle className="h-6 w-6" aria-hidden="true" />

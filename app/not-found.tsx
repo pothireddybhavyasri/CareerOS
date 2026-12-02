@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 
 export default function NotFoundPage() {
   return (
-    <div className="min-h-screen bg-[#050814] bg-careeros-radial flex flex-col items-center justify-center px-4 text-center space-y-5">
+    <div className="min-h-screen bg-[#050505] bg-careeros-radial flex flex-col items-center justify-center px-4 text-center space-y-5">
       <CareerosLogo size="lg" />
       <div className="space-y-2 max-w-md">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-slate-800 bg-[#0b1020] px-3 py-1 text-xs text-cyan-300">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#0A0A0A] px-3 py-1 text-xs text-[#00A6D6]">
           <Compass className="h-3.5 w-3.5" />
           404 • Route Not Found
         </div>
