@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { CareerAgentWorkspace } from "@/components/agent/CareerAgentWorkspace";
+import { ConnectedCareerAgent } from "@/components/agent/ConnectedCareerAgent";
 
 export const metadata: Metadata = {
   title: "AI Career Agent",
   description:
-    "Your context-aware AI Career Agent that reads your entire CareerOS state and executes next actions.",
+    "Execute high-impact career actions grounded in your live CareerOS profile, roadmap, projects, and deadlines.",
 };
 
 export default function CareerAgentPage() {
-  return <CareerAgentWorkspace />;
+  return <ConnectedCareerAgent />;
 }
