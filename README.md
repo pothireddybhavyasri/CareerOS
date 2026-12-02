@@ -1,17 +1,29 @@
-\<p align="center">   \<h1 align="center">CareerOS\</h1>   \<p align="center">     \<b>AI-Powered Career Operating System\</b>   \</p>   \<p align="center">     From career confusion to career clarity.   \</p> \</p>
+<p align="center">
+  <img src="./public/careeros-hero.svg" alt="CareerOS — AI-Powered Career Intelligence Platform. Understand your skills. Discover your path. Build your future." width="100%">
+</p>
 
-\<p align="center">   \<img alt="Next.js" src="[https://img.shields.io/badge/Next.js-TypeScript-111111?style=flat-square&logo=next.js&logoColor=white](https://img.shields.io/badge/Next.js-TypeScript-111111?style=flat-square\&logo=next.js\&logoColor=white)">   \<img alt="Gemini" src="[https://img.shields.io/badge/AI-Gemini-4285F4?style=flat-square&logo=google&logoColor=white](https://img.shields.io/badge/AI-Gemini-4285F4?style=flat-square\&logo=google\&logoColor=white)">   \<img alt="Supabase" src="[https://img.shields.io/badge/database-Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white](https://img.shields.io/badge/database-Supabase-3ECF8E?style=flat-square\&logo=supabase\&logoColor=white)">   \<img alt="Vercel" src="[https://img.shields.io/badge/deployed-Vercel-111111?style=flat-square&logo=vercel&logoColor=white](https://img.shields.io/badge/deployed-Vercel-111111?style=flat-square\&logo=vercel\&logoColor=white)">   \<a href="[https://career-os-theta-rust.vercel.app/](https://career-os-theta-rust.vercel.app/)">     \<img alt="Website" src="[https://img.shields.io/badge/website-Live-007BA7?style=flat-square](https://img.shields.io/badge/website-Live-007BA7?style=flat-square)">   \</a> \</p>
+<p align="center">
+  <img alt="Next.js" src="https://img.shields.io/badge/Next.js-16-007BA7?style=flat-square&labelColor=050505&logo=nextdotjs&logoColor=F8FAFC">
+  <img alt="React" src="https://img.shields.io/badge/React-19-00A6D6?style=flat-square&labelColor=050505&logo=react&logoColor=F8FAFC">
+  <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-Strict-007BA7?style=flat-square&labelColor=050505&logo=typescript&logoColor=F8FAFC">
+  <img alt="AI Powered" src="https://img.shields.io/badge/AI%20Powered-Google%20Gemini-FF2D75?style=flat-square&labelColor=050505&logo=googlegemini&logoColor=F8FAFC">
+  <a href="https://career-os-theta-rust.vercel.app/"><img alt="Vercel" src="https://img.shields.io/badge/Vercel-Live-00A6D6?style=flat-square&labelColor=050505&logo=vercel&logoColor=F8FAFC"></a>
+</p>
 
-\<p align="center">   \<a href="[https://career-os-theta-rust.vercel.app/](https://career-os-theta-rust.vercel.app/)">career-os-theta-rust.vercel.app\</a>   \&nbsp;·\&nbsp;   the live product \</p>
+<h3 align="center">A personalized career intelligence platform that turns skills, goals and opportunities into an actionable career path.</h3>
 
-\<p align="center">
-&#x20; \<a href="#-the-problem">The problem\</a> ·
-&#x20; \<a href="#-the-solution">The solution\</a> ·
-&#x20; \<a href="#-how-it-works">How it works\</a> ·
-&#x20; \<a href="#-ai-career-agent">AI Career Agent\</a> ·
-&#x20; \<a href="#-demo">Demo\</a> ·
-&#x20; \<a href="[https://career-os-theta-rust.vercel.app/](https://career-os-theta-rust.vercel.app/)">Website\</a>
-\</p>
+<p align="center">
+  <a href="https://career-os-theta-rust.vercel.app/"><b>https://career-os-theta-rust.vercel.app/</b></a>
+</p>
+
+<p align="center">
+  <a href="#-the-problem">The problem</a> ·
+  <a href="#-the-solution">The solution</a> ·
+  <a href="#-how-it-works">How it works</a> ·
+  <a href="#-ai-career-agent">AI Career Agent</a> ·
+  <a href="#-demo">Demo</a> ·
+  <a href="https://career-os-theta-rust.vercel.app/">Website</a>
+</p>
 
 ---
 
@@ -80,88 +92,81 @@ A change in one part of the system can influence the rest of the career journey.
 
 ## ◆ How it works
 
-\<p align="center">
+<p align="center">
+  <b>Discover → Plan → Learn → Build → Apply → Prepare → Improve</b>
+</p>
 
-\<b>Discover → Plan → Learn → Build → Apply → Prepare → Improve\</b>
-
-\</p>
-
-\<table>
-\<tr>
-\<td width="33%" valign="top">
+<table>
+<tr>
+<td width="33%" valign="top">
 
 **Career Discovery**
 
 CareerOS analyzes interests, skills and goals to identify suitable career directions and explains why they fit.
 
-\</td>
-
-\<td width="33%" valign="top">
+</td>
+<td width="33%" valign="top">
 
 **Personalized Roadmap**
 
 The system identifies skill gaps and creates a structured path from the student's current level to the target role.
 
-\</td>
-
-\<td width="33%" valign="top">
+</td>
+<td width="33%" valign="top">
 
 **Learning**
 
 Learning recommendations are connected to actual skill gaps instead of generic course lists.
 
-\</td>
-\</tr>
-
-\<tr>
-\<td valign="top">
+</td>
+</tr>
+<tr>
+<td valign="top">
 
 **Build & Showcase**
 
 Projects are analyzed for technical depth, resume value and interview value, with suggestions for improvement.
 
-\</td>
-
-\<td valign="top">
+</td>
+<td valign="top">
 
 **Opportunities**
 
 Students can understand how well an opportunity matches their current profile and what they should improve before applying.
 
-\</td>
-
-\<td valign="top">
+</td>
+<td valign="top">
 
 **Professional Identity**
 
 CareerOS helps connect projects, skills, achievements and experience into a stronger professional profile.
 
-\</td>
-\</tr>
-
-\<tr> \<td valign="top">
+</td>
+</tr>
+<tr>
+<td valign="top">
 
 **Applications**
 
 Applications can be tracked from saving an opportunity through assessments, interviews and final outcomes.
 
-\</td>
-
-\<td valign="top">
+</td>
+<td valign="top">
 
 **Interview Preparation**
 
 Interview preparation is personalized around the student's target role, skills, projects and career profile.
 
-\</td>
-
-\<td valign="top">
+</td>
+<td valign="top">
 
 **Career Readiness**
 
 Progress across skills, learning, projects, applications and interviews contributes to an overall readiness view.
 
-\</td> \</tr> \</table>
+</td>
+</tr>
+</table>
 
 ---
 
@@ -365,4 +370,3 @@ CareerOS is built around one simple idea:
 > **Students do not need another place to collect career resources. They need one system that understands their journey and helps them decide what to do next.**
 
 **One profile. One roadmap. One connected career system.**
-
