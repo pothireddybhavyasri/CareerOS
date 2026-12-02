@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label, Select, Textarea } from "@/components/ui/input";
 import { DEMO_STUDENT_PROFILE } from "@/data/demo-profile";
+import { useCareerOS } from "@/lib/context/CareerOSContext";
 import { updateProfileAction } from "@/actions/profile";
 import { signOutAction } from "@/actions/auth";
 
@@ -30,6 +31,7 @@ const settingsSchema = z.object({
 type SettingsValues = z.infer<typeof settingsSchema>;
 
 export default function SettingsPage() {
+  const { state, updateProfile, resetDemoState } = useCareerOS();
   const [savedBanner, setSavedBanner] = React.useState<string | null>(null);
   const [errorBanner, setErrorBanner] = React.useState<string | null>(null);
   const [saving, setSaving] = React.useState(false);
@@ -37,17 +39,17 @@ export default function SettingsPage() {
   const form = useForm<SettingsValues>({
     resolver: zodResolver(settingsSchema),
     defaultValues: {
-      name: DEMO_STUDENT_PROFILE.name,
-      college: DEMO_STUDENT_PROFILE.college,
-      degree: DEMO_STUDENT_PROFILE.degree,
-      year: DEMO_STUDENT_PROFILE.year,
-      location: DEMO_STUDENT_PROFILE.location,
-      targetRoleTitle: DEMO_STUDENT_PROFILE.targetRoleTitle,
-      preferredIndustry: DEMO_STUDENT_PROFILE.preferredIndustry,
-      preferredLocation: DEMO_STUDENT_PROFILE.preferredLocation,
-      targetCompaniesText: DEMO_STUDENT_PROFILE.targetCompanies.join(", "),
-      interestsText: DEMO_STUDENT_PROFILE.interests.join(", "),
-      goals: DEMO_STUDENT_PROFILE.goals,
+      name: state.profile.name,
+      college: state.profile.college,
+      degree: state.profile.degree,
+      year: state.profile.year,
+      location: state.profile.location,
+      targetRoleTitle: state.profile.targetRoleTitle,
+      preferredIndustry: state.profile.preferredIndustry,
+      preferredLocation: state.profile.preferredLocation,
+      targetCompaniesText: state.profile.targetCompanies.join(", "),
+      interestsText: state.profile.interests.join(", "),
+      goals: state.profile.goals,
     },
   });
 
@@ -84,41 +86,28 @@ export default function SettingsPage() {
         return;
       }
 
-      try {
-        window.localStorage.setItem(
-          "careeros_profile_override",
-          JSON.stringify({
-            name: values.name,
-            college: values.college,
-            degree: values.degree,
-            year: values.year,
-            location: values.location,
-            targetRoleTitle: values.targetRoleTitle,
-            preferredIndustry: values.preferredIndustry,
-            preferredLocation: values.preferredLocation,
-            targetCompanies: companies,
-            interests,
-            goals: values.goals,
-          })
-        );
-      } catch {
-        // Ignore storage errors
-      }
+      updateProfile({
+        name: values.name,
+        college: values.college,
+        degree: values.degree,
+        year: values.year,
+        location: values.location,
+        targetRoleTitle: values.targetRoleTitle,
+        preferredIndustry: values.preferredIndustry,
+        preferredLocation: values.preferredLocation,
+        targetCompanies: companies,
+        interests,
+        goals: values.goals,
+      });
 
-      setSavedBanner("Profile updated. CareerOS context refreshed.");
+      setSavedBanner("Profile updated. CareerOS context refreshed across all modules.");
     } finally {
       setSaving(false);
     }
   };
 
   const handleResetDemo = () => {
-    try {
-      window.localStorage.removeItem("careeros_profile_override");
-      window.localStorage.removeItem("careeros_onboarding_profile");
-      window.localStorage.removeItem("careeros_state_v1");
-    } catch {
-      // Ignore
-    }
+    resetDemoState();
     form.reset({
       name: DEMO_STUDENT_PROFILE.name,
       college: DEMO_STUDENT_PROFILE.college,
