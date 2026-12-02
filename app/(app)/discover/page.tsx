@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DiscoverWorkspace } from "@/components/discover/DiscoverWorkspace";
+import { DiscoverWithAI } from "@/components/discover/AICareerRecommendationPanel";
 
 export const metadata: Metadata = {
   title: "Career Discovery",
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function DiscoverPage() {
-  return <DiscoverWorkspace />;
+  return <DiscoverWithAI />;
 }
