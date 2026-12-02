@@ -86,17 +86,17 @@ function IdentityOptimizerPanel() {
   };
 
   return (
-    <Card className="border-indigo-500/30 bg-[#0b1228]">
+    <Card className="border-[#007BA7]/40 bg-[#111111]">
       <CardHeader className="pb-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Sparkles className="h-4 w-4 text-cyan-300" />
+              <Sparkles className="h-4 w-4 text-[#00A6D6]" />
               AI Identity &amp; Resume Optimizer
             </CardTitle>
             <CardDescription>
               Synthesize role-aligned headlines, About narratives, LinkedIn summaries, and project bullets for{" "}
-              <span className="text-cyan-300 font-medium">{state.profile.targetRoleTitle}</span>.
+              <span className="text-[#00A6D6] font-medium">{state.profile.targetRoleTitle}</span>.
             </CardDescription>
           </div>
           <Button size="sm" onClick={() => void runOptimize()} disabled={loading}>
@@ -137,36 +137,36 @@ function IdentityOptimizerPanel() {
               ].map((block) => (
                 <div
                   key={block.key}
-                  className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 space-y-1.5"
+                  className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-1.5"
                 >
                   <div className="flex items-center justify-between">
                     <span className="font-semibold text-white">{block.title}</span>
                     <button
                       type="button"
                       onClick={() => copyField(block.key, block.value)}
-                      className="inline-flex items-center gap-1 text-[11px] text-cyan-300 hover:text-cyan-200 cursor-pointer"
+                      className="inline-flex items-center gap-1 text-[11px] text-[#00A6D6] hover:text-[#7DD3FC] cursor-pointer"
                     >
                       {copied === block.key ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
                       {copied === block.key ? "Copied" : "Copy"}
                     </button>
                   </div>
-                  <p className="text-slate-300 leading-relaxed">{block.value}</p>
+                  <p className="text-[#A7B0BE] leading-relaxed">{block.value}</p>
                 </div>
               ))}
             </div>
 
             <div className="grid gap-3 md:grid-cols-2">
-              <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 space-y-1.5">
+              <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-1.5">
                 <p className="font-semibold text-white">Optimized Project Descriptions</p>
                 {result.projectDescriptions.map((pd) => (
-                  <p key={pd.name} className="text-slate-300">
-                    <strong className="text-cyan-300">{pd.name}:</strong> {pd.description}
+                  <p key={pd.name} className="text-[#A7B0BE]">
+                    <strong className="text-[#00A6D6]">{pd.name}:</strong> {pd.description}
                   </p>
                 ))}
               </div>
-              <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 space-y-1.5">
+              <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-1.5">
                 <p className="font-semibold text-white">Achievement Bullets</p>
-                <ul className="space-y-1 text-slate-300">
+                <ul className="space-y-1 text-[#A7B0BE]">
                   {result.achievementBullets.map((b) => (
                     <li key={b}>• {b}</li>
                   ))}

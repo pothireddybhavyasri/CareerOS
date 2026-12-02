@@ -108,14 +108,14 @@ export function OpportunitiesWithAI() {
                 </Badge>
               </div>
 
-              <div className="rounded-xl border border-slate-800 bg-[#070b18] p-4 space-y-1.5">
+              <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-4 space-y-1.5">
                 <p className="font-semibold text-white">Fit Verdict</p>
-                <p className="text-slate-300 leading-relaxed">{prep.fitVerdict}</p>
+                <p className="text-[#A7B0BE] leading-relaxed">{prep.fitVerdict}</p>
               </div>
 
-              <div className="rounded-xl border border-indigo-500/25 bg-[#0b1228] p-4 space-y-1.5">
-                <p className="font-semibold text-cyan-300">Project Pitch Angle</p>
-                <p className="text-slate-200 leading-relaxed">{prep.projectPitchAngle}</p>
+              <div className="rounded-xl border border-[#007BA7]/35 bg-[#111111] p-4 space-y-1.5">
+                <p className="font-semibold text-[#00A6D6]">Project Pitch Angle</p>
+                <p className="text-[#F8FAFC] leading-relaxed">{prep.projectPitchAngle}</p>
               </div>
 
               <div className="space-y-2">
@@ -123,17 +123,17 @@ export function OpportunitiesWithAI() {
                 {prep.prepChecklist.map((item) => (
                   <div
                     key={item.step}
-                    className="flex items-start justify-between gap-3 rounded-xl border border-slate-800 bg-[#070b18] p-3"
+                    className="flex items-start justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#050505] p-3"
                   >
                     <div className="flex items-start gap-2">
-                      <CheckCircle2 className="h-4 w-4 text-indigo-400 mt-0.5 shrink-0" />
-                      <span className="text-slate-200">{item.step}</span>
+                      <CheckCircle2 className="h-4 w-4 text-[#00A6D6] mt-0.5 shrink-0" />
+                      <span className="text-[#F8FAFC]">{item.step}</span>
                     </div>
                     <div className="flex items-center gap-1.5 shrink-0">
                       <Badge variant={item.priority === "High" ? "danger" : "neutral"} className="text-[10px]">
                         {item.priority}
                       </Badge>
-                      <span className="inline-flex items-center gap-1 text-slate-400">
+                      <span className="inline-flex items-center gap-1 text-[#A7B0BE]">
                         <Clock className="h-3 w-3" /> {item.timeEstimate}
                       </span>
                     </div>
@@ -142,7 +142,7 @@ export function OpportunitiesWithAI() {
               </div>
 
               <div className="flex flex-wrap gap-1.5">
-                <span className="text-slate-400 mr-1">Likely topics:</span>
+                <span className="text-[#A7B0BE] mr-1">Likely topics:</span>
                 {prep.likelyScreenTopics.map((topic) => (
                   <Badge key={topic} variant="violet">
                     {topic}
@@ -150,7 +150,7 @@ export function OpportunitiesWithAI() {
                 ))}
               </div>
 
-              <div className="flex flex-wrap justify-end gap-2 border-t border-slate-800 pt-3">
+              <div className="flex flex-wrap justify-end gap-2 border-t border-white/[0.08] pt-3">
                 <Link href="/learn">
                   <Button size="sm" variant="secondary">
                     Close Skill Gaps

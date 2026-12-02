@@ -86,7 +86,7 @@ export function DiscoverWorkspace({
           <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-white">
             Career Discovery &amp; Fit Engine
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#A7B0BE]">
             Where should I start? Inspect how your skills, interests, and strengths align across 15 career tracks.
           </p>
         </div>
@@ -104,7 +104,7 @@ export function DiscoverWorkspace({
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2 text-base">
-            <Compass className="h-4 w-4 text-cyan-300" />
+            <Compass className="h-4 w-4 text-[#00A6D6]" />
             Discovery Signal Inputs
           </CardTitle>
           <CardDescription>
@@ -174,7 +174,7 @@ export function DiscoverWorkspace({
               />
             </div>
             <div className="sm:col-span-2 lg:col-span-3 flex flex-wrap items-center justify-between gap-3 pt-1">
-              <div className="flex flex-wrap gap-1.5 text-xs text-slate-400">
+              <div className="flex flex-wrap gap-1.5 text-xs text-[#A7B0BE]">
                 <span>Active skills ({state.skills.length}):</span>
                 {state.skills.slice(0, 7).map((s) => (
                   <Badge key={s.skillId} variant="neutral" className="text-[10px]">
@@ -204,8 +204,8 @@ export function DiscoverWorkspace({
             className={cn(
               "rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
               selectedCategory === cat
-                ? "border-indigo-400 bg-indigo-500/20 text-white"
-                : "border-slate-800 bg-[#0b1020] text-slate-400 hover:text-slate-200"
+                ? "border-[#00A6D6] bg-[#007BA7]/20 text-white"
+                : "border-white/[0.08] bg-[#0A0A0A] text-[#A7B0BE] hover:text-[#F8FAFC]"
             )}
           >
             {cat}
@@ -224,7 +224,7 @@ export function DiscoverWorkspace({
               key={match.role.id}
               className={cn(
                 "flex flex-col justify-between transition-colors",
-                isTarget && "border-cyan-400/50 bg-[#0b1328]"
+                isTarget && "border-[#00A6D6]/60 bg-[#111111]"
               )}
             >
               <CardHeader className="pb-3">
@@ -243,10 +243,10 @@ export function DiscoverWorkspace({
                     </CardTitle>
                   </div>
                   <div className="text-right">
-                    <span className="text-2xl font-extrabold text-cyan-300">
+                    <span className="text-2xl font-extrabold text-[#00A6D6]">
                       {match.matchPercentage}%
                     </span>
-                    <p className="text-[11px] text-slate-400">match</p>
+                    <p className="text-[11px] text-[#A7B0BE]">match</p>
                   </div>
                 </div>
                 <Progress value={match.matchPercentage} className="mt-2" />
@@ -256,9 +256,9 @@ export function DiscoverWorkspace({
               </CardHeader>
 
               <CardContent className="space-y-4">
-                <div className="flex flex-wrap items-center gap-3 text-xs text-slate-300">
+                <div className="flex flex-wrap items-center gap-3 text-xs text-[#A7B0BE]">
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="h-3.5 w-3.5 text-indigo-400" />
+                    <Clock className="h-3.5 w-3.5 text-[#00A6D6]" />
                     Est. prep: <strong>{match.estimatedPrepWeeks} weeks</strong>
                   </span>
                   <span className="inline-flex items-center gap-1.5">
@@ -284,9 +284,9 @@ export function DiscoverWorkspace({
                   </TabsList>
 
                   <TabsContent value="why" className="space-y-2.5 text-xs">
-                    <p className="text-slate-300 leading-relaxed">{match.whyItFits}</p>
+                    <p className="text-[#A7B0BE] leading-relaxed">{match.whyItFits}</p>
                     <div>
-                      <p className="text-slate-400 mb-1.5">Matching skills:</p>
+                      <p className="text-[#A7B0BE] mb-1.5">Matching skills:</p>
                       <div className="flex flex-wrap gap-1.5">
                         {match.matchingSkills.length > 0 ? (
                           match.matchingSkills.map((sk) => (
@@ -296,14 +296,14 @@ export function DiscoverWorkspace({
                             </Badge>
                           ))
                         ) : (
-                          <span className="text-slate-500">Fresh track — build core skills below</span>
+                          <span className="text-[#6B7280]">Fresh track — build core skills below</span>
                         )}
                       </div>
                     </div>
                   </TabsContent>
 
                   <TabsContent value="missing" className="space-y-2 text-xs">
-                    <p className="text-slate-400">Skills to acquire or level up:</p>
+                    <p className="text-[#A7B0BE]">Skills to acquire or level up:</p>
                     <div className="flex flex-wrap gap-1.5">
                       {match.missingSkills.length > 0 ? (
                         match.missingSkills.map((sk) => (
@@ -317,9 +317,9 @@ export function DiscoverWorkspace({
                     </div>
                   </TabsContent>
 
-                  <TabsContent value="how" className="space-y-2 text-xs text-slate-300">
+                  <TabsContent value="how" className="space-y-2 text-xs text-[#A7B0BE]">
                     <p className="font-medium text-white">Recommended execution path:</p>
-                    <ul className="space-y-1 list-disc pl-4 text-slate-300">
+                    <ul className="space-y-1 list-disc pl-4 text-[#A7B0BE]">
                       <li>Priority action: {match.nextActionText}</li>
                       <li>Build: {match.role.recommendedProjects[0]}</li>
                       <li>Interview focus: {match.role.interviewFocus.slice(0, 3).join(", ")}</li>
@@ -327,7 +327,7 @@ export function DiscoverWorkspace({
                   </TabsContent>
                 </Tabs>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-3">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/[0.08] pt-3">
                   <Button
                     size="sm"
                     variant={isTarget ? "secondary" : "primary"}

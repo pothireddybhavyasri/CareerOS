@@ -91,11 +91,11 @@ function ProjectIntelligenceBox({ project }: { project: StudentProject }) {
   if (!analysis) return null;
 
   return (
-    <Card className="border-indigo-500/30 bg-[#0a1126]">
+    <Card className="border-[#007BA7]/40 bg-[#0A0A0A]">
       <CardHeader className="pb-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2 text-base">
-            <Sparkles className="h-4 w-4 text-cyan-300" />
+            <Sparkles className="h-4 w-4 text-[#00A6D6]" />
             AI Project Intelligence — {project.name}
           </CardTitle>
           <div className="flex items-center gap-2">
@@ -120,10 +120,10 @@ function ProjectIntelligenceBox({ project }: { project: StudentProject }) {
           ].map((item) => (
             <div
               key={item.label}
-              className="rounded-xl border border-slate-800 bg-[#070b18] p-3 space-y-2"
+              className="rounded-xl border border-white/[0.08] bg-[#050505] p-3 space-y-2"
             >
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-400">{item.label}</span>
+                <span className="text-[#A7B0BE]">{item.label}</span>
                 <span className="font-bold text-white">{item.score}/100</span>
               </div>
               <Progress value={item.score} />
@@ -142,14 +142,14 @@ function ProjectIntelligenceBox({ project }: { project: StudentProject }) {
 
           <TabsContent value="improvements" className="space-y-3 text-xs">
             <p className="font-semibold text-white flex items-center gap-1.5">
-              <Wrench className="h-3.5 w-3.5 text-cyan-300" />
+              <Wrench className="h-3.5 w-3.5 text-[#00A6D6]" />
               High-Impact Upgrade Recommendations
             </p>
             <div className="grid gap-2.5">
               {analysis.improvements.map((imp, idx) => (
                 <div
                   key={`${imp.area}-${idx}`}
-                  className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 flex flex-wrap items-start justify-between gap-2"
+                  className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 flex flex-wrap items-start justify-between gap-2"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
@@ -169,7 +169,7 @@ function ProjectIntelligenceBox({ project }: { project: StudentProject }) {
                         {imp.priority} Priority
                       </Badge>
                     </div>
-                    <p className="text-slate-200">{imp.recommendation}</p>
+                    <p className="text-[#F8FAFC]">{imp.recommendation}</p>
                   </div>
                 </div>
               ))}
@@ -177,7 +177,7 @@ function ProjectIntelligenceBox({ project }: { project: StudentProject }) {
           </TabsContent>
 
           <TabsContent value="bullets" className="space-y-4 text-xs">
-            <div className="rounded-xl border border-slate-800 bg-[#070b18] p-4 space-y-2">
+            <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-4 space-y-2">
               <div className="flex items-center justify-between">
                 <p className="font-semibold text-white">Generated Resume Bullets</p>
                 <Button
@@ -185,20 +185,20 @@ function ProjectIntelligenceBox({ project }: { project: StudentProject }) {
                   variant="ghost"
                   onClick={() => copyText("bullets", analysis.resumeBullets.join("\n"))}
                 >
-                  {copiedKey === "bullets" ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copiedKey === "bullets" ? <Check className="h-3.5 w-3.5 text-[#00A6D6]" /> : <Copy className="h-3.5 w-3.5" />}
                   {copiedKey === "bullets" ? "Copied" : "Copy Bullets"}
                 </Button>
               </div>
-              <ul className="space-y-1.5 text-slate-300">
+              <ul className="space-y-1.5 text-[#A7B0BE]">
                 {analysis.resumeBullets.map((b) => (
                   <li key={b}>• {b}</li>
                 ))}
               </ul>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#070b18] p-4 space-y-1.5">
+            <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-4 space-y-1.5">
               <p className="font-semibold text-white">Portfolio Description</p>
-              <p className="text-slate-300 leading-relaxed">{analysis.portfolioDescription}</p>
+              <p className="text-[#A7B0BE] leading-relaxed">{analysis.portfolioDescription}</p>
             </div>
           </TabsContent>
 
@@ -210,25 +210,25 @@ function ProjectIntelligenceBox({ project }: { project: StudentProject }) {
                 variant="ghost"
                 onClick={() => copyText("readme", analysis.githubReadmeDraft)}
               >
-                {copiedKey === "readme" ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Copy className="h-3.5 w-3.5" />}
+                {copiedKey === "readme" ? <Check className="h-3.5 w-3.5 text-[#00A6D6]" /> : <Copy className="h-3.5 w-3.5" />}
                 {copiedKey === "readme" ? "Copied" : "Copy README"}
               </Button>
             </div>
-            <pre className="whitespace-pre-wrap rounded-xl border border-slate-800 bg-[#050814] p-4 font-mono text-[11px] text-slate-300">
+            <pre className="whitespace-pre-wrap rounded-xl border border-white/[0.08] bg-[#050505] p-4 font-mono text-[11px] text-[#A7B0BE]">
               {analysis.githubReadmeDraft}
             </pre>
           </TabsContent>
 
           <TabsContent value="interview" className="space-y-3 text-xs">
-            <div className="rounded-xl border border-slate-800 bg-[#070b18] p-4 space-y-2">
+            <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-4 space-y-2">
               <p className="font-semibold text-white">2-Sentence Project Explanation</p>
-              <p className="text-slate-300">{analysis.projectExplanation}</p>
-              <p className="font-semibold text-cyan-300 pt-2">Technology Rationale</p>
-              <p className="text-slate-300">{analysis.technologyExplanation}</p>
+              <p className="text-[#A7B0BE]">{analysis.projectExplanation}</p>
+              <p className="font-semibold text-[#00A6D6] pt-2">Technology Rationale</p>
+              <p className="text-[#A7B0BE]">{analysis.technologyExplanation}</p>
             </div>
-            <div className="rounded-xl border border-slate-800 bg-[#070b18] p-4 space-y-2">
+            <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-4 space-y-2">
               <p className="font-semibold text-white">Likely Project Interview Questions</p>
-              <ul className="space-y-1.5 text-slate-300">
+              <ul className="space-y-1.5 text-[#A7B0BE]">
                 {analysis.interviewQuestions.map((q) => (
                   <li key={q}>• {q}</li>
                 ))}

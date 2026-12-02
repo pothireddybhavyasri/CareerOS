@@ -110,7 +110,7 @@ export function OpportunitiesWorkspace({
           <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-white">
             Opportunities Marketplace
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#A7B0BE]">
             Where can I participate? Transparent skill matching across demo internships, jobs, hackathons, competitions, scholarships, and events.
           </p>
         </div>
@@ -130,8 +130,8 @@ export function OpportunitiesWorkspace({
               className={cn(
                 "rounded-full border px-3 py-1 text-xs font-medium transition-colors cursor-pointer",
                 category === cat
-                  ? "border-indigo-400 bg-indigo-500/20 text-white"
-                  : "border-slate-800 bg-[#0b1020] text-slate-400 hover:text-white"
+                  ? "border-[#00A6D6] bg-[#007BA7]/20 text-white"
+                  : "border-white/[0.08] bg-[#0A0A0A] text-[#A7B0BE] hover:text-white"
               )}
             >
               {cat}
@@ -177,17 +177,17 @@ export function OpportunitiesWorkspace({
                         <Badge variant="violet">{opp.mode}</Badge>
                       </div>
                       <CardTitle className="text-lg pt-1">{opp.title}</CardTitle>
-                      <p className="text-xs font-medium text-indigo-300">
+                      <p className="text-xs font-medium text-[#00A6D6]">
                         {opp.organization}
                       </p>
                     </div>
 
                     <div className="flex items-center gap-2">
                       <div className="text-right">
-                        <span className="text-xl font-extrabold text-cyan-300">
+                        <span className="text-xl font-extrabold text-[#00A6D6]">
                           {m.matchPercentage}%
                         </span>
-                        <p className="text-[10px] text-slate-400">Match</p>
+                        <p className="text-[10px] text-[#A7B0BE]">Match</p>
                       </div>
                       <button
                         type="button"
@@ -196,8 +196,8 @@ export function OpportunitiesWorkspace({
                         className={cn(
                           "rounded-lg p-1.5 transition-colors cursor-pointer",
                           bookmarked
-                            ? "bg-amber-500/15 text-amber-300"
-                            : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                            ? "bg-[#FF2D75]/15 text-[#FF4F8B]"
+                            : "text-[#A7B0BE] hover:bg-[#111111] hover:text-white"
                         )}
                       >
                         <Bookmark className="h-4 w-4" />
@@ -208,7 +208,7 @@ export function OpportunitiesWorkspace({
                 </CardHeader>
 
                 <CardContent className="space-y-4 text-xs">
-                  <div className="flex flex-wrap items-center gap-4 text-slate-400">
+                  <div className="flex flex-wrap items-center gap-4 text-[#A7B0BE]">
                     <span className="inline-flex items-center gap-1">
                       <MapPin className="h-3.5 w-3.5" /> {opp.location}
                     </span>
@@ -219,8 +219,8 @@ export function OpportunitiesWorkspace({
 
                   {/* Matched vs Missing */}
                   <div className="grid gap-2 sm:grid-cols-2">
-                    <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3 space-y-1.5">
-                      <p className="font-semibold text-emerald-300">Matched Skills</p>
+                    <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3 space-y-1.5">
+                      <p className="font-semibold text-[#00A6D6]">Matched Skills</p>
                       <div className="flex flex-wrap gap-1">
                         {m.matchedSkills.length > 0 ? (
                           m.matchedSkills.map((sk) => (
@@ -229,12 +229,12 @@ export function OpportunitiesWorkspace({
                             </Badge>
                           ))
                         ) : (
-                          <span className="text-slate-500">None yet</span>
+                          <span className="text-[#6B7280]">None yet</span>
                         )}
                       </div>
                     </div>
-                    <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3 space-y-1.5">
-                      <p className="font-semibold text-amber-300">Missing / To Improve</p>
+                    <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3 space-y-1.5">
+                      <p className="font-semibold text-[#FF4F8B]">Missing / To Improve</p>
                       <div className="flex flex-wrap gap-1">
                         {m.missingSkills.length > 0 ? (
                           m.missingSkills.map((sk) => (
@@ -252,18 +252,18 @@ export function OpportunitiesWorkspace({
                   </div>
 
                   {/* Explainable sections */}
-                  <div className="rounded-xl border border-slate-800/80 bg-[#070b18] p-3.5 space-y-2">
+                  <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-2">
                     <div>
                       <p className="font-semibold text-white">Why this matches you</p>
-                      <p className="text-slate-300">{m.whyMatches}</p>
+                      <p className="text-[#A7B0BE]">{m.whyMatches}</p>
                     </div>
                     <div>
-                      <p className="font-semibold text-amber-200">What should you improve?</p>
-                      <p className="text-slate-300">{m.whatToImprove}</p>
+                      <p className="font-semibold text-[#FF4F8B]">What should you improve?</p>
+                      <p className="text-[#A7B0BE]">{m.whatToImprove}</p>
                     </div>
                     <div>
-                      <p className="font-semibold text-cyan-300">How should you prepare?</p>
-                      <ul className="space-y-0.5 text-slate-300">
+                      <p className="font-semibold text-[#00A6D6]">How should you prepare?</p>
+                      <ul className="space-y-0.5 text-[#A7B0BE]">
                         {m.howToPrepare.map((step) => (
                           <li key={step}>• {step}</li>
                         ))}
@@ -290,7 +290,7 @@ export function OpportunitiesWorkspace({
                         variant="secondary"
                         onClick={() => router.push("/applications")}
                       >
-                        <CheckCircle2 className="h-3.5 w-3.5 text-emerald-400" />
+                        <CheckCircle2 className="h-3.5 w-3.5 text-[#00A6D6]" />
                         Tracked in Pipeline
                       </Button>
                     ) : (

@@ -96,31 +96,31 @@ export function AnalyticsDashboard() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <Badge variant="cyan">Analytics</Badge>
-          <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-white">
+          <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
             Career Analytics &amp; Progression
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#A7B0BE]">
             Live metrics across your skills, roadmap, learning hours, projects, applications, interviews, and opportunity alignment.
           </p>
         </div>
-        <Badge variant="violet">
-          AI-assisted progress indicator • Historical baseline labeled Demo Data
+        <Badge variant="rose">
+          AI-assisted readiness indicator • Historical baseline labeled Demo Data
         </Badge>
       </div>
 
       {/* KPI Strip */}
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {[
-          { label: "Live Readiness", value: `${readiness.overall}%`, sub: readiness.indicatorNote },
+          { label: "Live Readiness", value: `${readiness.overall}/100`, sub: readiness.indicatorNote },
           { label: "Roadmap Completion", value: `${roadmapPct}%`, sub: `${completedRoadmap}/${state.roadmapNodes.length} milestones` },
           { label: "Logged Learning", value: `${totalLearningHours} hrs`, sub: `${state.learningProgress.filter((l) => l.status === "completed").length} resources completed` },
           { label: "Tracked Applications", value: `${state.applications.length}`, sub: `${state.applications.filter((a) => a.status === "Interview").length} in Interview stage` },
         ].map((kpi) => (
           <Card key={kpi.label}>
             <CardContent className="p-5">
-              <p className="text-xs text-slate-400">{kpi.label}</p>
-              <p className="mt-1 text-2xl font-extrabold text-white">{kpi.value}</p>
-              <p className="mt-1 text-[11px] text-cyan-300">{kpi.sub}</p>
+              <p className="text-xs text-[#A7B0BE]">{kpi.label}</p>
+              <p className="mt-1 text-2xl font-extrabold text-[#F8FAFC]">{kpi.value}</p>
+              <p className="mt-1 text-[11px] text-[#00A6D6]">{kpi.sub}</p>
             </CardContent>
           </Card>
         ))}
@@ -133,7 +133,7 @@ export function AnalyticsDashboard() {
           <CardHeader>
             <div className="flex items-center justify-between gap-2">
               <CardTitle className="text-base flex items-center gap-2">
-                <BarChart3 className="h-4 w-4 text-cyan-300" />
+                <BarChart3 className="h-4 w-4 text-[#00A6D6]" />
                 Readiness Trend
               </CardTitle>
               <Badge variant="neutral">Includes Demo Baseline</Badge>
@@ -147,17 +147,17 @@ export function AnalyticsDashboard() {
               <AreaChart data={readinessTrendData}>
                 <defs>
                   <linearGradient id="readinessFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#6366f1" stopOpacity={0.45} />
-                    <stop offset="95%" stopColor="#6366f1" stopOpacity={0.02} />
+                    <stop offset="5%" stopColor="#007BA7" stopOpacity={0.45} />
+                    <stop offset="95%" stopColor="#007BA7" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
-                <XAxis dataKey="label" stroke="#94a3b8" fontSize={11} />
-                <YAxis domain={[0, 100]} stroke="#94a3b8" fontSize={11} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                <XAxis dataKey="label" stroke="#A7B0BE" fontSize={11} />
+                <YAxis domain={[0, 100]} stroke="#A7B0BE" fontSize={11} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#0b1020",
-                    borderColor: "#334155",
+                    backgroundColor: "#0A0A0A",
+                    borderColor: "rgba(255,255,255,0.14)",
                     borderRadius: "12px",
                     fontSize: "12px",
                   }}
@@ -165,7 +165,7 @@ export function AnalyticsDashboard() {
                 <Area
                   type="monotone"
                   dataKey="score"
-                  stroke="#22d3ee"
+                  stroke="#00A6D6"
                   strokeWidth={2}
                   fillOpacity={1}
                   fill="url(#readinessFill)"
@@ -186,18 +186,18 @@ export function AnalyticsDashboard() {
           <CardContent className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={skillChartData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
-                <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} />
-                <YAxis domain={[0, 100]} stroke="#94a3b8" fontSize={11} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                <XAxis dataKey="name" stroke="#A7B0BE" fontSize={11} />
+                <YAxis domain={[0, 100]} stroke="#A7B0BE" fontSize={11} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#0b1020",
-                    borderColor: "#334155",
+                    backgroundColor: "#0A0A0A",
+                    borderColor: "rgba(255,255,255,0.14)",
                     borderRadius: "12px",
                     fontSize: "12px",
                   }}
                 />
-                <Bar dataKey="proficiency" fill="#6366f1" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="proficiency" fill="#007BA7" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -214,20 +214,20 @@ export function AnalyticsDashboard() {
           <CardContent className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={projectScoreData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
-                <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} />
-                <YAxis domain={[0, 100]} stroke="#94a3b8" fontSize={11} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                <XAxis dataKey="name" stroke="#A7B0BE" fontSize={11} />
+                <YAxis domain={[0, 100]} stroke="#A7B0BE" fontSize={11} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#0b1020",
-                    borderColor: "#334155",
+                    backgroundColor: "#0A0A0A",
+                    borderColor: "rgba(255,255,255,0.14)",
                     borderRadius: "12px",
                     fontSize: "12px",
                   }}
                 />
-                <Bar dataKey="tech" name="Technical" fill="#22d3ee" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="resume" name="Resume" fill="#8b5cf6" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="interview" name="Interview" fill="#10b981" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="tech" name="Technical" fill="#007BA7" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="resume" name="Resume" fill="#00A6D6" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="interview" name="Interview" fill="#FF2D75" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -244,18 +244,18 @@ export function AnalyticsDashboard() {
           <CardContent className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={applicationFunnelData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
-                <XAxis dataKey="stage" stroke="#94a3b8" fontSize={11} />
-                <YAxis allowDecimals={false} stroke="#94a3b8" fontSize={11} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                <XAxis dataKey="stage" stroke="#A7B0BE" fontSize={11} />
+                <YAxis allowDecimals={false} stroke="#A7B0BE" fontSize={11} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#0b1020",
-                    borderColor: "#334155",
+                    backgroundColor: "#0A0A0A",
+                    borderColor: "rgba(255,255,255,0.14)",
                     borderRadius: "12px",
                     fontSize: "12px",
                   }}
                 />
-                <Bar dataKey="count" fill="#8b5cf6" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="count" fill="#00A6D6" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -272,18 +272,18 @@ export function AnalyticsDashboard() {
           <CardContent className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={interviewScoreData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
-                <XAxis dataKey="label" stroke="#94a3b8" fontSize={11} />
-                <YAxis domain={[0, 100]} stroke="#94a3b8" fontSize={11} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                <XAxis dataKey="label" stroke="#A7B0BE" fontSize={11} />
+                <YAxis domain={[0, 100]} stroke="#A7B0BE" fontSize={11} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#0b1020",
-                    borderColor: "#334155",
+                    backgroundColor: "#0A0A0A",
+                    borderColor: "rgba(255,255,255,0.14)",
                     borderRadius: "12px",
                     fontSize: "12px",
                   }}
                 />
-                <Bar dataKey="score" fill="#22d3ee" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="score" fill="#FF2D75" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>
@@ -303,18 +303,18 @@ export function AnalyticsDashboard() {
           <CardContent className="h-64">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={opportunityMatchData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(148,163,184,0.12)" />
-                <XAxis dataKey="name" stroke="#94a3b8" fontSize={11} />
-                <YAxis domain={[0, 100]} stroke="#94a3b8" fontSize={11} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                <XAxis dataKey="name" stroke="#A7B0BE" fontSize={11} />
+                <YAxis domain={[0, 100]} stroke="#A7B0BE" fontSize={11} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: "#0b1020",
-                    borderColor: "#334155",
+                    backgroundColor: "#0A0A0A",
+                    borderColor: "rgba(255,255,255,0.14)",
                     borderRadius: "12px",
                     fontSize: "12px",
                   }}
                 />
-                <Bar dataKey="match" fill="#10b981" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="match" fill="#007BA7" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </CardContent>

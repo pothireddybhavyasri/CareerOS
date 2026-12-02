@@ -161,7 +161,7 @@ export function BuildShowcaseWorkspace({
           <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-white">
             Project Intelligence &amp; Showcase
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#A7B0BE]">
             What can I create? Turn engineering builds into verified resume bullets, READMEs, and interview proof.
           </p>
         </div>
@@ -205,10 +205,10 @@ export function BuildShowcaseWorkspace({
                       type="button"
                       onClick={() => setSelectedId(proj.id)}
                       className={cn(
-                        "w-full rounded-2xl border p-4 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400",
+                        "w-full rounded-2xl border p-4 text-left transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A6D6]",
                         active
-                          ? "border-indigo-400 bg-indigo-500/15"
-                          : "border-slate-800 bg-[#0b1020] hover:border-slate-700"
+                          ? "border-[#00A6D6] bg-[#007BA7]/15"
+                          : "border-white/[0.08] bg-[#0A0A0A] hover:border-white/10"
                       )}
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -228,14 +228,14 @@ export function BuildShowcaseWorkspace({
                           {proj.status}
                         </Badge>
                       </div>
-                      <p className="mt-1.5 text-xs text-slate-400 line-clamp-2">
+                      <p className="mt-1.5 text-xs text-[#A7B0BE] line-clamp-2">
                         {proj.description}
                       </p>
                       <div className="mt-3 flex flex-wrap gap-1">
                         {proj.technologies.slice(0, 4).map((tech) => (
                           <span
                             key={tech}
-                            className="rounded-md border border-slate-800 bg-[#070b18] px-2 py-0.5 text-[10px] text-slate-300"
+                            className="rounded-md border border-white/[0.08] bg-[#050505] px-2 py-0.5 text-[10px] text-[#A7B0BE]"
                           >
                             {tech}
                           </span>
@@ -302,22 +302,22 @@ export function BuildShowcaseWorkspace({
                       </div>
 
                       <div className="grid gap-3 sm:grid-cols-2">
-                        <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 space-y-1.5">
+                        <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-1.5">
                           <p className="font-semibold text-white">Key Features</p>
-                          <ul className="space-y-1 text-slate-300">
+                          <ul className="space-y-1 text-[#A7B0BE]">
                             {selectedProject.features.map((f) => (
                               <li key={f}>• {f}</li>
                             ))}
                           </ul>
                         </div>
-                        <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 space-y-2">
+                        <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-2">
                           <div>
                             <p className="font-semibold text-white">Engineering Challenge</p>
-                            <p className="text-slate-300 mt-0.5">{selectedProject.challenges}</p>
+                            <p className="text-[#A7B0BE] mt-0.5">{selectedProject.challenges}</p>
                           </div>
                           <div>
-                            <p className="font-semibold text-emerald-300">Outcomes</p>
-                            <p className="text-slate-300 mt-0.5">{selectedProject.outcomes}</p>
+                            <p className="font-semibold text-[#00A6D6]">Outcomes</p>
+                            <p className="text-[#A7B0BE] mt-0.5">{selectedProject.outcomes}</p>
                           </div>
                         </div>
                       </div>
@@ -344,7 +344,7 @@ export function BuildShowcaseWorkspace({
                   key={bp.id}
                   className={cn(
                     "flex flex-col justify-between",
-                    roleMatch && "border-indigo-500/40"
+                    roleMatch && "border-[#007BA7]/50"
                   )}
                 >
                   <CardContent className="p-5 space-y-3">
@@ -355,12 +355,12 @@ export function BuildShowcaseWorkspace({
                       <Badge variant="violet">{bp.difficulty}</Badge>
                     </div>
                     <h3 className="text-base font-semibold text-white">{bp.title}</h3>
-                    <p className="text-xs text-slate-400 leading-relaxed">{bp.summary}</p>
+                    <p className="text-xs text-[#A7B0BE] leading-relaxed">{bp.summary}</p>
                     <div className="flex flex-wrap gap-1">
                       {bp.skillsPracticed.map((s) => (
                         <span
                           key={s}
-                          className="rounded-md border border-slate-800 bg-[#070b18] px-2 py-0.5 text-[10px] text-slate-300"
+                          className="rounded-md border border-white/[0.08] bg-[#050505] px-2 py-0.5 text-[10px] text-[#A7B0BE]"
                         >
                           {s}
                         </span>
@@ -395,7 +395,7 @@ export function BuildShowcaseWorkspace({
               <Label htmlFor="proj-name">Project Name</Label>
               <Input id="proj-name" {...form.register("name")} placeholder="e.g. API Rate Limiter" />
               {form.formState.errors.name && (
-                <p className="text-xs text-rose-400">{form.formState.errors.name.message}</p>
+                <p className="text-xs text-red-400">{form.formState.errors.name.message}</p>
               )}
             </div>
             <div className="space-y-1.5">
@@ -406,7 +406,7 @@ export function BuildShowcaseWorkspace({
               <Label htmlFor="proj-desc">Description</Label>
               <Textarea id="proj-desc" {...form.register("description")} />
               {form.formState.errors.description && (
-                <p className="text-xs text-rose-400">{form.formState.errors.description.message}</p>
+                <p className="text-xs text-red-400">{form.formState.errors.description.message}</p>
               )}
             </div>
             <div className="space-y-1.5">
@@ -425,35 +425,35 @@ export function BuildShowcaseWorkspace({
               <Label htmlFor="proj-git">GitHub URL (optional)</Label>
               <Input id="proj-git" {...form.register("githubUrl")} placeholder="https://github.com/..." />
               {form.formState.errors.githubUrl && (
-                <p className="text-xs text-rose-400">{form.formState.errors.githubUrl.message}</p>
+                <p className="text-xs text-red-400">{form.formState.errors.githubUrl.message}</p>
               )}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="proj-live">Live URL (optional)</Label>
               <Input id="proj-live" {...form.register("liveUrl")} placeholder="https://..." />
               {form.formState.errors.liveUrl && (
-                <p className="text-xs text-rose-400">{form.formState.errors.liveUrl.message}</p>
+                <p className="text-xs text-red-400">{form.formState.errors.liveUrl.message}</p>
               )}
             </div>
             <div className="space-y-1.5 sm:col-span-2">
               <Label htmlFor="proj-features">Key Features (comma or newline separated)</Label>
               <Textarea id="proj-features" {...form.register("featuresText")} />
               {form.formState.errors.featuresText && (
-                <p className="text-xs text-rose-400">{form.formState.errors.featuresText.message}</p>
+                <p className="text-xs text-red-400">{form.formState.errors.featuresText.message}</p>
               )}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="proj-challenges">Technical Challenges</Label>
               <Textarea id="proj-challenges" {...form.register("challenges")} />
               {form.formState.errors.challenges && (
-                <p className="text-xs text-rose-400">{form.formState.errors.challenges.message}</p>
+                <p className="text-xs text-red-400">{form.formState.errors.challenges.message}</p>
               )}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="proj-outcomes">Outcomes &amp; Impact</Label>
               <Textarea id="proj-outcomes" {...form.register("outcomes")} />
               {form.formState.errors.outcomes && (
-                <p className="text-xs text-rose-400">{form.formState.errors.outcomes.message}</p>
+                <p className="text-xs text-red-400">{form.formState.errors.outcomes.message}</p>
               )}
             </div>
           </div>

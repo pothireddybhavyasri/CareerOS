@@ -151,19 +151,19 @@ export function InterviewWorkspace() {
           <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-white">
             AI Interview Simulator &amp; Rubric Evaluator
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#A7B0BE]">
             Practice questions grounded in your target role, skills, target companies, and projects ({state.projects.map((p) => p.name).slice(0, 3).join(", ")}).
           </p>
         </div>
-        <div className="rounded-2xl border border-slate-800 bg-[#0b1020] px-4 py-2.5 text-xs flex items-center gap-4">
+        <div className="rounded-2xl border border-white/[0.08] bg-[#0A0A0A] px-4 py-2.5 text-xs flex items-center gap-4">
           <div>
-            <p className="text-slate-400">Attempts</p>
+            <p className="text-[#A7B0BE]">Attempts</p>
             <p className="font-bold text-white">{state.interviewAttempts.length}</p>
           </div>
-          <div className="h-6 w-px bg-slate-800" />
+          <div className="h-6 w-px bg-[#111111]" />
           <div>
-            <p className="text-slate-400">Avg Score</p>
-            <p className="font-bold text-cyan-300">{avgScore}%</p>
+            <p className="text-[#A7B0BE]">Avg Score</p>
+            <p className="font-bold text-[#00A6D6]">{avgScore}%</p>
           </div>
         </div>
       </div>
@@ -247,7 +247,7 @@ export function InterviewWorkspace() {
 
       {/* Active Question & Answer Form */}
       <div className="grid gap-6 lg:grid-cols-12 items-start">
-        <Card className="lg:col-span-7 border-indigo-500/25">
+        <Card className="lg:col-span-7 border-[#007BA7]/35">
           <CardHeader>
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex flex-wrap gap-1.5">
@@ -255,7 +255,7 @@ export function InterviewWorkspace() {
                 <Badge variant="violet">{currentQuestion.difficulty}</Badge>
                 <Badge variant="neutral">{currentQuestion.company}</Badge>
               </div>
-              <span className="text-xs text-slate-400">
+              <span className="text-xs text-[#A7B0BE]">
                 Question {(questionIndex % filteredQuestions.length) + 1} of{" "}
                 {filteredQuestions.length}
               </span>
@@ -279,7 +279,7 @@ export function InterviewWorkspace() {
                   placeholder="Write your technical or STAR-structured answer here..."
                 />
                 {validationError && (
-                  <p className="text-xs text-rose-400">{validationError}</p>
+                  <p className="text-xs text-red-400">{validationError}</p>
                 )}
               </div>
 
@@ -311,11 +311,11 @@ export function InterviewWorkspace() {
           )}
 
           {latestEvaluation && !loading && (
-            <Card className="border-cyan-500/30 bg-[#0b1228]">
+            <Card className="border-[#00A6D6]/40 bg-[#111111]">
               <CardHeader className="pb-3">
                 <div className="flex items-center justify-between">
                   <CardTitle className="flex items-center gap-2 text-base">
-                    <Sparkles className="h-4 w-4 text-cyan-300" />
+                    <Sparkles className="h-4 w-4 text-[#00A6D6]" />
                     Evaluation Breakdown
                   </CardTitle>
                   <Badge variant={latestEvaluation.source === "gemini" ? "cyan" : "neutral"}>
@@ -323,10 +323,10 @@ export function InterviewWorkspace() {
                   </Badge>
                 </div>
                 <div className="flex items-baseline gap-2 pt-2">
-                  <span className="text-3xl font-extrabold text-cyan-300">
+                  <span className="text-3xl font-extrabold text-[#00A6D6]">
                     {latestEvaluation.score}/100
                   </span>
-                  <span className="text-xs text-slate-400">Overall Score</span>
+                  <span className="text-xs text-[#A7B0BE]">Overall Score</span>
                 </div>
               </CardHeader>
               <CardContent className="space-y-4 text-xs">
@@ -340,7 +340,7 @@ export function InterviewWorkspace() {
                   ].map((metric) => (
                     <div key={metric.label} className="space-y-1">
                       <div className="flex justify-between">
-                        <span className="text-slate-300">{metric.label}</span>
+                        <span className="text-[#A7B0BE]">{metric.label}</span>
                         <span className="font-semibold text-white">{metric.val}%</span>
                       </div>
                       <Progress value={metric.val} />
@@ -348,27 +348,27 @@ export function InterviewWorkspace() {
                   ))}
                 </div>
 
-                <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 space-y-1.5">
-                  <p className="font-semibold text-emerald-300">Strengths</p>
-                  <ul className="space-y-1 text-slate-300">
+                <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-1.5">
+                  <p className="font-semibold text-[#00A6D6]">Strengths</p>
+                  <ul className="space-y-1 text-[#A7B0BE]">
                     {latestEvaluation.strengths.map((s) => (
                       <li key={s}>• {s}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 space-y-1.5">
-                  <p className="font-semibold text-amber-300">Areas to Strengthen</p>
-                  <ul className="space-y-1 text-slate-300">
+                <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-1.5">
+                  <p className="font-semibold text-[#FF4F8B]">Areas to Strengthen</p>
+                  <ul className="space-y-1 text-[#A7B0BE]">
                     {latestEvaluation.weaknesses.map((w) => (
                       <li key={w}>• {w}</li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="rounded-xl border border-indigo-500/25 bg-[#070b18] p-3.5 space-y-1.5">
-                  <p className="font-semibold text-cyan-300">Stronger Answer Blueprint</p>
-                  <p className="text-slate-200 leading-relaxed">
+                <div className="rounded-xl border border-[#007BA7]/35 bg-[#050505] p-3.5 space-y-1.5">
+                  <p className="font-semibold text-[#00A6D6]">Stronger Answer Blueprint</p>
+                  <p className="text-[#F8FAFC] leading-relaxed">
                     {latestEvaluation.betterAnswer}
                   </p>
                 </div>
@@ -385,7 +385,7 @@ export function InterviewWorkspace() {
             <Card>
               <CardHeader className="pb-2">
                 <CardTitle className="text-base flex items-center gap-2">
-                  <MessageSquareCheck className="h-4 w-4 text-indigo-400" />
+                  <MessageSquareCheck className="h-4 w-4 text-[#00A6D6]" />
                   Recent Practice History
                 </CardTitle>
               </CardHeader>
@@ -393,18 +393,18 @@ export function InterviewWorkspace() {
                 {state.interviewAttempts.slice(0, 3).map((att) => (
                   <div
                     key={att.id}
-                    className="rounded-xl border border-slate-800 bg-[#070b18] p-3 space-y-1"
+                    className="rounded-xl border border-white/[0.08] bg-[#050505] p-3 space-y-1"
                   >
                     <div className="flex items-center justify-between">
                       <Badge variant="neutral" className="text-[10px]">
                         {att.kind} • {att.company}
                       </Badge>
-                      <span className="font-bold text-cyan-300 inline-flex items-center gap-1">
-                        <CheckCircle2 className="h-3 w-3 text-emerald-400" />
+                      <span className="font-bold text-[#00A6D6] inline-flex items-center gap-1">
+                        <CheckCircle2 className="h-3 w-3 text-[#00A6D6]" />
                         {att.evaluation.score}/100
                       </span>
                     </div>
-                    <p className="text-slate-300 line-clamp-2">{att.questionText}</p>
+                    <p className="text-[#A7B0BE] line-clamp-2">{att.questionText}</p>
                   </div>
                 ))}
               </CardContent>

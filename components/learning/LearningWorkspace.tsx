@@ -116,21 +116,21 @@ export function LearningWorkspace({
           <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-white">
             Skill Gaps &amp; Personalized Learning
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#A7B0BE]">
             What should I learn? Every resource explains why it bridges a gap for{" "}
-            <span className="font-semibold text-cyan-300">{activeRole.title}</span>.
+            <span className="font-semibold text-[#00A6D6]">{activeRole.title}</span>.
           </p>
         </div>
 
-        <div className="flex items-center gap-3 rounded-2xl border border-slate-800 bg-[#0b1020] px-4 py-2.5 text-xs">
+        <div className="flex items-center gap-3 rounded-2xl border border-white/[0.08] bg-[#0A0A0A] px-4 py-2.5 text-xs">
           <div>
-            <p className="text-slate-400">Logged Study</p>
+            <p className="text-[#A7B0BE]">Logged Study</p>
             <p className="font-bold text-white">{(totalMinutesLogged / 60).toFixed(1)} hrs</p>
           </div>
-          <div className="h-6 w-px bg-slate-800" />
+          <div className="h-6 w-px bg-[#111111]" />
           <div>
-            <p className="text-slate-400">Completed</p>
-            <p className="font-bold text-emerald-300">{completedCount} resources</p>
+            <p className="text-[#A7B0BE]">Completed</p>
+            <p className="font-bold text-[#00A6D6]">{completedCount} resources</p>
           </div>
         </div>
       </div>
@@ -140,7 +140,7 @@ export function LearningWorkspace({
         <Card className="lg:col-span-7">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <GraduationCap className="h-4 w-4 text-indigo-400" />
+              <GraduationCap className="h-4 w-4 text-[#00A6D6]" />
               Active Skill Gaps for {activeRole.title}
             </CardTitle>
             <CardDescription>
@@ -151,7 +151,7 @@ export function LearningWorkspace({
             {roleEvaluation.gaps.map((gap) => (
               <div
                 key={gap.skillId}
-                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#070b18] px-3.5 py-2.5 text-xs"
+                className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[0.08] bg-[#050505] px-3.5 py-2.5 text-xs"
               >
                 <div>
                   <div className="flex items-center gap-2">
@@ -173,7 +173,7 @@ export function LearningWorkspace({
                         : `Missing → ${gap.requiredLevel}`}
                     </Badge>
                   </div>
-                  <p className="mt-0.5 text-[11px] text-slate-400">
+                  <p className="mt-0.5 text-[11px] text-[#A7B0BE]">
                     Importance weight: {gap.weight}/10
                   </p>
                 </div>
@@ -198,8 +198,8 @@ export function LearningWorkspace({
                         className={cn(
                           "rounded-lg border px-2 py-1 text-[11px] font-medium transition-colors cursor-pointer",
                           gap.currentLevel === lvl
-                            ? "border-cyan-400 bg-cyan-500/20 text-cyan-200"
-                            : "border-slate-800 bg-[#0b1020] text-slate-400 hover:text-white"
+                            ? "border-[#00A6D6] bg-[#007BA7]/25 text-[#7DD3FC]"
+                            : "border-white/[0.08] bg-[#0A0A0A] text-[#A7B0BE] hover:text-white"
                         )}
                       >
                         {lvl}
@@ -214,7 +214,7 @@ export function LearningWorkspace({
 
         {/* Right: Structured Path + Add Custom Skill */}
         <div className="lg:col-span-5 space-y-5">
-          <Card className="border-indigo-500/25 bg-[#0a1024]">
+          <Card className="border-[#007BA7]/35 bg-[#0A0A0A]">
             <CardHeader className="pb-3">
               <CardTitle className="text-base">
                 Example Structured Path: React (Intermediate → Advanced)
@@ -227,12 +227,12 @@ export function LearningWorkspace({
               {reactPath.map((step, i) => (
                 <div
                   key={step}
-                  className="flex items-center gap-2.5 rounded-xl border border-slate-800/80 bg-[#070b18] px-3 py-2 text-xs"
+                  className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-[#050505] px-3 py-2 text-xs"
                 >
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-indigo-500/20 text-[10px] font-bold text-cyan-300">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#007BA7]/20 text-[10px] font-bold text-[#00A6D6]">
                     {i + 1}
                   </span>
-                  <span className="text-slate-200">{step}</span>
+                  <span className="text-[#F8FAFC]">{step}</span>
                 </div>
               ))}
             </CardContent>
@@ -289,8 +289,8 @@ export function LearningWorkspace({
               className={cn(
                 "rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors cursor-pointer",
                 filterMode === tab.id
-                  ? "border-indigo-400 bg-indigo-500/20 text-white"
-                  : "border-slate-800 bg-[#0b1020] text-slate-400 hover:text-white"
+                  ? "border-[#00A6D6] bg-[#007BA7]/20 text-white"
+                  : "border-white/[0.08] bg-[#0A0A0A] text-[#A7B0BE] hover:text-white"
               )}
             >
               {tab.label}
@@ -343,8 +343,8 @@ export function LearningWorkspace({
                       className={cn(
                         "rounded-lg p-1.5 transition-colors cursor-pointer",
                         bookmarked
-                          ? "text-amber-300 bg-amber-500/15"
-                          : "text-slate-400 hover:bg-slate-800 hover:text-white"
+                          ? "text-[#FF4F8B] bg-[#FF2D75]/15"
+                          : "text-[#A7B0BE] hover:bg-[#111111] hover:text-white"
                       )}
                     >
                       <Bookmark className="h-4 w-4" />
@@ -355,7 +355,7 @@ export function LearningWorkspace({
                     <h3 className="text-base font-semibold text-white leading-snug">
                       {res.title}
                     </h3>
-                    <p className="mt-1 text-xs text-slate-400">
+                    <p className="mt-1 text-xs text-[#A7B0BE]">
                       {res.source} • {res.type} •{" "}
                       <span className="inline-flex items-center gap-1">
                         <Clock className="h-3 w-3" /> {res.durationMinutes} min
@@ -363,11 +363,11 @@ export function LearningWorkspace({
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-indigo-500/20 bg-[#070b18] p-3 text-xs space-y-1">
-                    <p className="font-semibold text-cyan-300">
+                  <div className="rounded-xl border border-[#007BA7]/30 bg-[#050505] p-3 text-xs space-y-1">
+                    <p className="font-semibold text-[#00A6D6]">
                       Why am I learning this?
                     </p>
-                    <p className="text-slate-300 leading-relaxed">
+                    <p className="text-[#A7B0BE] leading-relaxed">
                       {closesGap
                         ? `${res.reasonTemplate} Directly reduces your ${res.skillName} gap for ${activeRole.title}.`
                         : res.reasonTemplate}
@@ -375,7 +375,7 @@ export function LearningWorkspace({
                   </div>
 
                   <div className="space-y-1.5">
-                    <div className="flex justify-between text-[11px] text-slate-400">
+                    <div className="flex justify-between text-[11px] text-[#A7B0BE]">
                       <span>Status: {status.replace("_", " ")}</span>
                       <span>{prog?.minutesLogged ?? 0}m logged</span>
                     </div>
@@ -423,7 +423,7 @@ export function LearningWorkspace({
                       href={res.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-slate-300 hover:text-cyan-300"
+                      className="inline-flex items-center gap-1 text-xs text-[#A7B0BE] hover:text-[#00A6D6]"
                     >
                       <BookOpen className="h-3.5 w-3.5" />
                       Open

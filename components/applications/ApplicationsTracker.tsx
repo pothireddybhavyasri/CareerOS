@@ -116,7 +116,7 @@ export function ApplicationsTracker() {
           <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-white">
             Application Pipeline &amp; Next Actions
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
+          <p className="mt-1 text-sm text-[#A7B0BE]">
             How do I get selected? Track every internship, job, ATS score, and AI-recommended next move across 7 Kanban stages.
           </p>
         </div>
@@ -128,17 +128,17 @@ export function ApplicationsTracker() {
 
       {/* Connected AI Recommendation Banner */}
       {interviewApp && (
-        <Card className="border-indigo-500/35 bg-[#0b1228]">
+        <Card className="border-[#007BA7]/45 bg-[#111111]">
           <CardContent className="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-indigo-500/20 text-cyan-300">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#007BA7]/20 text-[#00A6D6]">
                 <Sparkles className="h-4 w-4" />
               </div>
               <div className="space-y-1 text-xs">
                 <p className="font-semibold text-white">
                   Priority Action for {interviewApp.company} ({interviewApp.status})
                 </p>
-                <p className="text-slate-300">{interviewApp.nextAction}</p>
+                <p className="text-[#A7B0BE]">{interviewApp.nextAction}</p>
               </div>
             </div>
             <Link href="/interview">
@@ -178,10 +178,10 @@ export function ApplicationsTracker() {
                     setDraggedId(null);
                   }
                 }}
-                className="w-72 shrink-0 rounded-2xl border border-slate-800/80 bg-[#080d1c] p-3.5 flex flex-col gap-3"
+                className="w-72 shrink-0 rounded-2xl border border-white/[0.08] bg-[#0A0A0A] p-3.5 flex flex-col gap-3"
               >
                 <div className="flex items-center justify-between px-1">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                  <span className="text-xs font-semibold uppercase tracking-wider text-[#A7B0BE]">
                     {column}
                   </span>
                   <Badge variant="neutral" className="text-[10px]">
@@ -191,7 +191,7 @@ export function ApplicationsTracker() {
 
                 <div className="space-y-2.5 min-h-[120px]">
                   {colApps.length === 0 ? (
-                    <div className="rounded-xl border border-dashed border-slate-800 p-4 text-center text-[11px] text-slate-500">
+                    <div className="rounded-xl border border-dashed border-white/[0.08] p-4 text-center text-[11px] text-[#6B7280]">
                       Drag or move cards here
                     </div>
                   ) : (
@@ -201,13 +201,13 @@ export function ApplicationsTracker() {
                         draggable
                         onDragStart={() => setDraggedId(app.id)}
                         className={cn(
-                          "rounded-xl border border-slate-800 bg-[#0d142a] p-3.5 space-y-2.5 text-xs cursor-grab active:cursor-grabbing hover:border-indigo-500/40 transition-colors"
+                          "rounded-xl border border-white/[0.08] bg-[#111111] p-3.5 space-y-2.5 text-xs cursor-grab active:cursor-grabbing hover:border-[#007BA7]/50 transition-colors"
                         )}
                       >
                         <div className="flex items-start justify-between gap-2">
                           <div>
                             <p className="font-bold text-white">{app.company}</p>
-                            <p className="text-slate-300">{app.role}</p>
+                            <p className="text-[#A7B0BE]">{app.role}</p>
                           </div>
                           <Badge
                             variant={app.atsScore >= 82 ? "success" : "cyan"}
@@ -217,7 +217,7 @@ export function ApplicationsTracker() {
                           </Badge>
                         </div>
 
-                        <div className="flex flex-wrap gap-2 text-[11px] text-slate-400">
+                        <div className="flex flex-wrap gap-2 text-[11px] text-[#A7B0BE]">
                           <span className="inline-flex items-center gap-1">
                             <Calendar className="h-3 w-3" /> Due {app.deadline}
                           </span>
@@ -227,14 +227,14 @@ export function ApplicationsTracker() {
                         </div>
 
                         {app.notes && (
-                          <p className="text-[11px] text-slate-400 line-clamp-2">
+                          <p className="text-[11px] text-[#A7B0BE] line-clamp-2">
                             {app.notes}
                           </p>
                         )}
 
-                        <div className="rounded-lg border border-indigo-500/20 bg-[#070b18] p-2 text-[11px]">
-                          <p className="font-semibold text-cyan-300">Next Action</p>
-                          <p className="text-slate-300 mt-0.5">{app.nextAction}</p>
+                        <div className="rounded-lg border border-[#007BA7]/30 bg-[#050505] p-2 text-[11px]">
+                          <p className="font-semibold text-[#00A6D6]">Next Action</p>
+                          <p className="text-[#A7B0BE] mt-0.5">{app.nextAction}</p>
                         </div>
 
                         <Select
@@ -274,14 +274,14 @@ export function ApplicationsTracker() {
               <Label htmlFor="app-company">Company / Organization</Label>
               <Input id="app-company" {...form.register("company")} placeholder="e.g. Atlassian" />
               {form.formState.errors.company && (
-                <p className="text-xs text-rose-400">{form.formState.errors.company.message}</p>
+                <p className="text-xs text-red-400">{form.formState.errors.company.message}</p>
               )}
             </div>
             <div className="space-y-1.5">
               <Label htmlFor="app-role">Role</Label>
               <Input id="app-role" {...form.register("role")} />
               {form.formState.errors.role && (
-                <p className="text-xs text-rose-400">{form.formState.errors.role.message}</p>
+                <p className="text-xs text-red-400">{form.formState.errors.role.message}</p>
               )}
             </div>
             <div className="space-y-1.5">

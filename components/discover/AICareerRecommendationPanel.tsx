@@ -92,11 +92,11 @@ function AICareerRecommendationBox({
   if (!insight) return null;
 
   return (
-    <Card className="border-indigo-500/30 bg-[#0b1228]">
+    <Card className="border-[#007BA7]/40 bg-[#111111]">
       <CardHeader className="pb-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2 text-base">
-            <Sparkles className="h-4 w-4 text-cyan-300" />
+            <Sparkles className="h-4 w-4 text-[#00A6D6]" />
             Career Strategy Brief — {selectedRole.role.title}
           </CardTitle>
           <div className="flex items-center gap-2">
@@ -110,18 +110,18 @@ function AICareerRecommendationBox({
         </div>
       </CardHeader>
       <CardContent className="grid gap-4 lg:grid-cols-3 text-xs">
-        <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 space-y-1.5">
+        <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-1.5">
           <p className="font-semibold text-white">Strategic Fit</p>
-          <p className="text-slate-300 leading-relaxed">{insight.strategicSummary}</p>
-          <p className="text-slate-400 leading-relaxed pt-1">{insight.whyTargetFits}</p>
+          <p className="text-[#A7B0BE] leading-relaxed">{insight.strategicSummary}</p>
+          <p className="text-[#A7B0BE] leading-relaxed pt-1">{insight.whyTargetFits}</p>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 space-y-1.5">
+        <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-1.5">
           <p className="font-semibold text-white">Connected System Impact</p>
-          <p className="text-slate-300 leading-relaxed">{insight.pivotComparison}</p>
+          <p className="text-[#A7B0BE] leading-relaxed">{insight.pivotComparison}</p>
         </div>
-        <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 space-y-1.5">
+        <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-1.5">
           <p className="font-semibold text-white">30-Day Execution Plan</p>
-          <ul className="space-y-1.5 text-slate-300">
+          <ul className="space-y-1.5 text-[#A7B0BE]">
             {insight.thirtyDayPlan.map((step) => (
               <li key={step} className="leading-relaxed">
                 • {step}

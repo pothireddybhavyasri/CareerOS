@@ -103,11 +103,11 @@ function AILearningCoachBox() {
   if (!plan) return null;
 
   return (
-    <Card className="border-indigo-500/30 bg-[#0b1228]">
+    <Card className="border-[#007BA7]/40 bg-[#111111]">
       <CardHeader className="pb-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <CardTitle className="flex items-center gap-2 text-base">
-            <Sparkles className="h-4 w-4 text-cyan-300" />
+            <Sparkles className="h-4 w-4 text-[#00A6D6]" />
             {plan.focusHeadline}
           </CardTitle>
           <div className="flex items-center gap-2">
@@ -119,23 +119,23 @@ function AILearningCoachBox() {
             </Button>
           </div>
         </div>
-        <p className="text-xs text-slate-300">{plan.whyThisSequence}</p>
+        <p className="text-xs text-[#A7B0BE]">{plan.whyThisSequence}</p>
       </CardHeader>
       <CardContent className="grid gap-3 md:grid-cols-3">
         {plan.sessions.map((s, idx) => (
           <div
             key={`${s.title}-${idx}`}
-            className="rounded-xl border border-slate-800 bg-[#070b18] p-4 space-y-2 text-xs"
+            className="rounded-xl border border-white/[0.08] bg-[#050505] p-4 space-y-2 text-xs"
           >
             <div className="flex items-center justify-between gap-2">
               <Badge variant="violet">{s.skill}</Badge>
-              <span className="inline-flex items-center gap-1 text-slate-400">
+              <span className="inline-flex items-center gap-1 text-[#A7B0BE]">
                 <Clock className="h-3 w-3" /> {s.durationMinutes}m
               </span>
             </div>
             <p className="text-sm font-semibold text-white">{s.title}</p>
-            <p className="text-slate-300">{s.reason}</p>
-            <p className="text-[11px] text-cyan-300 pt-1">
+            <p className="text-[#A7B0BE]">{s.reason}</p>
+            <p className="text-[11px] text-[#00A6D6] pt-1">
               Deliverable: {s.deliverable}
             </p>
           </div>
