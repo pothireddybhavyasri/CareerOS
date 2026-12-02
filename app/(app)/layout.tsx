@@ -8,29 +8,14 @@ import {
   CareerOSProvider,
   useCareerOS,
 } from "@/lib/context/CareerOSContext";
+import { computeCareerReadiness } from "@/lib/engine/readiness";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
 
 function ConnectedShell({ children }: { children: React.ReactNode }) {
   const { state, switchTargetRole, markNotificationRead } = useCareerOS();
 
-  const completedNodes = state.roadmapNodes.filter(
-    (n) => n.status === "completed"
-  ).length;
-  const roadmapRatio =
-    state.roadmapNodes.length > 0
-      ? completedNodes / state.roadmapNodes.length
-      : 0.4;
-  const quickReadiness = Math.min(
-    96,
-    Math.round(
-      30 +
-        Math.min(25, state.skills.length * 2.2) +
-        roadmapRatio * 20 +
-        Math.min(15, state.projects.length * 4) +
-        Math.min(10, state.applications.length * 2)
-    )
-  );
+  const quickReadiness = computeCareerReadiness(state).overall;
 
   const unreadCount = state.notifications.filter((n) => !n.read).length;
 
