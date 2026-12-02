@@ -70,42 +70,45 @@ export function DashboardCommandCenter() {
 
   return (
     <div className="space-y-6">
-      {/* Greeting + Core 3 Questions */}
+      {/* Greeting + Target Career Switcher */}
       <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.28 }}
-        className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 rounded-3xl border border-indigo-500/25 bg-gradient-to-r from-[#0a1024] via-[#0d1430] to-[#090e1f] p-6"
+        transition={{ duration: 0.25 }}
+        className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 rounded-3xl border border-white/[0.08] bg-[#0A0A0A] p-6"
       >
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="cyan">CareerOS Command Center</Badge>
             <Badge variant="neutral">{readiness.stageLabel}</Badge>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold text-white">
-            Good morning, {firstName} 👋
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#F8FAFC]">
+            Good morning, {firstName}
           </h1>
-          <p className="text-sm text-slate-300">
-            Your career journey is moving forward.
+          <p className="text-sm text-[#A7B0BE]">
+            Here&apos;s what matters most for your career today.
           </p>
         </div>
 
-        {/* Instant Target Role Switcher */}
+        {/* Target Career Switcher */}
         <div className="space-y-2 lg:text-right">
-          <p className="text-xs font-medium text-slate-400">
-            Where am I going? (Switch role to adapt entire OS)
+          <p className="text-xs font-medium uppercase tracking-wider text-[#A7B0BE]">
+            Target Career
           </p>
-          <div className="flex flex-wrap lg:justify-end gap-1.5">
+          <p className="text-lg font-bold text-[#00A6D6]">
+            {state.profile.targetRoleTitle}
+          </p>
+          <div className="flex flex-wrap lg:justify-end gap-1.5 pt-1">
             {AVAILABLE_TARGET_ROLES.slice(0, 4).map((role) => (
               <button
                 key={role.id}
                 type="button"
                 onClick={() => switchTargetRole(role.id)}
                 className={cn(
-                  "rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer",
+                  "rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A6D6]",
                   role.title === state.profile.targetRoleTitle
-                    ? "border-cyan-400 bg-cyan-500/20 text-white"
-                    : "border-slate-700/80 bg-[#070b18] text-slate-300 hover:border-indigo-400 hover:text-white"
+                    ? "border-[#00A6D6] bg-[#007BA7] text-white"
+                    : "border-white/10 bg-[#050505] text-[#A7B0BE] hover:border-[#007BA7] hover:text-white"
                 )}
               >
                 {role.title}
@@ -115,26 +118,29 @@ export function DashboardCommandCenter() {
         </div>
       </motion.div>
 
-      {/* Top Grid: Where am I? (Readiness) + Where am I going? (Destination) */}
+      {/* Top Grid: CareerOS Readiness + Destination & Current Snapshot */}
       <div className="grid gap-6 lg:grid-cols-12">
         {/* Readiness Score Card */}
-        <Card className="lg:col-span-5 border-indigo-500/30 bg-[#0a1126]">
+        <Card className="lg:col-span-5 border-[#007BA7]/40 bg-[#0A0A0A]">
           <CardHeader className="pb-3">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold uppercase tracking-[0.14em] text-indigo-300">
-                CAREEROS READINESS
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase tracking-[0.14em] text-[#00A6D6]">
+                CareerOS Readiness
               </span>
-              <Badge variant="cyan">{readiness.indicatorNote}</Badge>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#FF2D75]/40 bg-[#FF2D75]/12 px-2.5 py-0.5 text-[10px] font-semibold text-[#FF4F8B]">
+                Live System Signal
+              </span>
             </div>
-            <div className="mt-2 flex items-baseline gap-3">
-              <span className="text-5xl font-extrabold tracking-tight text-white">
-                {readiness.overall}%
+            <div className="mt-2 flex items-baseline gap-2">
+              <span className="text-5xl font-extrabold tracking-tight text-[#F8FAFC]">
+                {readiness.overall}
               </span>
-              <span className="text-xs text-slate-400">
-                for {state.profile.targetRoleTitle}
-              </span>
+              <span className="text-lg font-semibold text-[#A7B0BE]">/100</span>
             </div>
             <Progress value={readiness.overall} className="mt-3 h-2.5" />
+            <p className="mt-2 text-[11px] text-[#A7B0BE]">
+              AI-assisted readiness indicator — not a job probability.
+            </p>
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-3 text-xs pt-2">
             {[
@@ -148,26 +154,26 @@ export function DashboardCommandCenter() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="rounded-xl border border-slate-800/90 bg-[#070b18] p-3 hover:border-indigo-500/45 transition-colors space-y-1.5"
+                className="rounded-xl border border-white/[0.08] bg-[#050505] p-3 hover:border-[#007BA7]/70 transition-colors space-y-1.5"
               >
                 <div className="flex items-center justify-between">
-                  <item.icon className="h-3.5 w-3.5 text-cyan-300" aria-hidden="true" />
-                  <span className="font-bold text-white">{item.val}%</span>
+                  <item.icon className="h-3.5 w-3.5 text-[#00A6D6]" aria-hidden="true" />
+                  <span className="font-bold text-[#F8FAFC]">{item.val}%</span>
                 </div>
-                <p className="text-[11px] text-slate-400 truncate">{item.label}</p>
+                <p className="text-[11px] text-[#A7B0BE] truncate">{item.label}</p>
                 <Progress value={item.val} className="h-1" />
               </Link>
             ))}
           </CardContent>
         </Card>
 
-        {/* Where am I going + Target Overview */}
+        {/* Where am I + Where am I going */}
         <Card className="lg:col-span-7">
           <CardHeader className="pb-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <CardTitle className="flex items-center gap-2">
-                  <Target className="h-4 w-4 text-cyan-300" />
+                  <Target className="h-4 w-4 text-[#00A6D6]" />
                   Where Am I &amp; Where Am I Going?
                 </CardTitle>
                 <CardDescription>
@@ -183,29 +189,31 @@ export function DashboardCommandCenter() {
           </CardHeader>
           <CardContent className="space-y-4 text-xs">
             <div className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5">
-                <p className="text-slate-400">Target Role</p>
-                <p className="mt-1 text-sm font-bold text-cyan-300">
+              <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5">
+                <p className="text-[#6B7280]">TARGET CAREER</p>
+                <p className="mt-1 text-sm font-bold text-[#00A6D6]">
                   {state.profile.targetRoleTitle}
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5">
-                <p className="text-slate-400">Current Stage</p>
-                <p className="mt-1 text-sm font-semibold text-white">
+              <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5">
+                <p className="text-[#6B7280]">CURRENT STAGE</p>
+                <p className="mt-1 text-sm font-semibold text-[#F8FAFC]">
                   {readiness.stageLabel}
                 </p>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5">
-                <p className="text-slate-400">Target Companies</p>
-                <p className="mt-1 text-xs font-medium text-slate-200">
+              <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5">
+                <p className="text-[#6B7280]">TARGET COMPANIES</p>
+                <p className="mt-1 text-xs font-medium text-[#A7B0BE]">
                   {state.profile.targetCompanies.join(", ")}
                 </p>
               </div>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 space-y-2">
-                <p className="font-semibold text-white">Verified Skills ({state.skills.length})</p>
+              <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-2">
+                <p className="font-semibold text-[#F8FAFC]">
+                  Verified Skills ({state.skills.length})
+                </p>
                 <div className="flex flex-wrap gap-1">
                   {state.skills.slice(0, 9).map((s) => (
                     <Badge key={s.skillId} variant="neutral" className="text-[10px]">
@@ -214,13 +222,15 @@ export function DashboardCommandCenter() {
                   ))}
                 </div>
               </div>
-              <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 space-y-2">
-                <p className="font-semibold text-white">Active Projects ({state.projects.length})</p>
-                <ul className="space-y-1 text-slate-300">
+              <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-2">
+                <p className="font-semibold text-[#F8FAFC]">
+                  Active Projects ({state.projects.length})
+                </p>
+                <ul className="space-y-1 text-[#A7B0BE]">
                   {state.projects.slice(0, 3).map((p) => (
-                    <li key={p.id} className="flex items-center justify-between">
-                      <span className="truncate">{p.name}</span>
-                      <Badge variant="violet" className="text-[10px]">
+                    <li key={p.id} className="flex items-center justify-between gap-2">
+                      <span className="truncate text-[#F8FAFC]">{p.name}</span>
+                      <Badge variant="default" className="text-[10px] shrink-0">
                         {p.status}
                       </Badge>
                     </li>
@@ -229,15 +239,15 @@ export function DashboardCommandCenter() {
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-500/25 bg-[#0b1228] px-4 py-3">
-              <div className="flex items-center gap-2 text-slate-200">
-                <Bot className="h-4 w-4 text-cyan-300 shrink-0" />
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#FF2D75]/35 bg-[#111111] px-4 py-3">
+              <div className="flex items-center gap-2 text-[#F8FAFC]">
+                <Bot className="h-4 w-4 text-[#FF4F8B] shrink-0" />
                 <span>
-                  Need a custom plan for today or this week? Ask your AI Career Agent.
+                  Need a custom action plan for today? Connect with your AI Career Agent.
                 </span>
               </div>
               <Link href="/career-agent">
-                <Button size="sm" variant="cyan">
+                <Button size="sm" variant="rose">
                   Open Career Agent
                   <ArrowRight className="h-3.5 w-3.5" />
                 </Button>
@@ -247,17 +257,17 @@ export function DashboardCommandCenter() {
         </Card>
       </div>
 
-      {/* Prominent Section: Next Best Actions */}
-      <Card className="border-indigo-500/30">
+      {/* NEXT BEST ACTIONS */}
+      <Card className="border-white/[0.08]">
         <CardHeader className="pb-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
               <CardTitle className="flex items-center gap-2">
-                <Sparkles className="h-4 w-4 text-cyan-300" />
-                What Should I Do Next? — Next Best Actions
+                <Sparkles className="h-4 w-4 text-[#FF2D75]" />
+                NEXT BEST ACTIONS
               </CardTitle>
               <CardDescription>
-                Derived dynamically from your current gaps, active projects, identity score, and pipeline deadlines.
+                What should I do next? Derived dynamically from your active gaps, projects, identity, and deadlines.
               </CardDescription>
             </div>
             <Link href="/career-agent">
@@ -269,43 +279,50 @@ export function DashboardCommandCenter() {
           </div>
         </CardHeader>
         <CardContent className="grid gap-4 md:grid-cols-2">
-          {nextActions.map((action) => (
-            <div
-              key={action.id}
-              className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-800 bg-[#070b18] p-4 hover:border-indigo-500/45 transition-colors"
-            >
-              <div className="space-y-2">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Badge
-                    variant={action.priority === "High" ? "danger" : "warning"}
-                    className="text-[10px]"
-                  >
-                    Priority: {action.priority}
-                  </Badge>
-                  <div className="flex items-center gap-2 text-xs">
-                    <span className="inline-flex items-center gap-1 text-slate-400">
-                      <Clock className="h-3 w-3" /> {action.estimatedMinutes} min
-                    </span>
-                    <Badge variant="success" className="text-[10px]">
-                      {action.expectedImpact}
+          {nextActions.map((action) => {
+            const isHigh = action.priority === "High";
+            return (
+              <div
+                key={action.id}
+                className={cn(
+                  "flex flex-col justify-between gap-4 rounded-2xl border bg-[#050505] p-4 transition-colors hover:border-[#007BA7]/70",
+                  isHigh ? "border-[#FF2D75]/35" : "border-white/[0.08]"
+                )}
+              >
+                <div className="space-y-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <Badge
+                      variant={isHigh ? "rose" : "neutral"}
+                      className="text-[10px]"
+                    >
+                      {action.priority} Priority
                     </Badge>
+                    <div className="flex items-center gap-2 text-xs">
+                      <span className="inline-flex items-center gap-1 text-[#A7B0BE]">
+                        <Clock className="h-3 w-3" /> {action.estimatedMinutes} min
+                      </span>
+                      <Badge variant="cyan" className="text-[10px]">
+                        {action.expectedImpact}
+                      </Badge>
+                    </div>
                   </div>
+                  <h3 className="text-base font-semibold text-[#F8FAFC]">
+                    {action.title}
+                  </h3>
+                  <p className="text-xs text-[#A7B0BE] leading-relaxed">
+                    <span className="text-[#F8FAFC] font-medium">Why it matters: </span>
+                    {action.description}
+                  </p>
                 </div>
-                <h3 className="text-base font-semibold text-white">
-                  {action.title}
-                </h3>
-                <p className="text-xs text-slate-400 leading-relaxed">
-                  {action.description}
-                </p>
+                <div className="flex items-center justify-between pt-1">
+                  <Button size="sm" onClick={() => handleExecuteAction(action)}>
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    {action.actionLabel}
+                  </Button>
+                </div>
               </div>
-              <div className="flex items-center justify-between pt-1">
-                <Button size="sm" onClick={() => handleExecuteAction(action)}>
-                  <CheckCircle2 className="h-3.5 w-3.5" />
-                  {action.actionLabel}
-                </Button>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </CardContent>
       </Card>
 

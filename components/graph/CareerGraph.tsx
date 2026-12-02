@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { OPPORTUNITIES_CATALOG } from "@/data/opportunities";
 import { useCareerOS } from "@/lib/context/CareerOSContext";
+import { evaluateRoleMatch, findRoleByIdOrTitle } from "@/lib/engine/skill-matching";
 
 interface GraphNodeMeta {
   id: string;
@@ -16,7 +17,7 @@ interface GraphNodeMeta {
   metric: string;
   detail: string;
   route: string;
-  color: string;
+  isHighlight: boolean;
 }
 
 export function CareerGraph({ compact = false }: { compact?: boolean }) {
@@ -39,6 +40,10 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
             ) / state.interviewAttempts.length
           )
         : 0;
+    const role = findRoleByIdOrTitle(state.profile.targetRoleId);
+    const gapCount = evaluateRoleMatch(state.profile, state.skills, role).gaps.filter(
+      (g) => g.status !== "met"
+    ).length;
 
     return [
       {
@@ -47,18 +52,18 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
         metric: state.profile.targetRoleTitle,
         detail: `Target companies: ${state.profile.targetCompanies.slice(0, 3).join(", ")}`,
         route: "/discover",
-        color: "#22d3ee",
+        isHighlight: true,
       },
       {
         id: "skills",
         label: "Skills",
-        metric: `${state.skills.length} tracked`,
+        metric: `${state.skills.length} tracked • ${gapCount} gaps`,
         detail: state.skills
           .slice(0, 4)
           .map((s) => `${s.name} (${s.level})`)
           .join(" • "),
         route: "/learn",
-        color: "#6366f1",
+        isHighlight: gapCount > 0,
       },
       {
         id: "roadmap",
@@ -66,7 +71,7 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
         metric: `${completedRoadmap}/${state.roadmapNodes.length} done`,
         detail: `Active roadmap aligned to ${state.profile.targetRoleTitle}`,
         route: "/roadmap",
-        color: "#8b5cf6",
+        isHighlight: false,
       },
       {
         id: "learning",
@@ -74,7 +79,7 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
         metric: `${activeLearning} active paths`,
         detail: "Gap-linked courses & documentation with logged hours",
         route: "/learn",
-        color: "#38bdf8",
+        isHighlight: false,
       },
       {
         id: "projects",
@@ -82,15 +87,15 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
         metric: `${state.projects.length} builds`,
         detail: state.projects.map((p) => p.name).slice(0, 3).join(", "),
         route: "/build",
-        color: "#a78bfa",
+        isHighlight: false,
       },
       {
-        id: "certs",
-        label: "Certifications",
+        id: "identity",
+        label: "Identity",
         metric: `${state.profile.certifications.length + state.profile.achievements.length} credentials`,
-        detail: state.profile.certifications[0] ?? "Add credentials in Identity",
+        detail: state.profile.headline || "Professional identity studio",
         route: "/identity",
-        color: "#34d399",
+        isHighlight: false,
       },
       {
         id: "opportunities",
@@ -98,7 +103,7 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
         metric: `${OPPORTUNITIES_CATALOG.length} demo roles`,
         detail: `${state.bookmarkedOpportunityIds.length} bookmarked matches`,
         route: "/opportunities",
-        color: "#10b981",
+        isHighlight: false,
       },
       {
         id: "applications",
@@ -106,7 +111,7 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
         metric: `${state.applications.length} tracked`,
         detail: `${state.applications.filter((a) => a.status === "Interview").length} in Interview stage`,
         route: "/applications",
-        color: "#f59e0b",
+        isHighlight: false,
       },
       {
         id: "interviews",
@@ -114,7 +119,7 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
         metric: avgInterview > 0 ? `${avgInterview}% avg` : "Ready to start",
         detail: `${state.interviewAttempts.length} evaluated practice sessions`,
         route: "/interview",
-        color: "#f472b6",
+        isHighlight: false,
       },
     ];
   }, [state]);
@@ -127,16 +132,16 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
   const ry = 132;
 
   return (
-    <Card className="border-indigo-500/25 bg-[#080d1f]">
+    <Card className="border-white/[0.08] bg-[#0A0A0A]">
       <CardHeader className="pb-2">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <CardTitle className="flex items-center gap-2 text-base">
-              <Network className="h-4 w-4 text-cyan-300" />
-              Live Career Graph
+              <Network className="h-4 w-4 text-[#00A6D6]" />
+              Career Graph
             </CardTitle>
             <CardDescription>
-              Click any node to inspect how your central Career Profile connects all modules in real time.
+              Cerulean nodes represent connected systems; Neon Rose marks your active target, gaps, and selection.
             </CardDescription>
           </div>
           <Badge variant="cyan">Live State Sync</Badge>
@@ -145,30 +150,34 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
 
       <CardContent className="grid gap-5 lg:grid-cols-12 items-center">
         <div className={compact ? "lg:col-span-7" : "lg:col-span-8"}>
-          <div className="rounded-2xl border border-slate-800/80 bg-[#050814] p-2 overflow-hidden">
+          <div className="rounded-2xl border border-white/[0.08] bg-[#050505] p-2 overflow-hidden">
             <svg
               viewBox="0 0 520 370"
               className="w-full h-auto max-h-[340px]"
               role="img"
               aria-label="Interactive CareerOS graph connecting YOU to 9 career modules"
             >
-              {/* Connection rings */}
               <ellipse
                 cx={cx}
                 cy={cy}
                 rx={rx}
                 ry={ry}
                 fill="none"
-                stroke="rgba(99, 102, 241, 0.14)"
+                stroke="rgba(0, 123, 167, 0.22)"
                 strokeDasharray="3 5"
               />
 
-              {/* Spokes & Outer Nodes */}
               {nodes.map((node, index) => {
-                const angle = ((index / nodes.length) * Math.PI * 2) - Math.PI / 2;
+                const angle = (index / nodes.length) * Math.PI * 2 - Math.PI / 2;
                 const x = cx + Math.cos(angle) * rx;
                 const y = cy + Math.sin(angle) * ry;
-                const isActive = node.id === activeNode.id;
+                const isSelected = node.id === activeNode.id;
+                const strokeColor = isSelected
+                  ? "#FF2D75"
+                  : node.isHighlight
+                  ? "#FF4F8B"
+                  : "#007BA7";
+                const dotColor = isSelected || node.isHighlight ? "#FF2D75" : "#00A6D6";
 
                 return (
                   <g
@@ -190,8 +199,8 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
                       y1={cy}
                       x2={x}
                       y2={y}
-                      stroke={isActive ? node.color : "rgba(148, 163, 184, 0.25)"}
-                      strokeWidth={isActive ? 2.2 : 1.2}
+                      stroke={isSelected ? "#FF2D75" : "rgba(0, 123, 167, 0.45)"}
+                      strokeWidth={isSelected ? 2 : 1.2}
                     />
                     <rect
                       x={x - 56}
@@ -199,26 +208,21 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
                       width="112"
                       height="40"
                       rx="12"
-                      fill={isActive ? "#131c3a" : "#0b1020"}
-                      stroke={isActive ? node.color : "rgba(148, 163, 184, 0.28)"}
-                      strokeWidth={isActive ? 1.8 : 1}
+                      fill={isSelected ? "#111111" : "#0A0A0A"}
+                      stroke={strokeColor}
+                      strokeWidth={isSelected ? 1.8 : 1}
                     />
-                    <circle cx={x - 42} cy={y} r="4" fill={node.color} />
+                    <circle cx={x - 42} cy={y} r="3.8" fill={dotColor} />
                     <text
                       x={x - 32}
                       y={y - 2}
-                      fill="#f8fafc"
+                      fill="#F8FAFC"
                       fontSize="10"
                       fontWeight="700"
                     >
                       {node.label}
                     </text>
-                    <text
-                      x={x - 32}
-                      y={y + 11}
-                      fill="#94a3b8"
-                      fontSize="8.5"
-                    >
+                    <text x={x - 32} y={y + 11} fill="#A7B0BE" fontSize="8.5">
                       {node.metric.length > 16
                         ? `${node.metric.slice(0, 15)}…`
                         : node.metric}
@@ -237,15 +241,15 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
                   cx={cx}
                   cy={cy}
                   r="42"
-                  fill="#17153b"
-                  stroke="#6366f1"
+                  fill="#0A0A0A"
+                  stroke="#00A6D6"
                   strokeWidth="2.5"
                 />
                 <text
                   x={cx}
                   y={cy - 5}
                   textAnchor="middle"
-                  fill="#ffffff"
+                  fill="#F8FAFC"
                   fontSize="12"
                   fontWeight="800"
                 >
@@ -255,7 +259,7 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
                   x={cx}
                   y={cy + 10}
                   textAnchor="middle"
-                  fill="#22d3ee"
+                  fill="#00A6D6"
                   fontSize="8.5"
                   fontWeight="600"
                 >
@@ -268,21 +272,18 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
 
         {/* Selected Node Details */}
         <div className={compact ? "lg:col-span-5" : "lg:col-span-4"}>
-          <div className="rounded-2xl border border-slate-800 bg-[#070b18] p-5 space-y-4">
+          <div className="rounded-2xl border border-[#FF2D75]/40 bg-[#050505] p-5 space-y-4">
             <div className="flex items-center justify-between">
-              <span
-                className="inline-block h-2.5 w-2.5 rounded-full"
-                style={{ backgroundColor: activeNode.color }}
-              />
-              <Badge variant="neutral">Connected Node</Badge>
+              <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#FF2D75]" />
+              <Badge variant="rose">Selected Node</Badge>
             </div>
             <div>
-              <h3 className="text-lg font-bold text-white">{activeNode.label}</h3>
-              <p className="mt-0.5 text-sm font-semibold text-cyan-300">
+              <h3 className="text-lg font-bold text-[#F8FAFC]">{activeNode.label}</h3>
+              <p className="mt-0.5 text-sm font-semibold text-[#00A6D6]">
                 {activeNode.metric}
               </p>
             </div>
-            <p className="text-xs text-slate-300 leading-relaxed">
+            <p className="text-xs text-[#A7B0BE] leading-relaxed">
               {activeNode.detail}
             </p>
             <div className="pt-2">

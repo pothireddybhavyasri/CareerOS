@@ -15,15 +15,12 @@ import { cn } from "@/lib/utils/cn";
 import type { AgentActionCard, CareerAgentMessage } from "@/types/career";
 
 const QUICK_PROMPTS = [
-  "What should I learn this week?",
   "What should I do today?",
+  "What should I learn this week?",
   "Analyze my skill gaps.",
-  "Build my roadmap.",
-  "Find opportunities for me.",
-  "Improve my resume.",
-  "Prepare me for my next interview.",
-  "How close am I to becoming a Software Engineer?",
   "Which project should I improve?",
+  "How close am I to becoming a Software Engineer?",
+  "Prepare me for my next interview.",
 ];
 
 export function CareerAgentWorkspace({
@@ -173,26 +170,26 @@ export function CareerAgentWorkspace({
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <Badge variant="cyan">08 • AI Career Agent</Badge>
-          <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-white">
-            CareerOS AI Career Agent
+          <Badge variant="rose">08 • Intelligence Layer</Badge>
+          <h1 className="mt-2 text-2xl sm:text-3xl font-bold text-[#F8FAFC]">
+            Your AI Career Agent
           </h1>
-          <p className="mt-1 text-sm text-slate-400">
-            Make everything connected. Inspects your live profile, gaps, roadmap, projects, and deadlines to execute next actions.
+          <p className="mt-1 text-sm text-[#A7B0BE]">
+            Your career context, connected.
           </p>
         </div>
-        <Badge variant="violet">
-          Active Context: {state.profile.targetRoleTitle} • {readinessScore}%
+        <Badge variant="cyan">
+          Context: {state.profile.targetRoleTitle} • {readinessScore}/100
         </Badge>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-12 items-start">
-        {/* Main Agent Conversation */}
-        <Card className="lg:col-span-8 flex flex-col">
-          <CardHeader className="border-b border-slate-800/80 pb-4">
+        {/* Main Agent Command Thread */}
+        <Card className="lg:col-span-8 flex flex-col border-[#007BA7]/35">
+          <CardHeader className="border-b border-white/[0.08] pb-4">
             <CardTitle className="flex items-center gap-2 text-base">
-              <Bot className="h-4 w-4 text-cyan-300" />
-              Agent Command Thread
+              <Bot className="h-4 w-4 text-[#FF2D75]" />
+              Connected Execution Thread
             </CardTitle>
           </CardHeader>
 
@@ -205,7 +202,7 @@ export function CareerAgentWorkspace({
                   type="button"
                   disabled={loading}
                   onClick={() => void sendPrompt(q)}
-                  className="rounded-full border border-slate-700/80 bg-[#070b18] px-3 py-1.5 text-xs text-slate-300 hover:border-indigo-400 hover:text-white transition-colors cursor-pointer disabled:opacity-50"
+                  className="rounded-full border border-white/10 bg-[#050505] px-3 py-1.5 text-xs text-[#A7B0BE] hover:border-[#00A6D6] hover:text-white transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {q}
                 </button>
@@ -222,32 +219,32 @@ export function CareerAgentWorkspace({
                     className={cn(
                       "rounded-2xl border p-4 space-y-3",
                       isUser
-                        ? "border-slate-700/70 bg-[#0d142a] ml-6 sm:ml-12"
-                        : "border-indigo-500/25 bg-[#070b18] mr-2 sm:mr-6"
+                        ? "border-white/10 bg-[#111111] ml-4 sm:ml-12"
+                        : "border-[#007BA7]/40 bg-[#050505] mr-2 sm:mr-6"
                     )}
                   >
                     <div className="flex items-center justify-between gap-2 text-xs">
                       <span className="inline-flex items-center gap-1.5 font-semibold text-white">
                         {isUser ? (
-                          <User className="h-3.5 w-3.5 text-slate-300" />
+                          <User className="h-3.5 w-3.5 text-[#A7B0BE]" />
                         ) : (
-                          <Sparkles className="h-3.5 w-3.5 text-cyan-300" />
+                          <Sparkles className="h-3.5 w-3.5 text-[#FF2D75]" />
                         )}
                         {isUser ? state.profile.name : "CareerOS Agent"}
                       </span>
                       {msg.source && (
                         <Badge
-                          variant={msg.source === "gemini" ? "cyan" : "neutral"}
+                          variant={msg.source === "gemini" ? "rose" : "cyan"}
                           className="text-[10px]"
                         >
                           {msg.source === "gemini"
-                            ? "AI-Generated (Gemini)"
-                            : "Context Engine"}
+                            ? "Gemini AI Ready"
+                            : "Career recommendation ready."}
                         </Badge>
                       )}
                     </div>
 
-                    <p className="text-sm text-slate-200 whitespace-pre-line leading-relaxed">
+                    <p className="text-sm text-[#F8FAFC] whitespace-pre-line leading-relaxed">
                       {msg.content}
                     </p>
 
@@ -256,7 +253,7 @@ export function CareerAgentWorkspace({
                         {msg.contextUsed.map((ctxItem) => (
                           <span
                             key={ctxItem}
-                            className="rounded-md border border-slate-800 bg-[#0b1020] px-2 py-0.5 text-[10px] text-slate-400"
+                            className="rounded-md border border-white/[0.08] bg-[#0A0A0A] px-2 py-0.5 text-[10px] text-[#A7B0BE]"
                           >
                             {ctxItem}
                           </span>
@@ -274,20 +271,20 @@ export function CareerAgentWorkspace({
                           ) : (
                             <div
                               key={card.id}
-                              className="rounded-xl border border-indigo-500/30 bg-[#0b1228] p-3.5 text-xs space-y-1.5"
+                              className="rounded-xl border border-[#007BA7]/40 bg-[#111111] p-3.5 text-xs space-y-1.5"
                             >
                               <div className="flex items-center justify-between">
-                                <Badge variant="cyan" className="text-[10px]">
+                                <Badge variant="rose" className="text-[10px]">
                                   {card.category}
                                 </Badge>
-                                <span className="text-slate-400">
+                                <span className="text-[#A7B0BE]">
                                   {card.estimatedTime} • {card.impact} Impact
                                 </span>
                               </div>
                               <p className="text-sm font-semibold text-white">
                                 {card.title}
                               </p>
-                              <p className="text-slate-300">{card.reason}</p>
+                              <p className="text-[#A7B0BE]">{card.reason}</p>
                             </div>
                           )
                         )}
@@ -299,8 +296,9 @@ export function CareerAgentWorkspace({
 
               {loading && (
                 <AIAnalysisState
-                  message="Inspecting profile, roadmap, projects, and deadlines..."
-                  subtext="Synthesizing prioritized actions grounded in your live CareerOS state."
+                  stage="processing"
+                  message="Analyzing your CareerOS..."
+                  subtext="Connecting your roadmap, skills and opportunities..."
                 />
               )}
 
@@ -318,12 +316,12 @@ export function CareerAgentWorkspace({
                 e.preventDefault();
                 void sendPrompt(input);
               }}
-              className="flex gap-2 border-t border-slate-800 pt-4"
+              className="flex gap-2 border-t border-white/[0.08] pt-4"
             >
               <Input
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask e.g. 'I have three hours today. What should I do?'"
+                placeholder="Ask e.g. 'What should I do today?'"
                 aria-label="Ask AI Career Agent"
               />
               <Button type="submit" disabled={loading || input.trim().length < 2}>
@@ -334,41 +332,44 @@ export function CareerAgentWorkspace({
           </CardContent>
         </Card>
 
-        {/* Right: Live Context Inspector */}
+        {/* Right: Connected Context Grounding */}
         <Card className="lg:col-span-4">
           <CardHeader>
-            <CardTitle className="text-base">Live Context Grounding</CardTitle>
+            <CardTitle className="text-base">Connected Career Context</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4 text-xs">
-            <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 space-y-1">
-              <p className="text-slate-400">Target Role &amp; Companies</p>
+          <CardContent className="space-y-3 text-xs">
+            <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-1">
+              <p className="text-[#6B7280]">Target Role &amp; Companies</p>
               <p className="font-semibold text-white">{state.profile.targetRoleTitle}</p>
-              <p className="text-cyan-300">{state.profile.targetCompanies.join(", ")}</p>
+              <p className="text-[#00A6D6]">{state.profile.targetCompanies.join(", ")}</p>
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 space-y-1.5">
+            <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-1.5">
               <p className="font-semibold text-white">Top Skill Gaps</p>
               {roleEval.gaps
                 .filter((g) => g.status !== "met")
                 .slice(0, 4)
                 .map((g) => (
-                  <div key={g.skillId} className="flex justify-between text-slate-300">
+                  <div key={g.skillId} className="flex justify-between text-[#A7B0BE]">
                     <span>{g.skillName}</span>
-                    <span className="text-amber-300">
+                    <span className="text-[#FF4F8B]">
                       {g.currentLevel} → {g.requiredLevel}
                     </span>
                   </div>
                 ))}
             </div>
 
-            <div className="rounded-xl border border-slate-800 bg-[#070b18] p-3.5 space-y-1.5">
-              <p className="font-semibold text-white">Active Projects &amp; Pipeline</p>
-              <p className="text-slate-300">
+            <div className="rounded-xl border border-white/[0.08] bg-[#050505] p-3.5 space-y-1.5">
+              <p className="font-semibold text-white">Connected Modules</p>
+              <p className="text-[#A7B0BE]">
                 Projects: {state.projects.map((p) => p.name).join(", ")}
               </p>
-              <p className="text-slate-300">
+              <p className="text-[#A7B0BE]">
                 Applications: {state.applications.length} tracked (
                 {state.applications.filter((a) => a.status === "Interview").length} in Interview)
+              </p>
+              <p className="text-[#A7B0BE]">
+                Identity: {state.profile.certifications.length} certs • {state.profile.achievements.length} achievements
               </p>
             </div>
           </CardContent>

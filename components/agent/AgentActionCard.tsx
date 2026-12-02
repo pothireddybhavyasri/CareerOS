@@ -101,7 +101,6 @@ export function AgentActionCard({ card }: { card: AgentActionCardType }) {
       return;
     }
 
-    // Navigation-backed platform actions (OPEN_RESOURCE, IMPROVE_PROJECT, PREPARE_INTERVIEW, IMPROVE_IDENTITY, etc.)
     setExecutedLabel("Opening module...");
     router.push(action.route ?? "/dashboard");
   };
@@ -111,35 +110,29 @@ export function AgentActionCard({ card }: { card: AgentActionCardType }) {
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.2 }}
-      className="rounded-xl border border-indigo-500/35 bg-[#0b1228] p-4 space-y-2.5 text-xs"
+      className="rounded-xl border border-[#007BA7]/45 bg-[#111111] p-4 space-y-2.5 text-xs"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Badge variant="cyan" className="text-[10px]">
-            <Sparkles className="h-3 w-3" />
+            <Sparkles className="h-3 w-3 text-[#FF2D75]" />
             {card.category}
           </Badge>
           <Badge
-            variant={
-              card.impact === "High"
-                ? "success"
-                : card.impact === "Medium"
-                ? "violet"
-                : "neutral"
-            }
+            variant={card.impact === "High" ? "rose" : "neutral"}
             className="text-[10px]"
           >
             {card.impact} Impact
           </Badge>
         </div>
-        <span className="inline-flex items-center gap-1 text-slate-400">
+        <span className="inline-flex items-center gap-1 text-[#A7B0BE]">
           <Clock className="h-3 w-3" /> {card.estimatedTime}
         </span>
       </div>
 
       <div>
-        <h4 className="text-sm font-semibold text-white">{card.title}</h4>
-        <p className="mt-1 text-slate-300 leading-relaxed">{card.reason}</p>
+        <h4 className="text-sm font-semibold text-[#F8FAFC]">{card.title}</h4>
+        <p className="mt-1 text-[#A7B0BE] leading-relaxed">{card.reason}</p>
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
@@ -162,7 +155,7 @@ export function AgentActionCard({ card }: { card: AgentActionCardType }) {
         </div>
 
         {executedLabel && (
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-emerald-300">
+          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#00A6D6]">
             <CheckCircle2 className="h-3.5 w-3.5" />
             {executedLabel}
           </span>
