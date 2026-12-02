@@ -1,43 +1,86 @@
-# 🚀 CareerOS
-
-### AI-Powered Career Operating System
-
-> **From career confusion to career clarity.**
-
 <p align="center">
-  <img src="https://img.shields.io/badge/AI-Gemini-4285F4?style=for-the-badge&logo=google&logoColor=white" />
-  <img src="https://img.shields.io/badge/Next.js-TypeScript-black?style=for-the-badge&logo=next.js&logoColor=white" />
-  <img src="https://img.shields.io/badge/Supabase-PostgreSQL-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" />
-  <img src="https://img.shields.io/badge/Deployed-Vercel-black?style=for-the-badge&logo=vercel&logoColor=white" />
+  <img src="./public/careeros-logo.svg" alt="CareerOS Logo" width="64" height="64" />
 </p>
 
-<p align="center">
-  <a href="https://github.com/pothireddybhavyasri/CareerOS">GitHub</a> •
-  <a href="YOUR_VERCEL_URL">Live Demo</a>
-</p>
+# CareerOS
+
+## AI-Powered Career Operating System
+
+**From career confusion to career clarity.**  
+*One profile. One roadmap. One intelligent career system.*
+
+![Next.js](https://img.shields.io/badge/Next.js-16-050505?style=flat-square&logo=nextdotjs&logoColor=00A6D6)
+![TypeScript](https://img.shields.io/badge/TypeScript-Strict-050505?style=flat-square&logo=typescript&logoColor=00A6D6)
+![Supabase](https://img.shields.io/badge/Supabase-PostgreSQL%20%2B%20RLS-050505?style=flat-square&logo=supabase&logoColor=00A6D6)
+![Gemini](https://img.shields.io/badge/Google%20Gemini-%40google%2Fgenai-050505?style=flat-square&logo=googlegemini&logoColor=FF2D75)
+
+CareerOS is an AI-powered career operating system that connects a student's skills, learning, projects, opportunities, professional identity, applications, and interview preparation around one central Career Profile.
 
 ---
 
-## 🎯 The Problem
+## 🚀 Live Demo
 
-Students don't lack career information — they lack **direction**.
+> **Deployment Status:** Repository is configured for Vercel (`vercel.json` and `.env.example` included). Complete `vercel login` (or import `pothireddybhavyasri/CareerOS` in the Vercel dashboard) and replace this notice with your verified production URL.
 
-Skills, courses, projects, resumes, opportunities, applications and interview preparation are scattered across different platforms.
-
-The result:
-
-> **A lot of activity, but no clear next step.**
+Local preview runs immediately in **Demo Mode** with the sample Career Profile for **Bhavya Sri** (`B.Tech Computer Science Engineering`, `3rd Year`, targeting `Software Engineer`).
 
 ---
 
-## 💡 Our Solution
+## 🎯 Problem
 
-**CareerOS brings the entire student career journey into one connected AI system.**
+Students have skills, courses, projects, resumes, applications, and opportunities scattered across different platforms.
 
-Instead of giving students another chatbot or another job portal, CareerOS builds a **personal career operating system** around one central profile.
+Because those tools do not share context, students face constant career confusion: they read generic advice, collect disconnected certificates, and apply blindly without knowing what actually closes their gap.
+
+CareerOS connects every stage into one intelligent system.
+
+---
+
+## 💡 Solution
+
+CareerOS revolves around **one central Career Profile**. Every module reads from and updates the same live student state so the system continuously answers:
+
+1. **Where am I?** — Audits skills, project depth, identity strength, and `AI-assisted readiness indicator`.
+2. **Where am I going?** — Maps target roles, companies, and interactive milestone dependencies.
+3. **What should I do next?** — Converts your current state into prioritized, time-boxed Next Best Actions.
+
+Switch your Target Role from **Software Engineer** to **AI Engineer** and CareerOS automatically updates career matches, skill gaps, roadmap nodes, learning recommendations, project intelligence, opportunity matches, interview focus, readiness score, and AI Career Agent context.
+
+---
+
+## 🧠 What Makes CareerOS Different
+
+CareerOS is **not**:
+- a generic chatbot
+- a job portal
+- only a resume builder
+- a static roadmap
+
+CareerOS is:
+
+**a connected AI career operating system.**
+
+---
+
+## Eight Building Blocks
+
+| Building Block | Purpose |
+|---|---|
+| **Discover** | Find suitable career directions and inspect matching vs. missing skills |
+| **Roadmap** | Build a personalized strategic career path that adapts to your target role |
+| **Learn & Upskill** | Identify and close skill gaps with resources explaining *why* you are learning each topic |
+| **Build & Showcase** | Turn learning into proof through projects, depth scoring, READMEs, and resume bullets |
+| **Opportunities** | Match with relevant demo internships, jobs, hackathons, competitions, scholarships, and events |
+| **Professional Identity** | Build a strong headline, summary, LinkedIn narrative, and transparent Identity Strength score |
+| **Internships & Jobs** | Track applications across a 7-stage Kanban pipeline and run interactive interview prep |
+| **AI Career Agent** | Connect everything and convert your live state into executable action cards |
+
+---
+
+## Core Workflow
 
 ```text
-Student Profile
+Career Profile
       ↓
 Career Discovery
       ↓
@@ -45,9 +88,9 @@ Skill Gap Analysis
       ↓
 Personalized Roadmap
       ↓
-Learn & Upskill
+Learning
       ↓
-Build Projects
+Projects
       ↓
 Professional Identity
       ↓
@@ -58,195 +101,263 @@ Applications
 Interview Preparation
       ↓
 Career Readiness
+
+      ↑
+      |
+AI Career Agent
 ```
 
-At every stage, the system answers one question:
-
-### **"What should I do next?"**
+The **AI Career Agent** continuously connects these layers by inspecting live profile state, roadmap progress, project weaknesses, and application deadlines.
 
 ---
 
-## 🧠 What Makes CareerOS Different?
+## AI Career Agent
 
-Most solutions address **one part** of the career journey.
+The AI Career Agent acts as the intelligence layer of CareerOS (`/career-agent`).
 
-CareerOS connects all of them.
+It understands:
+- profile & education
+- skills & skill gaps
+- goals & target companies
+- roadmap milestones
+- learning progress
+- projects & improvement opportunities
+- opportunities & deadlines
+- applications
+- interview preparation
+- professional identity
 
-### Profile → Roadmap → Learning → Projects → Opportunities → Applications → Interviews
+It answers:
 
-When the student's career goal or progress changes, the connected system adapts.
+**"What is the highest-impact next step for this student?"**
 
-For example:
-
-**Target:** Software Engineer
-
-CareerOS identifies a DSA gap → updates the roadmap → recommends learning → suggests a project → improves the profile → matches opportunities → prepares interview questions.
-
-**The career journey becomes one continuous loop instead of disconnected tasks.**
+Responses return structured **Action Cards** (`Start Task`, `Mark Complete`, `Improve Project`, `Prepare & Apply`, `Open Resource`) wired directly to platform state.
 
 ---
 
-## 🤖 AI Career Agent
+## Features
 
-The AI Career Agent is the intelligence layer of CareerOS.
+- Personalized career discovery across 15 career roles
+- Deterministic skill-gap analysis across 56 cataloged skills
+- Strategic interactive career roadmap (`/roadmap`)
+- Interactive live Career Graph (`/roadmap` & `/dashboard`)
+- Personalized learning recommendations with `"Why am I learning this?"`
+- Project intelligence with Technical Depth, Resume, Portfolio & Interview scoring
+- Opportunities marketplace (22 clearly labeled `Demo Opportunity` listings)
+- Professional identity optimization & printable resume preview (`/identity`)
+- 7-stage Kanban internship & job tracker (`/applications`)
+- AI interview preparation simulator & rubric evaluator (`/interview`)
+- Transparent CareerOS Readiness score (`AI-assisted readiness indicator — not a job probability.`)
+- Context-grounded AI Career Agent (`/career-agent`)
+- Career analytics charts (`/analytics`)
+- Contextual smart notifications
+- Responsive Jet Black, Cerulean Blue & Neon Rose UI across desktop, tablet, and mobile
 
-It understands the student's:
+---
 
-- Career goal
-- Skills
-- Skill gaps
-- Roadmap
-- Learning progress
-- Projects
-- Opportunities
-- Applications
-- Interview preparation
+## Tech Stack
 
-Students can ask:
+- **Frontend:** Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS v4, custom shadcn-style UI primitives (`class-variance-authority`, `clsx`, `tailwind-merge`), Lucide React, Framer Motion, Recharts, React Hook Form, Zod
+- **Backend:** Next.js Server Actions (`actions/`) and Route Handlers (`app/api/`)
+- **Database:** Supabase PostgreSQL (`supabase/schema.sql`, `supabase/rls.sql`)
+- **Authentication:** Supabase Auth (`@supabase/ssr`) + controlled Demo Mode cookie
+- **AI:** Google Gemini via official `@google/genai` SDK (server-side only)
+- **Deployment Target:** Vercel + Supabase
 
-> **"What should I do this week to become more job-ready?"**
+---
 
-Instead of a generic response, CareerOS generates **context-aware next actions**.
+## Architecture
 
-Example:
+```mermaid
+flowchart TD
+  Profile["Central Career Profile & State"] --> Discover["Discover"]
+  Profile --> Roadmap["Roadmap"]
+  Profile --> Learn["Learn & Upskill"]
+  Discover --> Projects["Projects"]
+  Roadmap --> Projects
+  Learn --> Projects
+  Projects --> Identity["Professional Identity"]
+  Identity --> Opportunities["Opportunities"]
+  Opportunities --> Applications["Applications"]
+  Applications --> Interviews["Interview Preparation"]
+  Interviews --> Readiness["Career Readiness"]
+  Agent["AI Career Agent (Gemini + Context)"] <--> Profile
+  Agent <--> Roadmap
+  Agent <--> Projects
+  Agent <--> Applications
+```
+
+---
+
+## AI Architecture
+
+CareerOS separates deterministic engineering calculations from generative AI:
+
+### Deterministic Logic (`lib/engine/*`)
+Used for:
+- progress & completion percentages
+- skill overlap & proficiency gap deltas
+- opportunity match scoring
+- CareerOS Readiness weighted formula (`Skills 25%`, `Projects 20%`, `Learning 15%`, `Applications 15%`, `Interview Prep 15%`, `Identity 10%`)
+- Identity Strength 100-point rubric
+- application funnel counts & analytics aggregations
+
+### Google Gemini AI (`lib/ai/*`, `app/api/*`)
+Used for:
+- career reasoning & 30-day pivot plans (`/api/ai/discover`)
+- gap-linked study sequencing (`/api/ai/learning`)
+- project depth evaluation, READMEs & resume bullets (`/api/ai/projects`)
+- tailored opportunity preparation checklists (`/api/ai/opportunities`)
+- headline, summary & LinkedIn bio optimization (`/api/ai/identity`)
+- interactive interview rubric evaluation (`/api/ai/interview`)
+- next-best-action agent reasoning (`/api/agent`)
+
+When `GEMINI_API_KEY` is not set, every AI endpoint falls back gracefully to deterministic synthesis and labels the response source transparently.
+
+---
+
+## Database
+
+Schema DDL: [`supabase/schema.sql`](./supabase/schema.sql) | RLS Policies: [`supabase/rls.sql`](./supabase/rls.sql)
+
+Implemented tables (23):
+`users`, `profiles`, `skills`, `user_skills`, `career_roles`, `career_role_skills`, `roadmaps`, `roadmap_nodes`, `learning_resources`, `learning_progress`, `projects`, `project_skills`, `opportunities`, `applications`, `resumes`, `resume_versions`, `interviews`, `interview_questions`, `interview_attempts`, `career_agent_sessions`, `career_agent_messages`, `notifications`, `achievements`.
+
+---
+
+## Setup
+
+```bash
+git clone https://github.com/pothireddybhavyasri/CareerOS.git
+cd CareerOS
+npm install
+cp .env.example .env.local
+```
+
+Configure `.env.local` (leave empty to run in full Demo Mode):
+- `GEMINI_API_KEY` — Google Gemini API key (server-side only)
+- `GEMINI_MODEL` — Defaults to `gemini-4-hydrogen`
+- `NEXT_PUBLIC_SUPABASE_URL` — Supabase project URL
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` — Supabase anon key
+- `SUPABASE_SERVICE_ROLE_KEY` — Supabase service role key (server-side only)
+- `NEXT_PUBLIC_APP_URL` — Application URL (`http://localhost:3000` locally)
+
+---
+
+## Run Locally
+
+```bash
+npm run dev
+```
+
+Open:
 
 ```text
-NEXT BEST ACTION
+http://localhost:3000
+```
 
-Complete Binary Trees
+Run verification checks:
 
-Priority: High
-Time: 75 minutes
-Impact: +4 Readiness
-
-Why:
-This is a current skill gap in your
-Software Engineer roadmap.
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
 ```
 
 ---
 
-## 🧩 8 Connected Building Blocks
+## Deployment
 
-| Module | What CareerOS Does |
-|---|---|
-| 🔎 Discover | Finds suitable career directions |
-| 🗺️ Roadmap | Builds a personalized career path |
-| 📚 Learn | Identifies and closes skill gaps |
-| 🛠️ Build | Converts learning into projects |
-| 🎯 Opportunities | Matches relevant opportunities |
-| 👤 Identity | Strengthens professional presence |
-| 💼 Applications | Tracks jobs and internships |
-| 🤖 AI Agent | Connects everything and recommends the next action |
+1. Import `pothireddybhavyasri/CareerOS` into **Vercel**.
+2. Configure environment variables (`GEMINI_API_KEY`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `NEXT_PUBLIC_APP_URL`).
+3. Run [`supabase/schema.sql`](./supabase/schema.sql) and [`supabase/rls.sql`](./supabase/rls.sql) in your Supabase project.
+4. Deploy on Vercel.
+5. Verify `/`, `/onboarding`, `/dashboard`, `/career-agent`, `/roadmap`, `/build`, `/opportunities`, `/applications`, and `/interview` in production.
 
 ---
 
-## 🔥 Core Innovation
+## Demo Flow
 
-### **CareerOS is not 8 separate features.**
+### 3-Minute Demo
 
-It is one connected system.
-
-```text
-                 ┌─────────────┐
-                 │   YOU       │
-                 └──────┬──────┘
-                        ↓
-              ┌─────────────────┐
-              │   CAREER GOAL   │
-              └────────┬────────┘
-                       ↓
-                 SKILL GAPS
-                       ↓
-                  ROADMAP
-                       ↓
-                  LEARNING
-                       ↓
-                  PROJECTS
-                       ↓
-               OPPORTUNITIES
-                       ↓
-                APPLICATIONS
-                       ↓
-                INTERVIEWS
-                       ↓
-              CAREER READINESS
-                       ↓
-               NEXT BEST ACTION
-                       ↺
-```
-
-Every action updates the student's career state.
+1. Open CareerOS (`/`)
+2. Click **Build My CareerOS** (`/onboarding`)
+3. Build or load the sample CareerOS profile (`Bhavya Sri`)
+4. View Dashboard (`/dashboard`)
+5. Check **CareerOS Readiness** (`AI-assisted readiness indicator — not a job probability.`)
+6. Review **Next Best Actions**
+7. Open **Discover** (`/discover`)
+8. Inspect **Software Engineer** match and gaps
+9. Open personalized **Roadmap** (`/roadmap`)
+10. Explore the interactive **Career Graph**
+11. Click a skill gap node
+12. View personalized learning (`/learn`)
+13. Open a project (`/build` — e.g. *CloudCost Guardian*)
+14. Review **AI Project Intelligence**
+15. Open **Opportunities** (`/opportunities`)
+16. View opportunity match & preparation checklist
+17. Open **Application Tracker** (`/applications`)
+18. Open **AI Career Agent** (`/career-agent`)
+19. Ask: `"What should I do this week to become more job-ready?"`
+20. Inspect the generated Action Cards
+21. Click **Mark Complete** or **Start Task** on an action
+22. Return to Dashboard (`/dashboard`) and observe the updated readiness & roadmap progress
 
 ---
 
-## 🎨 Product Experience
+## Screenshots
 
-CareerOS uses a premium AI command-center interface built around:
-
-**Jet Black · Cerulean Blue · Neon Rose**
-
-The design focuses on:
-
-- Clear career progress
-- Interactive career graph
-- Personalized recommendations
-- Action-oriented dashboards
-- Minimal cognitive overload
-- Responsive experience
+Screenshot placeholders and capture guidelines live in [`docs/screenshots/`](./docs/screenshots/README.md):
+- `landing.png` — Landing page
+- `dashboard.png` — Command Center dashboard
+- `roadmap.png` — Strategic career roadmap
+- `career-graph.png` — Interactive career graph
+- `career-agent.png` — AI Career Agent
+- `project-intelligence.png` — Project intelligence
+- `opportunities.png` — Opportunities marketplace
+- `applications.png` — Application tracker
 
 ---
 
-## 🛠️ Tech Stack
+## Security
 
-**Frontend:** Next.js · TypeScript · Tailwind CSS · shadcn/ui
-
-**AI:** Google Gemini
-
-**Backend:** Next.js Server Actions / API Routes
-
-**Database & Auth:** Supabase PostgreSQL · Supabase Auth
-
-**UI:** Framer Motion · Recharts · Lucide
-
-**Deployment:** Vercel
+- Secrets and API keys are stored strictly in environment variables (`.env.local` is ignored by `.gitignore`)
+- All Google Gemini API calls execute exclusively on the server (`app/api/`)
+- Supabase Row Level Security (`supabase/rls.sql`) restricts private user rows via `auth.uid() = user_id`
+- Input payloads are validated with Zod schemas (`lib/validation/`)
+- `proxy.ts` enforces session or explicit demo-mode checks on protected routes when Supabase is configured
 
 ---
 
-## 🎬 Hackathon Demo
+## Future Scope
 
-Our 3-minute journey:
-
-**Profile → Discover → Skill Gap → Roadmap → Learning → Project → Opportunity → Application → AI Career Agent → Next Best Action**
-
-The final question CareerOS answers is simple:
-
-> ### **"What is the highest-impact thing I should do next?"**
-
----
-
-## 🌐 Live Demo
-
-**[Launch CareerOS →](YOUR_VERCEL_URL)**
-
-## 💻 GitHub
-
-**[View Source Code →](https://github.com/pothireddybhavyasri/CareerOS)**
+- Live external opportunity & hackathon API integrations
+- Automated GitHub repository telemetry and commit verification
+- LinkedIn profile import & sync
+- Calendar integration for interview and deadline reminders
+- Automated portfolio deployment checks
+- Multi-turn voice/audio interview simulations
+- Recruiter feedback loop analytics
+- Stronger cross-module career graph weighting
 
 ---
 
-## 👩‍💻 Team / Developer
+## Contributing
+
+1. Fork the repository and create a feature branch from `main`.
+2. Install dependencies (`npm install`) and follow strict TypeScript conventions (avoid `any`).
+3. Ensure `npm run lint`, `npm run typecheck`, `npm test`, and `npm run build` pass before opening a Pull Request.
+
+---
+
+## Developer
 
 **Pothireddy Bhavya Sri**  
-Computer Science Engineering  
-ACE Engineering College, Hyderabad
+Computer Science Engineering • ACE Engineering College, Hyderabad
 
 ---
 
-<p align="center">
+## License
 
-### CareerOS
-
-**One profile. One roadmap. One intelligent career system.**
-
-</p>
+No `LICENSE` file is currently committed in this repository; add an explicit license file before public redistribution.
