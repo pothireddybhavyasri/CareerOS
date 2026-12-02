@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { OpportunitiesWorkspace } from "@/components/opportunities/OpportunitiesWorkspace";
+import { OpportunitiesWithAI } from "@/components/opportunities/OpportunitiesWithAI";
 
 export const metadata: Metadata = {
   title: "Opportunities",
   description:
-    "Explore demo internships, jobs, hackathons, competitions, scholarships, and events matched to your CareerOS profile.",
+    "Explore matched internships, jobs, hackathons, competitions, scholarships, and events with AI prep plans.",
 };
 
 export default function OpportunitiesPage() {
-  return <OpportunitiesWorkspace />;
+  return <OpportunitiesWithAI />;
 }
