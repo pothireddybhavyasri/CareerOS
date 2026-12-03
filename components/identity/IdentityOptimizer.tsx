@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { AIAnalysisState, ModuleErrorState } from "@/components/ui/state-views";
 import { IdentityWorkspace } from "@/components/identity/IdentityWorkspace";
+import { postApiJson } from "@/lib/api/client";
 import { useCareerOS } from "@/lib/context/CareerOSContext";
 import { computeIdentityStrength } from "@/lib/engine/identity-score";
 import type { IdentityOptimizationResult } from "@/app/api/ai/identity/route";
@@ -21,40 +22,39 @@ function IdentityOptimizerPanel() {
   const [copied, setCopied] = React.useState<string | null>(null);
 
   const runOptimize = React.useCallback(async () => {
+    if (loading) return;
     setLoading(true);
     setError(null);
     setApplied(false);
     try {
-      const res = await fetch("/api/ai/identity", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          studentName: state.profile.name,
-          degree: state.profile.degree,
-          college: state.profile.college,
-          targetRoleTitle: state.profile.targetRoleTitle,
-          skills: state.skills.map((s) => s.name),
-          projects: state.projects.map((p) => ({
-            name: p.name,
-            technologies: p.technologies,
-            outcomes: p.outcomes,
-          })),
-          achievements: state.profile.achievements,
-        }),
-      });
-      if (!res.ok) throw new Error("Failed");
-      const json = (await res.json()) as {
+      const json = await postApiJson<{
         optimization: IdentityOptimizationResult;
         source: "gemini" | "deterministic";
-      };
+      }>("/api/ai/identity", {
+        studentName: state.profile.name,
+        degree: state.profile.degree,
+        college: state.profile.college,
+        targetRoleTitle: state.profile.targetRoleTitle,
+        skills: state.skills.map((s) => s.name),
+        projects: state.projects.map((p) => ({
+          name: p.name,
+          technologies: p.technologies,
+          outcomes: p.outcomes,
+        })),
+        achievements: state.profile.achievements,
+      });
       setResult(json.optimization);
       setSource(json.source);
-    } catch {
-      setError("Could not optimize professional identity right now.");
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : "Could not optimize professional identity right now."
+      );
     } finally {
       setLoading(false);
     }
-  }, [state.profile, state.skills, state.projects]);
+  }, [loading, state.profile, state.skills, state.projects]);
 
   const handleApplyToProfile = () => {
     if (!result) return;

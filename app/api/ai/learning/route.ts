@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { generateStructuredJSON } from "@/lib/ai/gemini-client";
 import { parseJsonRequest } from "@/lib/api/route-utils";
+import { learningPlanResponseSchema } from "@/lib/validation/ai-responses";
 
 const learningRequestSchema = z.object({
   studentName: z.string().min(1).max(80),
@@ -67,6 +68,7 @@ Return JSON with focusHeadline, whyThisSequence, and 3 concrete study sessions (
         },
         required: ["focusHeadline", "whyThisSequence", "sessions"],
       },
+      zodValidator: learningPlanResponseSchema,
       fallback: () => ({
         focusHeadline: `${input.weeklyHours}-Hour High-Leverage Plan for ${input.targetRoleTitle}`,
         whyThisSequence: `Prioritizes your highest-weight gaps (${input.topGaps.slice(0, 2).join(" & ") || "core foundations"}) first so each session immediately upgrades interview readiness and project quality.`,

@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { AIAnalysisState, ModuleErrorState } from "@/components/ui/state-views";
+import { postApiJson } from "@/lib/api/client";
 import { useCareerOS } from "@/lib/context/CareerOSContext";
 import { matchAllOpportunities } from "@/lib/engine/opportunity-matcher";
 import { computeCareerReadiness } from "@/lib/engine/readiness";
@@ -83,63 +84,56 @@ export function CareerAgentWorkspace({
         : 0;
 
     try {
-      const res = await fetch("/api/agent", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          prompt: clean,
-          context: {
-            studentName: state.profile.name,
-            degree: state.profile.degree,
-            year: state.profile.year,
-            targetRoleTitle: state.profile.targetRoleTitle,
-            targetCompanies: state.profile.targetCompanies,
-            readinessScore,
-            skills: state.skills.map((s) => ({ name: s.name, level: s.level })),
-            topGaps: roleEval.gaps
-              .filter((g) => g.status !== "met")
-              .slice(0, 5)
-              .map((g) => ({
-                skillName: g.skillName,
-                currentLevel: g.currentLevel,
-                requiredLevel: g.requiredLevel,
-              })),
-            activeRoadmapNodes: state.roadmapNodes.map((n) => ({
-              id: n.id,
-              title: n.title,
-              status: n.status,
-              estimatedHours: n.estimatedHours,
-            })),
-            projects: state.projects.map((p) => ({
-              id: p.id,
-              name: p.name,
-              status: p.status,
-              topImprovement: p.analysis?.improvements[0]?.recommendation,
-            })),
-            applications: state.applications.map((a) => ({
-              company: a.company,
-              role: a.role,
-              status: a.status,
-              deadline: a.deadline,
-            })),
-            topOpportunities: topOpps.map((m) => ({
-              id: m.opportunity.id,
-              title: m.opportunity.title,
-              organization: m.opportunity.organization,
-              matchPercentage: m.matchPercentage,
-            })),
-            recentInterviewAvg: avgInterview,
-          },
-        }),
-      });
-
-      if (!res.ok) throw new Error("Agent error");
-      const json = (await res.json()) as {
+      const json = await postApiJson<{
         reply: string;
         contextUsed: string[];
         actionCards: AgentActionCard[];
         source: "gemini" | "deterministic";
-      };
+      }>("/api/agent", {
+        prompt: clean,
+        context: {
+          studentName: state.profile.name,
+          degree: state.profile.degree,
+          year: state.profile.year,
+          targetRoleTitle: state.profile.targetRoleTitle,
+          targetCompanies: state.profile.targetCompanies,
+          readinessScore,
+          skills: state.skills.map((s) => ({ name: s.name, level: s.level })),
+          topGaps: roleEval.gaps
+            .filter((g) => g.status !== "met")
+            .slice(0, 5)
+            .map((g) => ({
+              skillName: g.skillName,
+              currentLevel: g.currentLevel,
+              requiredLevel: g.requiredLevel,
+            })),
+          activeRoadmapNodes: state.roadmapNodes.map((n) => ({
+            id: n.id,
+            title: n.title,
+            status: n.status,
+            estimatedHours: n.estimatedHours,
+          })),
+          projects: state.projects.map((p) => ({
+            id: p.id,
+            name: p.name,
+            status: p.status,
+            topImprovement: p.analysis?.improvements[0]?.recommendation,
+          })),
+          applications: state.applications.map((a) => ({
+            company: a.company,
+            role: a.role,
+            status: a.status,
+            deadline: a.deadline,
+          })),
+          topOpportunities: topOpps.map((m) => ({
+            id: m.opportunity.id,
+            title: m.opportunity.title,
+            organization: m.opportunity.organization,
+            matchPercentage: m.matchPercentage,
+          })),
+          recentInterviewAvg: avgInterview,
+        },
+      });
 
       const assistantMsg: CareerAgentMessage = {
         id: createClientId("a"),
@@ -152,8 +146,12 @@ export function CareerAgentWorkspace({
       };
 
       appendAgentMessages([userMsg, assistantMsg]);
-    } catch {
-      setError("Could not get a response from the AI Career Agent.");
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : "Could not get a response from the AI Career Agent."
+      );
     } finally {
       setLoading(false);
     }

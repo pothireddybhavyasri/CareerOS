@@ -1,4 +1,5 @@
 import { generateStructuredJSON } from "@/lib/ai/gemini-client";
+import { careerAgentResponseSchema } from "@/lib/validation/ai-responses";
 import type { AgentActionCard } from "@/types/career";
 
 export interface AgentContextSnapshot {
@@ -332,6 +333,7 @@ Return JSON with:
       },
       required: ["reply", "contextUsed", "actionCards"],
     },
+    zodValidator: careerAgentResponseSchema,
     fallback: () => fallbackData,
   });
 

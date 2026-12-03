@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import { NextRequest } from "next/server";
+import { signInAction, signUpAction } from "@/actions/auth";
 import { updateProfileAction } from "@/actions/profile";
 import { runCareerAgent, type AgentContextSnapshot } from "@/lib/ai/career-agent";
 import {
@@ -8,6 +9,7 @@ import {
   generateTextWithGemini,
   isGeminiConfigured,
   parseModelJson,
+  type GeminiClientLike,
 } from "@/lib/ai/gemini-client";
 import {
   getStudentProfile,
@@ -113,6 +115,111 @@ describe("Gemini Client Parsing & Deterministic Fallbacks", () => {
     assert.equal(text.source, "deterministic");
     assert.equal(text.text, "Fallback recommendation text.");
   });
+
+  it("recovers deterministically from external AI exceptions, timeouts, malformed JSON, and schema mismatches", async () => {
+    const schema = z.object({ status: z.string(), score: z.number().min(0).max(100) });
+    const schemaDef = {
+      type: "object",
+      properties: { status: { type: "string" }, score: { type: "number" } },
+      required: ["status", "score"],
+    };
+
+    const throwingClient: GeminiClientLike = {
+      interactions: {
+        create: async () => {
+          throw new Error("503 Service Unavailable");
+        },
+      },
+    };
+    const onThrow = await generateStructuredJSON({
+      systemInstruction: "Test",
+      prompt: "Test",
+      schema: schemaDef,
+      zodValidator: schema,
+      clientOverride: throwingClient,
+      fallback: () => ({ status: "fallback-error", score: 50 }),
+    });
+    assert.equal(onThrow.source, "deterministic");
+    assert.equal(onThrow.data.status, "fallback-error");
+
+    const slowClient: GeminiClientLike = {
+      interactions: {
+        create: () => new Promise(() => {}),
+      },
+    };
+    const onTimeout = await generateStructuredJSON({
+      systemInstruction: "Test",
+      prompt: "Test",
+      schema: schemaDef,
+      zodValidator: schema,
+      clientOverride: slowClient,
+      timeoutMs: 25,
+      fallback: () => ({ status: "fallback-timeout", score: 55 }),
+    });
+    assert.equal(onTimeout.source, "deterministic");
+    assert.equal(onTimeout.data.status, "fallback-timeout");
+
+    const malformedClient: GeminiClientLike = {
+      interactions: {
+        create: async () => ({ output_text: "{not valid json" }),
+      },
+    };
+    const onMalformed = await generateStructuredJSON({
+      systemInstruction: "Test",
+      prompt: "Test",
+      schema: schemaDef,
+      zodValidator: schema,
+      clientOverride: malformedClient,
+      fallback: () => ({ status: "fallback-malformed", score: 60 }),
+    });
+    assert.equal(onMalformed.source, "deterministic");
+    assert.equal(onMalformed.data.status, "fallback-malformed");
+
+    const wrongTypeClient: GeminiClientLike = {
+      interactions: {
+        create: async () => ({
+          output_text: JSON.stringify({ status: "ok", score: "ninety" }),
+        }),
+      },
+    };
+    const onSchemaMismatch = await generateStructuredJSON({
+      systemInstruction: "Test",
+      prompt: "Test",
+      schema: schemaDef,
+      zodValidator: schema,
+      clientOverride: wrongTypeClient,
+      fallback: () => ({ status: "fallback-schema", score: 65 }),
+    });
+    assert.equal(onSchemaMismatch.source, "deterministic");
+    assert.equal(onSchemaMismatch.data.status, "fallback-schema");
+
+    const validClient: GeminiClientLike = {
+      interactions: {
+        create: async () => ({
+          output_text: '```json\n{"status":"gemini-ok","score":91}\n```',
+        }),
+      },
+    };
+    const onValid = await generateStructuredJSON({
+      systemInstruction: "Test",
+      prompt: "Test",
+      schema: schemaDef,
+      zodValidator: schema,
+      clientOverride: validClient,
+      fallback: () => ({ status: "fallback", score: 50 }),
+    });
+    assert.equal(onValid.source, "gemini");
+    assert.deepEqual(onValid.data, { status: "gemini-ok", score: 91 });
+
+    const textOnError = await generateTextWithGemini({
+      systemInstruction: "Sys",
+      prompt: "Prompt",
+      clientOverride: throwingClient,
+      fallback: () => "Safe text fallback.",
+    });
+    assert.equal(textOnError.source, "deterministic");
+    assert.equal(textOnError.text, "Safe text fallback.");
+  });
 });
 
 describe("Career Agent Multi-Intent Reasoning", () => {
@@ -178,5 +285,22 @@ describe("Supabase Auth Guard, Profile Repository & Server Actions", () => {
       interests: ["AI/ML", "Software Engineering"],
     });
     assert.equal(valid.ok, true);
+  });
+
+  it("validates signInAction and signUpAction and safely rejects when Supabase is unconfigured", async () => {
+    const badEmail = await signInAction({ email: "not-an-email", password: "secret123" });
+    assert.equal(badEmail.ok, false);
+    assert.match(badEmail.error ?? "", /valid email/i);
+
+    const shortPass = await signUpAction({ email: "bhavya@example.com", password: "123" });
+    assert.equal(shortPass.ok, false);
+    assert.match(shortPass.error ?? "", /6 characters/i);
+
+    const demoBlockedSignIn = await signInAction({
+      email: "bhavya@example.com",
+      password: "password123",
+    });
+    assert.equal(demoBlockedSignIn.ok, false);
+    assert.match(demoBlockedSignIn.error ?? "", /Demo Mode/i);
   });
 });

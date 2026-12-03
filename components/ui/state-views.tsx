@@ -20,6 +20,8 @@ export function AIAnalysisState({
 }) {
   return (
     <Card
+      role="status"
+      aria-live="polite"
       className={cn(
         "border-[#007BA7]/45 bg-[#0A0A0A]",
         className
@@ -90,7 +92,7 @@ export function ModuleErrorState({
   onRetry?: () => void;
 }) {
   return (
-    <Card className="border-red-500/35 bg-[#111111]">
+    <Card role="alert" className="border-red-500/35 bg-[#111111]">
       <CardContent className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5">
         <div className="flex items-start gap-3">
           <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" aria-hidden="true" />

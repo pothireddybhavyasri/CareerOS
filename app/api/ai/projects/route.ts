@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { generateStructuredJSON } from "@/lib/ai/gemini-client";
 import { parseJsonRequest } from "@/lib/api/route-utils";
+import { projectAnalysisResponseSchema } from "@/lib/validation/ai-responses";
 import type { ProjectAnalysis } from "@/types/career";
 
 const projectAnalysisSchema = z.object({
@@ -105,6 +106,7 @@ Return JSON with:
           "technologyExplanation",
         ],
       },
+      zodValidator: projectAnalysisResponseSchema,
       fallback: () => {
         const base = Math.min(88, 64 + p.technologies.length * 3 + p.features.length * 2);
         return {

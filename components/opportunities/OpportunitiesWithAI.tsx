@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { ModalDialog } from "@/components/ui/dialog";
 import { AIAnalysisState, ModuleErrorState } from "@/components/ui/state-views";
 import { OpportunitiesWorkspace } from "@/components/opportunities/OpportunitiesWorkspace";
+import { isAbortError, postApiJson } from "@/lib/api/client";
 import { useCareerOS } from "@/lib/context/CareerOSContext";
 import type { OpportunityMatch } from "@/types/career";
 
@@ -29,18 +30,29 @@ export function OpportunitiesWithAI() {
   const [error, setError] = React.useState<string | null>(null);
   const [prep, setPrep] = React.useState<OpportunityPrepPlan | null>(null);
   const [source, setSource] = React.useState<"gemini" | "deterministic">("deterministic");
+  const abortRef = React.useRef<AbortController | null>(null);
+
+  React.useEffect(() => {
+    return () => abortRef.current?.abort();
+  }, []);
 
   const runPrep = React.useCallback(
     async (match: OpportunityMatch) => {
+      abortRef.current?.abort();
+      const controller = new AbortController();
+      abortRef.current = controller;
+
       setActiveMatch(match);
       setLoading(true);
       setError(null);
       setPrep(null);
       try {
-        const res = await fetch("/api/ai/opportunities", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
+        const json = await postApiJson<{
+          prep: OpportunityPrepPlan;
+          source: "gemini" | "deterministic";
+        }>(
+          "/api/ai/opportunities",
+          {
             studentName: state.profile.name,
             targetRoleTitle: state.profile.targetRoleTitle,
             opportunityTitle: match.opportunity.title,
@@ -50,19 +62,21 @@ export function OpportunitiesWithAI() {
             matchedSkills: match.matchedSkills,
             missingSkills: match.missingSkills,
             projectNames: state.projects.map((p) => p.name),
-          }),
-        });
-        if (!res.ok) throw new Error("Failed");
-        const json = (await res.json()) as {
-          prep: OpportunityPrepPlan;
-          source: "gemini" | "deterministic";
-        };
+          },
+          { signal: controller.signal }
+        );
+        if (controller.signal.aborted) return;
         setPrep(json.prep);
         setSource(json.source);
-      } catch {
-        setError("Could not load opportunity prep plan.");
+      } catch (err) {
+        if (controller.signal.aborted || isAbortError(err)) return;
+        setError(
+          err instanceof Error && err.message
+            ? err.message
+            : "Could not load opportunity prep plan."
+        );
       } finally {
-        setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       }
     },
     [state.profile.name, state.profile.targetRoleTitle, state.projects]
@@ -74,7 +88,10 @@ export function OpportunitiesWithAI() {
       prepModalSlot={
         <ModalDialog
           open={Boolean(activeMatch)}
-          onClose={() => setActiveMatch(null)}
+          onClose={() => {
+            abortRef.current?.abort();
+            setActiveMatch(null);
+          }}
           title={
             activeMatch
               ? `Prepare: ${activeMatch.opportunity.title}`

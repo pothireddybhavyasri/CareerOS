@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AIAnalysisState, ModuleErrorState } from "@/components/ui/state-views";
 import { LearningWorkspace } from "@/components/learning/LearningWorkspace";
+import { isAbortError, postApiJson } from "@/lib/api/client";
 import { useCareerOS } from "@/lib/context/CareerOSContext";
 import { evaluateRoleMatch, findRoleByIdOrTitle } from "@/lib/engine/skill-matching";
 
@@ -50,40 +51,40 @@ function AILearningCoachBox() {
   }, []);
 
   React.useEffect(() => {
-    let active = true;
-    fetch("/api/ai/learning", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    const controller = new AbortController();
+    postApiJson<{
+      plan: LearningPlan;
+      source: "gemini" | "deterministic";
+    }>(
+      "/api/ai/learning",
+      {
         studentName: state.profile.name,
         targetRoleTitle: activeRole.title,
         topGaps: gaps.slice(0, 6),
         upcomingCompanies: state.profile.targetCompanies,
         weeklyHours: 8,
-      }),
-    })
-      .then(async (res) => {
-        if (!res.ok) throw new Error("Failed");
-        return (await res.json()) as {
-          plan: LearningPlan;
-          source: "gemini" | "deterministic";
-        };
-      })
+      },
+      { signal: controller.signal }
+    )
       .then((json) => {
-        if (!active) return;
+        if (controller.signal.aborted) return;
         setPlan(json.plan);
         setSource(json.source);
         setError(null);
       })
-      .catch(() => {
-        if (!active) return;
-        setError("Could not generate personalized study plan.");
+      .catch((err) => {
+        if (controller.signal.aborted || isAbortError(err)) return;
+        setError(
+          err instanceof Error && err.message
+            ? err.message
+            : "Could not generate personalized study plan."
+        );
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [state.profile.name, state.profile.targetCompanies, activeRole.title, gaps, refreshTick]);
 

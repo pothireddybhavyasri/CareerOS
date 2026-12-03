@@ -316,15 +316,69 @@ Provides a unified view of progress across the complete career journey.
 
 ## ◆ Technology
 
-| Layer          | Technology                        |
-| -------------- | --------------------------------- |
-| Frontend       | Next.js, TypeScript, Tailwind CSS |
-| UI             | shadcn/ui, Framer Motion, Lucide  |
-| AI             | Google Gemini                     |
-| Database       | Supabase PostgreSQL               |
-| Authentication | Supabase Auth                     |
-| Charts         | Recharts                          |
-| Deployment     | Vercel                            |
+| Layer          | Technology                                        |
+| -------------- | ------------------------------------------------- |
+| Frontend       | Next.js 16 (App Router), React 19, TypeScript     |
+| Styling & UI   | Tailwind CSS v4, CVA, Framer Motion, Lucide Icons |
+| Validation     | Zod + React Hook Form                             |
+| AI             | Google Gemini (`@google/genai`, server-side only) |
+| Database       | Supabase PostgreSQL (with SQL RLS schema)         |
+| Authentication | Supabase Auth + Demo Mode fallback                |
+| Charts         | Recharts                                          |
+| Deployment     | Vercel                                            |
+
+---
+
+## ◆ AI Architecture, Security & Testing
+
+### Core System Workflow
+
+```text
+User Input (Profile / Target Role Switch / Answer)
+  → Zod Schema Validation + Central CareerOS State
+  → Skill Gap, Roadmap, Readiness & Opportunity Engines
+  → Server-Side Gemini API (with Zod output validation & deterministic fallback)
+  → Actionable Recommendations, Study Sessions, & Next Best Action
+```
+
+### AI Usage & Reliability
+
+- All Gemini calls run strictly server-side in `lib/ai/` and `app/api/` (`GEMINI_API_KEY` is never exposed to browser bundles).
+- Every AI endpoint validates inputs via `parseJsonRequest`, enforces request timeouts, parses and validates structured JSON outputs with Zod (`lib/validation/ai-responses.ts`), and degrades cleanly to deterministic context-aware engines if offline or rate-limited.
+
+### Security
+
+- Strict Zod validation across client forms, server actions, API payloads, and structured AI outputs.
+- Open-redirect protection on `/auth/callback` via `sanitizeRedirectPath`.
+- Supabase Row-Level Security policies (`supabase/schema.sql`, `supabase/rls.sql`), route/API session gating (`proxy.ts`), and security headers in `vercel.json` (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`).
+
+### Testing & Quality Checks
+
+The automated test suite (`tests/*.test.ts`, run via `tsx --test`) covers **39 tests across 12 suites**:
+
+- Connected career engine, readiness scoring, opportunity matching, notification deduplication, and edge/empty states (`tests/career-engine.test.ts`)
+- Pure CareerOS state transitions and onboarding preview calculations (`tests/state-transitions.test.ts`)
+- All 7 API route handlers and `/auth/callback` success, malformed JSON (`400`), oversized payload rejection, and redirect sanitization (`tests/api-routes.test.ts`)
+- Gemini JSON parsing, API failure/timeout fallback, Zod AI schema validation, client `postApiJson` abort/timeout handling, and auth/profile actions (`tests/ai-and-auth.test.ts`, `tests/api-client.test.ts`)
+- Shared form, URL, date, skill, and onboarding validation schemas (`tests/validation.test.ts`)
+
+---
+
+## ◆ Local Setup & Deployment
+
+CareerOS works out of the box in **Demo Mode** without external API keys. To add live Gemini AI or Supabase persistence, copy `.env.example` to `.env.local`:
+
+```bash
+cp .env.example .env.local
+npm install
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run dev
+```
+
+For production deployment on Vercel, configure `GEMINI_API_KEY` (and optional `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`) in Vercel Project Environment Variables.
 
 ---
 

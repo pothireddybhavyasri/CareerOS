@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { generateStructuredJSON } from "@/lib/ai/gemini-client";
 import { parseJsonRequest } from "@/lib/api/route-utils";
+import { discoverInsightResponseSchema } from "@/lib/validation/ai-responses";
 
 const discoverRequestSchema = z.object({
   studentName: z.string().min(1).max(80),
@@ -59,6 +60,7 @@ Provide a JSON career strategy with strategicSummary, whyTargetFits, pivotCompar
           "thirtyDayPlan",
         ],
       },
+      zodValidator: discoverInsightResponseSchema,
       fallback: () => ({
         strategicSummary: `${input.studentName} shows ${input.matchPercentage}% alignment for ${input.targetRoleTitle} based on existing skills in ${input.matchingSkills.slice(0, 4).join(", ") || "core foundations"}.`,
         whyTargetFits: `Your interests (${input.interests.slice(0, 3).join(", ")}) reinforce ${input.targetRoleTitle}, and your active engineering builds provide verifiable proof once key gaps are closed.`,

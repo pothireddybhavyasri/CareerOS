@@ -9,6 +9,7 @@ import { Progress } from "@/components/ui/progress";
 import { AIAnalysisState, ModuleErrorState } from "@/components/ui/state-views";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { BuildShowcaseWorkspace } from "@/components/projects/BuildShowcaseWorkspace";
+import { isAbortError, postApiJson } from "@/lib/api/client";
 import { useCareerOS } from "@/lib/context/CareerOSContext";
 import type { ProjectAnalysis, StudentProject } from "@/types/career";
 
@@ -28,11 +29,10 @@ function ProjectIntelligenceBox({ project }: { project: StudentProject }) {
 
   React.useEffect(() => {
     if (project.analysis && refreshTick === 0) return;
-    let active = true;
-    fetch("/api/ai/projects", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    const controller = new AbortController();
+    postApiJson<{ analysis: ProjectAnalysis }>(
+      "/api/ai/projects",
+      {
         projectName: project.name,
         description: project.description,
         technologies: project.technologies,
@@ -41,14 +41,11 @@ function ProjectIntelligenceBox({ project }: { project: StudentProject }) {
         challenges: project.challenges,
         outcomes: project.outcomes,
         targetRoleTitle: state.profile.targetRoleTitle,
-      }),
-    })
-      .then(async (res) => {
-        if (!res.ok) throw new Error("Failed");
-        return (await res.json()) as { analysis: ProjectAnalysis };
-      })
+      },
+      { signal: controller.signal }
+    )
       .then((json) => {
-        if (!active) return;
+        if (controller.signal.aborted) return;
         addOrUpdateProject({
           ...project,
           analysis: json.analysis,
@@ -56,15 +53,19 @@ function ProjectIntelligenceBox({ project }: { project: StudentProject }) {
         });
         setError(null);
       })
-      .catch(() => {
-        if (!active) return;
-        setError("Could not run AI Project Intelligence right now.");
+      .catch((err) => {
+        if (controller.signal.aborted || isAbortError(err)) return;
+        setError(
+          err instanceof Error && err.message
+            ? err.message
+            : "Could not run AI Project Intelligence right now."
+        );
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [project, state.profile.targetRoleTitle, addOrUpdateProject, refreshTick]);
 

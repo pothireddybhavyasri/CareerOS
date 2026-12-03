@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { generateStructuredJSON } from "@/lib/ai/gemini-client";
 import { parseJsonRequest } from "@/lib/api/route-utils";
+import { opportunityPrepResponseSchema } from "@/lib/validation/ai-responses";
 
 const oppPrepSchema = z.object({
   studentName: z.string().min(1).max(80),
@@ -74,6 +75,7 @@ Return JSON with fitVerdict, projectPitchAngle, prepChecklist (3 concrete steps 
           "likelyScreenTopics",
         ],
       },
+      zodValidator: opportunityPrepResponseSchema,
       fallback: () => ({
         fitVerdict: `You already cover ${input.matchedSkills.length} key requirements (${input.matchedSkills.slice(0, 3).join(", ")}), giving you a ${input.matchPercentage}% baseline fit for ${input.organization}.`,
         projectPitchAngle: `Lead with ${input.projectNames[0] ?? "your flagship engineering build"} to prove end-to-end execution, emphasizing measurable outcomes and clean data modeling.`,

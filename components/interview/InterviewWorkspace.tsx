@@ -18,6 +18,7 @@ import { COMPANIES_CATALOG } from "@/data/companies";
 import { INTERVIEW_QUESTIONS_CATALOG } from "@/data/interview-questions";
 import { CAREER_ROLES_CATALOG } from "@/data/roles";
 import { useCareerOS } from "@/lib/context/CareerOSContext";
+import { postApiJson } from "@/lib/api/client";
 import { findRoleByIdOrTitle } from "@/lib/engine/skill-matching";
 import type {
   InterviewEvaluation,
@@ -68,6 +69,7 @@ export function InterviewWorkspace() {
 
   const handleEvaluate = async (e?: React.FormEvent) => {
     e?.preventDefault();
+    if (loading) return;
     setValidationError(null);
     setApiError(null);
 
@@ -83,10 +85,9 @@ export function InterviewWorkspace() {
       const selectedRoleTitle =
         CAREER_ROLES_CATALOG.find((r) => r.slug === roleSlug)?.title ??
         state.profile.targetRoleTitle;
-      const res = await fetch("/api/ai/interview", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
+      const json = await postApiJson<{ evaluation: InterviewEvaluation }>(
+        "/api/ai/interview",
+        {
           roleTitle: selectedRoleTitle,
           company: company === "All" ? currentQuestion.company : company,
           kind: currentQuestion.kind,
@@ -95,10 +96,8 @@ export function InterviewWorkspace() {
           keyConcepts: currentQuestion.keyConcepts,
           userAnswer: answer,
           studentProjects: state.projects.map((p) => p.name),
-        }),
-      });
-      if (!res.ok) throw new Error("Eval failed");
-      const json = (await res.json()) as { evaluation: InterviewEvaluation };
+        }
+      );
       setLatestEvaluation(json.evaluation);
 
       addInterviewAttempt({
@@ -120,8 +119,12 @@ export function InterviewWorkspace() {
         actionLabel: "View Analytics",
         actionRoute: "/analytics",
       });
-    } catch {
-      setApiError("Could not evaluate your answer right now. Try retrying.");
+    } catch (err) {
+      setApiError(
+        err instanceof Error && err.message
+          ? err.message
+          : "Could not evaluate your answer right now. Try retrying."
+      );
     } finally {
       setLoading(false);
     }

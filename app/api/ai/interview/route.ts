@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { generateStructuredJSON } from "@/lib/ai/gemini-client";
 import { parseJsonRequest } from "@/lib/api/route-utils";
+import { interviewEvaluationResponseSchema } from "@/lib/validation/ai-responses";
 import type { InterviewEvaluation } from "@/types/career";
 
 const interviewEvalSchema = z.object({
@@ -66,6 +67,7 @@ Return JSON with score (0-100), correctness (0-100), clarity (0-100), structure 
           "followUpTip",
         ],
       },
+      zodValidator: interviewEvaluationResponseSchema,
       fallback: () => {
         const answerLower = input.userAnswer.toLowerCase();
         const words = input.userAnswer.trim().split(/\s+/).length;

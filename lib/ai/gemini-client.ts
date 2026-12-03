@@ -2,18 +2,42 @@ import { GoogleGenAI } from "@google/genai";
 import type { z } from "zod";
 
 const DEFAULT_MODEL = process.env.GEMINI_MODEL || "gemini-4-hydrogen";
+const DEFAULT_GEMINI_TIMEOUT_MS = 15000;
+
+export interface GeminiClientLike {
+  interactions: {
+    create: (params: Record<string, unknown>) => Promise<{ output_text?: string }>;
+  };
+}
 
 export function isGeminiConfigured(): boolean {
   const key = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
   return Boolean(key && key.trim().length > 10);
 }
 
-export function getGeminiClient(): GoogleGenAI | null {
+export function getGeminiClient(): GeminiClientLike | null {
   const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY;
   if (!apiKey || apiKey.trim().length <= 10) {
     return null;
   }
-  return new GoogleGenAI({ apiKey });
+  return new GoogleGenAI({ apiKey }) as unknown as GeminiClientLike;
+}
+
+async function withTimeout<T>(promise: Promise<T>, timeoutMs: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(
+          () => reject(new Error(`Gemini request timed out after ${timeoutMs}ms`)),
+          timeoutMs
+        );
+      }),
+    ]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
 }
 
 /**
@@ -58,30 +82,38 @@ export async function generateStructuredJSON<T>({
   schema,
   zodValidator,
   fallback,
+  clientOverride,
+  timeoutMs = DEFAULT_GEMINI_TIMEOUT_MS,
 }: {
   systemInstruction: string;
   prompt: string;
   schema: Record<string, unknown>;
   zodValidator?: z.ZodType<T>;
   fallback: () => T;
+  clientOverride?: GeminiClientLike | null;
+  timeoutMs?: number;
 }): Promise<{ data: T; source: "gemini" | "deterministic" }> {
-  const client = getGeminiClient();
+  const client =
+    clientOverride !== undefined ? clientOverride : getGeminiClient();
   if (!client) {
     return { data: fallback(), source: "deterministic" };
   }
 
   try {
-    const interaction = await client.interactions.create({
-      model: DEFAULT_MODEL,
-      system_instruction: systemInstruction,
-      input: prompt,
-      store: false,
-      response_format: {
-        type: "text",
-        mime_type: "application/json",
-        schema,
-      },
-    });
+    const interaction = await withTimeout(
+      client.interactions.create({
+        model: DEFAULT_MODEL,
+        system_instruction: systemInstruction,
+        input: prompt,
+        store: false,
+        response_format: {
+          type: "text",
+          mime_type: "application/json",
+          schema,
+        },
+      }),
+      timeoutMs
+    );
 
     const raw = interaction.output_text;
     if (!raw) {
@@ -102,23 +134,31 @@ export async function generateTextWithGemini({
   systemInstruction,
   prompt,
   fallback,
+  clientOverride,
+  timeoutMs = DEFAULT_GEMINI_TIMEOUT_MS,
 }: {
   systemInstruction: string;
   prompt: string;
   fallback: () => string;
+  clientOverride?: GeminiClientLike | null;
+  timeoutMs?: number;
 }): Promise<{ text: string; source: "gemini" | "deterministic" }> {
-  const client = getGeminiClient();
+  const client =
+    clientOverride !== undefined ? clientOverride : getGeminiClient();
   if (!client) {
     return { text: fallback(), source: "deterministic" };
   }
 
   try {
-    const interaction = await client.interactions.create({
-      model: DEFAULT_MODEL,
-      system_instruction: systemInstruction,
-      input: prompt,
-      store: false,
-    });
+    const interaction = await withTimeout(
+      client.interactions.create({
+        model: DEFAULT_MODEL,
+        system_instruction: systemInstruction,
+        input: prompt,
+        store: false,
+      }),
+      timeoutMs
+    );
     const text = interaction.output_text?.trim();
     if (!text) {
       return { text: fallback(), source: "deterministic" };

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { generateStructuredJSON } from "@/lib/ai/gemini-client";
 import { parseJsonRequest } from "@/lib/api/route-utils";
+import { identityOptimizationResponseSchema } from "@/lib/validation/ai-responses";
 
 const identityOptimizeSchema = z.object({
   studentName: z.string().min(1).max(80),
@@ -83,6 +84,7 @@ Return JSON with headline, aboutSection, resumeSummary, linkedinSummary, project
           "achievementBullets",
         ],
       },
+      zodValidator: identityOptimizationResponseSchema,
       fallback: () => ({
         headline: `${input.targetRoleTitle} Candidate | ${input.degree} | ${input.skills.slice(0, 5).join(" • ")}`,
         aboutSection: `${input.degree} student at ${input.college} focused on ${input.targetRoleTitle} engineering. Built ${input.projects.map((p) => p.name).join(", ")} using ${input.skills.slice(0, 6).join(", ")} to solve real-world workflow and cloud efficiency challenges.`,

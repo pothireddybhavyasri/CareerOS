@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { AIAnalysisState, ModuleErrorState } from "@/components/ui/state-views";
 import { DiscoverWorkspace } from "@/components/discover/DiscoverWorkspace";
+import { isAbortError, postApiJson } from "@/lib/api/client";
 import { useCareerOS } from "@/lib/context/CareerOSContext";
 import type { CareerMatchResult } from "@/lib/engine/skill-matching";
 
@@ -36,11 +37,13 @@ function AICareerRecommendationBox({
   }, []);
 
   React.useEffect(() => {
-    let active = true;
-    fetch("/api/ai/discover", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
+    const controller = new AbortController();
+    postApiJson<{
+      insight: DiscoverInsight;
+      source: "gemini" | "deterministic";
+    }>(
+      "/api/ai/discover",
+      {
         studentName: state.profile.name,
         degree: state.profile.degree,
         targetRoleTitle: selectedRole.role.title,
@@ -49,30 +52,28 @@ function AICareerRecommendationBox({
         matchingSkills: selectedRole.matchingSkills,
         missingSkills: selectedRole.missingSkills,
         goals: state.profile.goals,
-      }),
-    })
-      .then(async (res) => {
-        if (!res.ok) throw new Error("Request failed");
-        return (await res.json()) as {
-          insight: DiscoverInsight;
-          source: "gemini" | "deterministic";
-        };
-      })
+      },
+      { signal: controller.signal }
+    )
       .then((json) => {
-        if (!active) return;
+        if (controller.signal.aborted) return;
         setInsight(json.insight);
         setSource(json.source);
         setError(null);
       })
-      .catch(() => {
-        if (!active) return;
-        setError("Could not reach the AI recommendation service.");
+      .catch((err) => {
+        if (controller.signal.aborted || isAbortError(err)) return;
+        setError(
+          err instanceof Error && err.message
+            ? err.message
+            : "Could not reach the AI recommendation service."
+        );
       })
       .finally(() => {
-        if (active) setLoading(false);
+        if (!controller.signal.aborted) setLoading(false);
       });
     return () => {
-      active = false;
+      controller.abort();
     };
   }, [selectedRole, state.profile, refreshTick]);
 
