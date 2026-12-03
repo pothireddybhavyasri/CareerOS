@@ -78,6 +78,19 @@ export function AppShell({
     setNotifOpenPath(next ? pathname : null);
   };
 
+  React.useEffect(() => {
+    if (!roleMenuOpen && !notifOpen && !mobileOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setRoleMenuOpenPath(null);
+        setNotifOpenPath(null);
+        setMobileOpenPath(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [roleMenuOpen, notifOpen, mobileOpen]);
+
   const mainGroups: Array<"Primary" | "Career System"> = [
     "Primary",
     "Career System",
@@ -170,6 +183,7 @@ export function AppShell({
                       key={item.href}
                       href={item.href}
                       title={isCompact ? item.label : undefined}
+                      aria-current={active ? "page" : undefined}
                       className={cn(
                         "relative flex items-center rounded-xl py-2 text-xs sm:text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A6D6]",
                         isCompact ? "justify-center px-2" : "justify-between px-2.5",
@@ -218,6 +232,7 @@ export function AppShell({
         <Link
           href="/onboarding"
           title={isCompact ? "Onboarding" : undefined}
+          aria-current={pathname === "/onboarding" ? "page" : undefined}
           className={cn(
             "flex items-center rounded-xl py-2 text-xs font-medium transition-colors text-[#A7B0BE] hover:bg-[#111111] hover:text-white",
             isCompact ? "justify-center px-2" : "gap-2.5 px-2.5",
@@ -231,6 +246,7 @@ export function AppShell({
         <Link
           href="/settings"
           title={isCompact ? "Settings" : undefined}
+          aria-current={pathname === "/settings" ? "page" : undefined}
           className={cn(
             "flex items-center rounded-xl py-2 text-xs font-medium transition-colors",
             isCompact ? "justify-center px-2" : "gap-2.5 px-2.5",
@@ -358,6 +374,8 @@ export function AppShell({
                       <button
                         key={role.id}
                         type="button"
+                        role="option"
+                        aria-selected={role.title === summary.targetRoleTitle}
                         onClick={() => {
                           summary.onSwitchTargetRole?.(role.id);
                           setRoleMenuOpen(false);

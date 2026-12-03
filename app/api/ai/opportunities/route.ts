@@ -1,17 +1,18 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { generateStructuredJSON } from "@/lib/ai/gemini-client";
+import { parseJsonRequest } from "@/lib/api/route-utils";
 
 const oppPrepSchema = z.object({
   studentName: z.string().min(1).max(80),
   targetRoleTitle: z.string().min(2).max(80),
   opportunityTitle: z.string().min(2).max(120),
   organization: z.string().min(1).max(100),
-  category: z.string(),
+  category: z.string().max(60),
   matchPercentage: z.number().min(0).max(100),
-  matchedSkills: z.array(z.string()).max(20),
-  missingSkills: z.array(z.string()).max(20),
-  projectNames: z.array(z.string()).max(10),
+  matchedSkills: z.array(z.string().max(60)).max(20),
+  missingSkills: z.array(z.string().max(60)).max(20),
+  projectNames: z.array(z.string().max(100)).max(10),
 });
 
 interface OpportunityPrepPlan {
@@ -27,13 +28,13 @@ interface OpportunityPrepPlan {
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const parsed = oppPrepSchema.safeParse(body);
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Invalid opportunity preparation payload." },
-        { status: 400 }
-      );
+    const parsed = await parseJsonRequest(
+      req,
+      oppPrepSchema,
+      "Invalid opportunity preparation payload."
+    );
+    if (!parsed.ok) {
+      return parsed.response;
     }
 
     const input = parsed.data;

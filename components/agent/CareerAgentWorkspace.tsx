@@ -9,19 +9,11 @@ import { Input } from "@/components/ui/input";
 import { AIAnalysisState, ModuleErrorState } from "@/components/ui/state-views";
 import { useCareerOS } from "@/lib/context/CareerOSContext";
 import { matchAllOpportunities } from "@/lib/engine/opportunity-matcher";
+import { computeCareerReadiness } from "@/lib/engine/readiness";
 import { evaluateRoleMatch, findRoleByIdOrTitle } from "@/lib/engine/skill-matching";
 import { createClientId } from "@/lib/utils/id";
 import { cn } from "@/lib/utils/cn";
 import type { AgentActionCard, CareerAgentMessage } from "@/types/career";
-
-const QUICK_PROMPTS = [
-  "What should I do today?",
-  "What should I learn this week?",
-  "Analyze my skill gaps.",
-  "Which project should I improve?",
-  "How close am I to becoming a Software Engineer?",
-  "Prepare me for my next interview.",
-];
 
 export function CareerAgentWorkspace({
   renderActionCard,
@@ -33,6 +25,18 @@ export function CareerAgentWorkspace({
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState<string | null>(null);
   const [lastPrompt, setLastPrompt] = React.useState<string | null>(null);
+
+  const quickPrompts = React.useMemo(
+    () => [
+      "What should I do today?",
+      "What should I learn this week?",
+      "Analyze my skill gaps.",
+      "Which project should I improve?",
+      `How close am I to becoming a ${state.profile.targetRoleTitle}?`,
+      "Prepare me for my next interview.",
+    ],
+    [state.profile.targetRoleTitle]
+  );
 
   const activeRole = React.useMemo(
     () => findRoleByIdOrTitle(state.profile.targetRoleId),
@@ -49,20 +53,9 @@ export function CareerAgentWorkspace({
     [state.profile, state.skills]
   );
 
-  const completedNodes = state.roadmapNodes.filter(
-    (n) => n.status === "completed"
-  ).length;
-  const readinessScore = Math.min(
-    96,
-    Math.round(
-      30 +
-        Math.min(25, state.skills.length * 2.2) +
-        (state.roadmapNodes.length > 0
-          ? (completedNodes / state.roadmapNodes.length) * 20
-          : 8) +
-        Math.min(15, state.projects.length * 4) +
-        Math.min(10, state.applications.length * 2)
-    )
+  const readinessScore = React.useMemo(
+    () => computeCareerReadiness(state).overall,
+    [state]
   );
 
   const sendPrompt = async (promptText: string) => {
@@ -196,7 +189,7 @@ export function CareerAgentWorkspace({
           <CardContent className="p-4 sm:p-6 space-y-5">
             {/* Suggested Quick Prompts */}
             <div className="flex flex-wrap gap-1.5">
-              {QUICK_PROMPTS.map((q) => (
+              {quickPrompts.map((q) => (
                 <button
                   key={q}
                   type="button"

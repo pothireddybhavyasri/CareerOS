@@ -184,6 +184,7 @@ export function RoadmapWorkspace({
                   </div>
                   <motion.button
                     type="button"
+                    aria-pressed={isSelected}
                     whileHover={{ x: 2 }}
                     onClick={() => setSelectedNodeId(node.id)}
                     className={cn(

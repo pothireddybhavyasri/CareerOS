@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { generateStructuredJSON } from "@/lib/ai/gemini-client";
+import { parseJsonRequest } from "@/lib/api/route-utils";
 import type { InterviewEvaluation } from "@/types/career";
 
 const interviewEvalSchema = z.object({
@@ -9,20 +10,20 @@ const interviewEvalSchema = z.object({
   kind: z.enum(["Technical", "Behavioral", "System Design", "Project Deep-Dive"]),
   difficulty: z.enum(["Beginner", "Intermediate", "Advanced"]),
   question: z.string().min(5).max(600),
-  keyConcepts: z.array(z.string()).max(15),
+  keyConcepts: z.array(z.string().max(80)).max(15),
   userAnswer: z.string().trim().min(10).max(4000),
-  studentProjects: z.array(z.string()).max(10),
+  studentProjects: z.array(z.string().max(100)).max(10),
 });
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const parsed = interviewEvalSchema.safeParse(body);
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Please provide a complete interview answer (at least 10 characters)." },
-        { status: 400 }
-      );
+    const parsed = await parseJsonRequest(
+      req,
+      interviewEvalSchema,
+      "Please provide a complete interview answer (at least 10 characters)."
+    );
+    if (!parsed.ok) {
+      return parsed.response;
     }
 
     const input = parsed.data;

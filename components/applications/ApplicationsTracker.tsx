@@ -4,7 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import {
   ArrowRight,
   Briefcase,
@@ -21,39 +20,14 @@ import { Input, Label, Select, Textarea } from "@/components/ui/input";
 import { ModuleEmptyState } from "@/components/ui/state-views";
 import { useCareerOS } from "@/lib/context/CareerOSContext";
 import { cn } from "@/lib/utils/cn";
+import {
+  APPLICATION_STATUSES,
+  applicationFormSchema,
+  type ApplicationFormValues,
+} from "@/lib/validation/schemas";
 import type { ApplicationStatus, JobApplication } from "@/types/career";
 
-const COLUMNS: ApplicationStatus[] = [
-  "Saved",
-  "Applied",
-  "Assessment",
-  "Interview",
-  "Final Round",
-  "Offer",
-  "Rejected",
-];
-
-const applicationSchema = z.object({
-  company: z.string().trim().min(2, "Company name is required").max(80),
-  role: z.string().trim().min(2, "Role title is required").max(100),
-  appliedDate: z.string().min(4, "Date is required"),
-  deadline: z.string().min(4, "Deadline is required"),
-  resumeVersion: z.string().trim().min(1, "Resume version is required"),
-  atsScore: z.number().min(0).max(100),
-  status: z.enum([
-    "Saved",
-    "Applied",
-    "Assessment",
-    "Interview",
-    "Final Round",
-    "Offer",
-    "Rejected",
-  ]),
-  notes: z.string().trim().max(400),
-  nextAction: z.string().trim().min(3, "Add a next action").max(250),
-});
-
-type ApplicationFormValues = z.infer<typeof applicationSchema>;
+const COLUMNS = APPLICATION_STATUSES;
 
 export function ApplicationsTracker() {
   const { state, addApplication, updateApplicationStatus, pushNotification } =
@@ -62,7 +36,7 @@ export function ApplicationsTracker() {
   const [draggedId, setDraggedId] = React.useState<string | null>(null);
 
   const form = useForm<ApplicationFormValues>({
-    resolver: zodResolver(applicationSchema),
+    resolver: zodResolver(applicationFormSchema),
     defaultValues: {
       company: "",
       role: state.profile.targetRoleTitle,

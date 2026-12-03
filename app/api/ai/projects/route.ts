@@ -1,14 +1,15 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { generateStructuredJSON } from "@/lib/ai/gemini-client";
+import { parseJsonRequest } from "@/lib/api/route-utils";
 import type { ProjectAnalysis } from "@/types/career";
 
 const projectAnalysisSchema = z.object({
   projectName: z.string().min(2).max(100),
   description: z.string().min(5).max(800),
-  technologies: z.array(z.string()).max(20),
+  technologies: z.array(z.string().max(60)).max(20),
   role: z.string().max(100),
-  features: z.array(z.string()).max(20),
+  features: z.array(z.string().max(160)).max(20),
   challenges: z.string().max(600),
   outcomes: z.string().max(600),
   targetRoleTitle: z.string().min(2).max(80),
@@ -16,13 +17,13 @@ const projectAnalysisSchema = z.object({
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const parsed = projectAnalysisSchema.safeParse(body);
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Invalid project analysis payload." },
-        { status: 400 }
-      );
+    const parsed = await parseJsonRequest(
+      req,
+      projectAnalysisSchema,
+      "Invalid project analysis payload."
+    );
+    if (!parsed.ok) {
+      return parsed.response;
     }
 
     const p = parsed.data;

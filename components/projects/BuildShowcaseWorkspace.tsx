@@ -3,7 +3,6 @@
 import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import {
   ExternalLink,
   FolderGit2,
@@ -23,30 +22,8 @@ import { PROJECT_BLUEPRINTS_CATALOG } from "@/data/projects";
 import { useCareerOS } from "@/lib/context/CareerOSContext";
 import { createClientId } from "@/lib/utils/id";
 import { cn } from "@/lib/utils/cn";
+import { projectFormSchema, type ProjectFormValues } from "@/lib/validation/schemas";
 import type { StudentProject } from "@/types/career";
-
-const optionalUrlSchema = z
-  .string()
-  .trim()
-  .refine(
-    (v) => v === "" || /^https?:\/\/.+/.test(v),
-    "Enter a valid http(s) URL or leave empty"
-  );
-
-const projectFormSchema = z.object({
-  name: z.string().trim().min(2, "Project name is required").max(80),
-  description: z.string().trim().min(10, "Describe what the project does").max(600),
-  technologiesText: z.string().trim().min(2, "List at least one technology"),
-  githubUrl: optionalUrlSchema,
-  liveUrl: optionalUrlSchema,
-  role: z.string().trim().min(2, "Specify your role").max(80),
-  featuresText: z.string().trim().min(5, "List key features (comma or newline separated)"),
-  challenges: z.string().trim().min(5, "Describe an engineering challenge").max(500),
-  outcomes: z.string().trim().min(5, "Describe outcomes or impact").max(500),
-  status: z.enum(["In Progress", "Completed", "Polishing"]),
-});
-
-type ProjectFormValues = z.infer<typeof projectFormSchema>;
 
 export function BuildShowcaseWorkspace({
   analysisPanelSlot,

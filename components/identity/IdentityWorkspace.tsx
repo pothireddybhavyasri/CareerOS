@@ -3,7 +3,6 @@
 import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import {
   Award,
   CheckCircle2,
@@ -21,24 +20,10 @@ import { Progress } from "@/components/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { useCareerOS } from "@/lib/context/CareerOSContext";
 import { computeIdentityStrength } from "@/lib/engine/identity-score";
-
-const optionalUrl = z
-  .string()
-  .trim()
-  .refine((v) => v === "" || /^https?:\/\/.+/.test(v), "Enter a valid http(s) URL");
-
-const identitySchema = z.object({
-  headline: z.string().trim().min(5, "Headline is required").max(160),
-  about: z.string().trim().min(20, "About section should be at least 20 characters").max(900),
-  experienceSummary: z.string().trim().min(10).max(600),
-  certificationsText: z.string().trim(),
-  achievementsText: z.string().trim(),
-  githubUrl: optionalUrl,
-  linkedinUrl: optionalUrl,
-  portfolioUrl: optionalUrl,
-});
-
-type IdentityValues = z.infer<typeof identitySchema>;
+import {
+  identityFormSchema,
+  type IdentityFormValues,
+} from "@/lib/validation/schemas";
 
 export function IdentityWorkspace({
   aiOptimizerSlot,
@@ -54,8 +39,8 @@ export function IdentityWorkspace({
     [state.profile, state.skills, state.projects]
   );
 
-  const form = useForm<IdentityValues>({
-    resolver: zodResolver(identitySchema),
+  const form = useForm<IdentityFormValues>({
+    resolver: zodResolver(identityFormSchema),
     defaultValues: {
       headline: state.profile.headline,
       about: state.profile.about,
@@ -81,7 +66,7 @@ export function IdentityWorkspace({
     });
   }, [state.profile, form]);
 
-  const onSubmit = (values: IdentityValues) => {
+  const onSubmit = (values: IdentityFormValues) => {
     const certifications = values.certificationsText
       .split("\n")
       .map((s) => s.trim())

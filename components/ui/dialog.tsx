@@ -31,11 +31,12 @@ export function ModalDialog({
   if (!open) return null;
 
   return (
-    <div
+      <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="careeros-dialog-title"
+      aria-describedby={description ? "careeros-dialog-description" : undefined}
     >
       <div
         className="fixed inset-0"
@@ -57,7 +58,12 @@ export function ModalDialog({
               {title}
             </h2>
             {description && (
-              <p className="mt-1 text-sm text-[#A7B0BE]">{description}</p>
+              <p
+                id="careeros-dialog-description"
+                className="mt-1 text-sm text-[#A7B0BE]"
+              >
+                {description}
+              </p>
             )}
           </div>
           <button

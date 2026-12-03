@@ -1,4 +1,5 @@
 import { DEMO_STUDENT_PROFILE } from "@/data/demo-profile";
+import { findRoleByIdOrTitle } from "@/lib/engine/skill-matching";
 import { isSupabaseConfigured } from "@/lib/supabase/config";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import type { StudentProfile } from "@/types/career";
@@ -89,6 +90,10 @@ export async function saveStudentProfile(
     return { ok: true, persistedToSupabase: false };
   }
 
+  const resolvedRole = findRoleByIdOrTitle(
+    profile.targetRoleTitle ?? profile.targetRoleId ?? "Software Engineer"
+  );
+
   const { error } = await supabase.from("profiles").upsert(
     {
       user_id: user.id,
@@ -100,7 +105,8 @@ export async function saveStudentProfile(
       preferred_industry: profile.preferredIndustry ?? "",
       preferred_location: profile.preferredLocation ?? "",
       preferred_work_style: profile.preferredWorkStyle ?? "Builder",
-      target_role_title: profile.targetRoleTitle ?? "Software Engineer",
+      target_role_id: resolvedRole.id,
+      target_role_title: resolvedRole.title,
       target_companies: profile.targetCompanies ?? [],
       interests: profile.interests ?? [],
       strengths: profile.strengths ?? [],

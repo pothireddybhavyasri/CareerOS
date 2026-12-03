@@ -103,6 +103,7 @@ export function DashboardCommandCenter() {
               <button
                 key={role.id}
                 type="button"
+                aria-pressed={role.title === state.profile.targetRoleTitle}
                 onClick={() => switchTargetRole(role.id)}
                 className={cn(
                   "rounded-xl border px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00A6D6]",
@@ -115,6 +116,9 @@ export function DashboardCommandCenter() {
               </button>
             ))}
           </div>
+          <p className="text-[11px] text-[#6B7280]">
+            Switching updates your roadmap, skill gaps, learning queue, opportunities, and AI agent together.
+          </p>
         </div>
       </motion.div>
 
@@ -139,7 +143,7 @@ export function DashboardCommandCenter() {
             </div>
             <Progress value={readiness.overall} className="mt-3 h-2.5" />
             <p className="mt-2 text-[11px] text-[#A7B0BE]">
-              AI-assisted readiness indicator — not a job probability.
+              AI-assisted progress indicator derived from your connected skills, roadmap, projects, identity, applications, and interview prep.
             </p>
           </CardHeader>
           <CardContent className="grid grid-cols-2 gap-3 text-xs pt-2">

@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
 import { generateStructuredJSON } from "@/lib/ai/gemini-client";
+import { parseJsonRequest } from "@/lib/api/route-utils";
 
 const learningRequestSchema = z.object({
   studentName: z.string().min(1).max(80),
   targetRoleTitle: z.string().min(2).max(80),
-  topGaps: z.array(z.string()).max(12),
-  upcomingCompanies: z.array(z.string()).max(10),
+  topGaps: z.array(z.string().max(60)).max(12),
+  upcomingCompanies: z.array(z.string().max(80)).max(10),
   weeklyHours: z.number().min(1).max(60).default(8),
 });
 
@@ -24,13 +25,13 @@ interface LearningPlanResponse {
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json();
-    const parsed = learningRequestSchema.safeParse(body);
-    if (!parsed.success) {
-      return NextResponse.json(
-        { error: "Invalid learning plan request." },
-        { status: 400 }
-      );
+    const parsed = await parseJsonRequest(
+      req,
+      learningRequestSchema,
+      "Invalid learning plan request."
+    );
+    if (!parsed.ok) {
+      return parsed.response;
     }
 
     const input = parsed.data;

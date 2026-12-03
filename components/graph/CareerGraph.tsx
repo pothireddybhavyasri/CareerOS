@@ -191,6 +191,7 @@ export function CareerGraph({ compact = false }: { compact?: boolean }) {
                     }}
                     tabIndex={0}
                     role="button"
+                    aria-pressed={isSelected}
                     aria-label={`Inspect ${node.label}: ${node.metric}`}
                     className="cursor-pointer focus:outline-none"
                   >

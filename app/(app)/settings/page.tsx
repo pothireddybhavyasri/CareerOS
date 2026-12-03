@@ -3,32 +3,17 @@
 import * as React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { CheckCircle2, RotateCcw, Save, Shield, User } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input, Label, Select, Textarea } from "@/components/ui/input";
 import { DEMO_STUDENT_PROFILE } from "@/data/demo-profile";
+import { CAREER_ROLES_CATALOG } from "@/data/roles";
 import { useCareerOS } from "@/lib/context/CareerOSContext";
+import { settingsFormSchema, type SettingsFormValues } from "@/lib/validation/schemas";
 import { updateProfileAction } from "@/actions/profile";
 import { signOutAction } from "@/actions/auth";
-
-const settingsSchema = z.object({
-  name: z.string().trim().min(2, "Name is required").max(80),
-  college: z.string().trim().min(2, "College is required").max(120),
-  degree: z.string().trim().min(2, "Degree is required").max(120),
-  year: z.string().trim().min(1),
-  location: z.string().trim().min(2).max(80),
-  targetRoleTitle: z.string().trim().min(2),
-  preferredIndustry: z.string().trim().min(2),
-  preferredLocation: z.string().trim().min(2),
-  targetCompaniesText: z.string().trim().min(2, "List at least one company"),
-  interestsText: z.string().trim().min(2, "List at least one interest"),
-  goals: z.string().trim().min(5).max(400),
-});
-
-type SettingsValues = z.infer<typeof settingsSchema>;
 
 export default function SettingsPage() {
   const { state, updateProfile, resetDemoState } = useCareerOS();
@@ -36,8 +21,8 @@ export default function SettingsPage() {
   const [errorBanner, setErrorBanner] = React.useState<string | null>(null);
   const [saving, setSaving] = React.useState(false);
 
-  const form = useForm<SettingsValues>({
-    resolver: zodResolver(settingsSchema),
+  const form = useForm<SettingsFormValues>({
+    resolver: zodResolver(settingsFormSchema),
     defaultValues: {
       name: state.profile.name,
       college: state.profile.college,
@@ -53,7 +38,7 @@ export default function SettingsPage() {
     },
   });
 
-  const onSubmit = async (values: SettingsValues) => {
+  const onSubmit = async (values: SettingsFormValues) => {
     setSaving(true);
     setSavedBanner(null);
     setErrorBanner(null);
@@ -208,12 +193,11 @@ export default function SettingsPage() {
                 <div className="space-y-1.5">
                   <Label htmlFor="settings-role">Target Role</Label>
                   <Select id="settings-role" {...form.register("targetRoleTitle")}>
-                    <option value="Software Engineer">Software Engineer</option>
-                    <option value="AI Engineer">AI Engineer</option>
-                    <option value="Full Stack Developer">Full Stack Developer</option>
-                    <option value="Data Analyst">Data Analyst</option>
-                    <option value="Cloud / DevOps Engineer">Cloud / DevOps Engineer</option>
-                    <option value="Product Engineer">Product Engineer</option>
+                    {CAREER_ROLES_CATALOG.map((role) => (
+                      <option key={role.id} value={role.title}>
+                        {role.title}
+                      </option>
+                    ))}
                   </Select>
                 </div>
                 <div className="space-y-1.5">
